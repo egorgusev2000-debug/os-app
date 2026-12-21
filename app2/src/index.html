@@ -1666,6 +1666,132 @@ main { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 .app { isolation: isolate; }
 .app::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 70vh; z-index: -1; pointer-events: none; background: radial-gradient(110% 60% at 75% -12%, color-mix(in srgb, var(--tier) 24%, transparent), transparent 66%); }
 .brand { letter-spacing: -.01em; }
+/* ---------- единый путь: «Сегодня» ---------- */
+.ptoday { display: grid; gap: 14px; }
+.phead { display: grid; gap: 4px; padding: 4px 2px 0; }
+.phead .ph-l { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-height: 1.25; }
+.phead .fl { flex: none; width: 15px; height: 15px; color: #F08A3C; margin-top: 2px; }
+.pstreak { display: flex; gap: 6px; align-items: flex-start; }
+.ptoday .split { display: grid; gap: 14px; }
+.ptoday .col { display: grid; gap: 14px; align-content: start; }
+.pcard { --pc: var(--c-gold); display: grid; gap: 10px; background: linear-gradient(165deg, color-mix(in srgb, var(--pc) 16%, var(--surface)), var(--surface) 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 22%, transparent), var(--shadow); }
+.pcard[data-k="body"] { --pc: var(--c-move); } .pcard[data-k="food"] { --pc: var(--c-food); } .pcard[data-k="mind"] { --pc: var(--c-mind); }
+.pcard[data-now="1"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 70%, transparent), var(--shadow); }
+.pc-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pc-k { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pc); }
+.ptag { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-2); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pc-m { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; }
+.pc-th .thumb { width: 76px; border-radius: 14px; display: block; }
+.pc-t { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.2; }
+.pc-d { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.pc-d b { color: var(--ink); font-weight: 600; }
+.pc-a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pcard .btn { --tier: var(--pc); --on-tier: var(--on-c); }
+.pcard .btn.ghost { background: var(--surface-2); color: var(--ink); }
+.pchk { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 14px; background: var(--surface-2); color: var(--ink); font-size: 15.5px; font-weight: 500; text-align: left; }
+.pchk .box { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line-ctl); color: transparent; }
+.pchk .box svg { width: 16px; height: 16px; }
+.pchk[aria-pressed="true"] { background: color-mix(in srgb, var(--pc) 20%, var(--surface-2)); font-weight: 600; }
+.pchk[aria-pressed="true"] .box { background: var(--pc); box-shadow: none; color: var(--on-c); }
+.pc-walk { display: grid; gap: 4px; }
+.pc-walk .small { padding-left: 4px; }
+.pc-prog { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pdots { display: flex; gap: 5px; }
+.pdots i { width: 22px; height: 8px; border-radius: 4px; background: var(--surface-3); }
+.pdots i[data-on="1"] { background: var(--pc); }
+.pcard .tip { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, var(--pc) 12%, var(--surface-2)); font-size: 14px; }
+.pcard .tip .btn { justify-self: start; }
+.pcard .linkbtn { justify-self: start; text-align: left; }
+.plesson { display: grid; grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 12px; align-items: center; text-align: left; width: 100%; color: var(--ink); background: color-mix(in srgb, var(--c-gold) 12%, var(--surface)); }
+.plesson > svg { width: 22px; height: 22px; color: var(--c-gold); }
+.plesson > svg:last-child { width: 18px; height: 18px; color: var(--muted); }
+.plesson small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.plesson b { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.psos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; width: 100%; color: var(--ink); background: color-mix(in srgb, #5FA8C9 14%, var(--surface)); }
+.psos b { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #5FA8C9; color: #0D1A22; font-family: var(--f-display); font-size: 14px; letter-spacing: .04em; }
+.psos span { font-size: 14.5px; line-height: 1.4; }
+.pmore { padding: 0 4px; }
+.pill.sos { font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #0D1A22; background: #7FBAD6; padding: 0 12px; }
+@media (min-width: 744px) { .ptoday .split { grid-template-columns: 1fr 1fr; } }
+/* sheets of the path */
+ul.pl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.ift { display: grid; gap: 8px; }
+.ift > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14.5px; }
+.tipl { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-food) 14%, var(--surface-2)); font-size: 14.5px; }
+.gut1 { display: grid; gap: 8px; margin: 10px 0; }
+.gut1 > div { display: grid; gap: 2px; font-size: 14px; }
+.gut1 span { color: var(--muted); }
+/* breathing */
+.breath { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; padding: calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); color: #EEF0FA;
+  background: radial-gradient(90% 60% at 50% 40%, rgba(127, 186, 214, .22), transparent 70%), linear-gradient(180deg, #121828, #0B0E18); }
+.breath .iconbtn { background: rgba(255, 255, 255, .1); color: #fff; }
+.br-top { display: flex; align-items: center; justify-content: space-between; }
+.br-top h2 { font-family: var(--f-display); font-weight: 600; font-size: 19px; }
+.br-mid { display: grid; place-items: center; align-content: center; gap: 28px; }
+.br-orb { --s: .55; width: min(72vw, 300px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; transform: scale(var(--s));
+  background: radial-gradient(circle at 50% 40%, rgba(170, 215, 236, .95), rgba(95, 168, 201, .55) 55%, rgba(95, 168, 201, .08) 75%); box-shadow: 0 0 80px rgba(127, 186, 214, .35); }
+.br-orb span { font-family: var(--f-display); font-weight: 600; font-size: 26px; color: #0D1A22; transform: scale(calc(1 / var(--s))); }
+.br-hint { max-width: 320px; text-align: center; color: #C3CAD9; font-size: 15px; line-height: 1.45; }
+.br-bot { display: grid; gap: 12px; }
+.br-time { text-align: center; font-family: var(--f-display); font-size: 30px; font-weight: 600; }
+.breath .bar { height: 6px; background: rgba(255, 255, 255, .12); }
+.breath .bar i { background: #7FBAD6; }
+.breath .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.breath .btn { --tier: #7FBAD6; --on-tier: #0D1A22; }
+.breath .btn.ghost { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: none; }
+/* «Путь»: ladder */
+.plad { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plv { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.plv[data-on="1"] { background: radial-gradient(120% 90% at 100% 0%, rgba(226, 182, 92, .2), transparent 60%), var(--surface); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-gold) 60%, transparent), var(--shadow); }
+.plv-n { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); font-family: var(--f-display); font-weight: 600; }
+.plv[data-on="1"] .plv-n { background: var(--c-gold); color: var(--on-c); }
+.plv[data-done="1"] .plv-n { background: color-mix(in srgb, var(--c-gold) 30%, var(--surface-2)); color: var(--ink); }
+.plv-n svg { width: 18px; height: 18px; }
+.plv-b { display: grid; gap: 10px; min-width: 0; }
+.plv-h b { font-family: var(--f-display); font-weight: 600; font-size: 17px; display: block; }
+.plv-h small { font-size: 13px; color: var(--muted); }
+.plv-h small svg { width: 12px; height: 12px; vertical-align: -1px; }
+.pl-rows { display: grid; gap: 6px; }
+.pl-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13.5px; }
+.pl-row .bar { height: 7px; }
+.pl-row[data-k="body"] .bar i { background: var(--c-move); } .pl-row[data-k="food"] .bar i { background: var(--c-food); } .pl-row[data-k="mind"] .bar i { background: var(--c-mind); }
+.pl-row small { color: var(--muted); font-size: 12.5px; min-width: 0; }
+.plv-l { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 13.5px; line-height: 1.4; }
+.plv-l dt { color: var(--muted); font-weight: 600; }
+.plv-l dd { margin: 0; color: var(--ink-2); }
+.p1w { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.p1w li { display: grid; gap: 1px; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; }
+.p1w li[data-on="1"] { box-shadow: inset 0 0 0 1.5px var(--c-gold); }
+.p1w span { color: var(--muted); }
+.pcs { display: grid; gap: 6px; }
+.pc-c { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 14.5px; font-weight: 600; }
+.pc-c svg { width: 15px; height: 15px; color: var(--muted); }
+.pc-c small { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-weight: 500; }
+.pc-c:not(:has(svg)) { grid-template-columns: minmax(0, 1fr); }
+.plines { display: grid; gap: 12px; }
+.pline { display: grid; gap: 8px; }
+.pline b { font-weight: 600; } .pline small { color: var(--muted); margin-left: 6px; font-size: 13px; }
+.pline .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+/* вход для новичка */
+.onb-hero { display: grid; gap: 14px; justify-items: start; padding-top: 4vh; }
+.onb-orb { width: 132px; height: 132px; border-radius: 50%; margin-bottom: 8px; background: radial-gradient(circle at 50% 40%, rgba(242, 214, 150, .95), rgba(226, 182, 92, .5) 55%, rgba(226, 182, 92, 0) 72%); box-shadow: 0 0 70px rgba(226, 182, 92, .3); animation: onbBreath 10s ease-in-out infinite; }
+@keyframes onbBreath { 0%, 100% { transform: scale(.8); } 40% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .onb-orb { animation: none; } }
+.onb-hero .lead { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-height: 1.25; }
+.onb .onb-c + .onb-c { margin-top: 8px; }
+.onb-pro { align-self: center; margin-top: -6px; }
+.onb-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.onb-plan li { --pc: var(--c-gold); display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--pc) 14%, var(--surface)); box-shadow: inset 3px 0 0 var(--pc); }
+.onb-plan li[data-k="body"] { --pc: var(--c-move); } .onb-plan li[data-k="food"] { --pc: var(--c-food); } .onb-plan li[data-k="mind"] { --pc: var(--c-mind); }
+.onb-plan small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pc); }
+.onb-plan b { font-weight: 600; font-size: 16px; }
+.onb-plan span { font-size: 13.5px; color: var(--muted); }
+.onb-tm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.onb-tm label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.onb-tm input { width: 100%; min-width: 0; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1px solid var(--line-ctl); background: var(--surface); color: var(--ink); font: 600 17px var(--f-display); padding: 0 10px; color-scheme: dark light; }
+.care.home { margin-top: 6px; }
+.op.big { padding: 18px 16px; }
+.op.big b { font-size: 17px; }
 </style>
 <div class="app" id="app" data-tier="b">
   <header class="top">
@@ -6077,6 +6203,108 @@ const CHALLENGES = [
 ];
 
 </script>
+<script>/* src/data/path.js */
+/* Единый путь: 5 уровней, на каждом — шаг в питании, теле и разуме (app2/LEVELS.md). Уровень 1 «Основа» наполнен по неделям. */
+const PATH_LINES = [['body', 'Тело'], ['food', 'Питание'], ['mind', 'Разум']];
+const PATH_LV = [
+  { n: 'Основа', term: '3–4 недели', food: 'Настоящая еда: убираем заводскую еду, домашняя выпечка остаётся. ЖКТ: еда 3 раза в день, вода между едой, жевать, не есть за 3 часа до сна.', body: 'Утренняя зарядка 7→15 минут: суставы, шея, осанка. С недели 3 — 2 прогулки в неделю.', mind: 'Тишина 3→10 минут: дыхание, медитации «SOS» и «Утро».', courses: [] },
+  { n: 'Ритм', term: '4 недели', food: 'Домашняя кухня: меньше сахара и белой муки, овощи в каждом приёме. ЖКТ: заживление слизистой.', body: 'Зарядка и 2 тренировки по 20 минут: сила с весом тела, подвижность.', mind: '«Путь света», недели 1–3.', courses: [['body', 'Курс тела · Базовый', 'tab', 'plan'], ['mind', 'Путь света, недели 1–3', 'mind', 'put-sveta']] },
+  { n: 'Баланс', term: '4–6 недель', food: 'Больше растений: правило тарелки, бобовые, орехи, квашеное; красное мясо 3–4 раза в неделю. ЖКТ: функции и микрофлора.', body: '3 тренировки по 25–30 минут, йога и пилатес.', mind: '«Путь света», недели 4–6.', courses: [['body', 'Курс тела · Любительский', 'tab', 'plan'], ['mind', 'Путь света, недели 4–6', 'mind', 'put-sveta'], ['food', 'Питание по этапам', 'tab', 'food']] },
+  { n: 'Глубина', term: '6+ недель', food: 'Живая тарелка: от трети до половины сырого; мясо 1–2 раза в неделю. ЖКТ: ремиссия.', body: 'Продвинутый курс: инвентарь, интервалы.', mind: '«Путь творца», ступени 1–2.', courses: [['body', 'Курс тела · Продвинутый', 'tab', 'plan'], ['mind', 'Путь творца, ступени 1–2', 'mind', 'put-tvorca']] },
+  { n: 'Свой путь', term: 'без срока', food: 'Свой стиль: сыроедение, вегетарианство или средиземноморский. ЖКТ: поддержание.', body: 'Свои программы, цигун, тайцзи, зал.', mind: '«Путь творца», ступени 3–4, осознанный сон.', courses: [['mind', 'Путь творца, ступени 3–4', 'mind', 'put-tvorca']] }
+];
+/* фон всего уровня 1 для пищеварения: не правило недели, а то, к чему мягко идём */
+const PATH_GUT1 = [
+  ['Есть 3 раза в день', 'Завтрак, обед и ужин примерно в одно время, без постоянных перекусов. Пищеварению нужны паузы: между приёмами еды кишечник «подметает» сам себя.'],
+  ['Вода — между едой', 'Стакан воды за 20–30 минут до еды и через час-полтора после. Во время еды — не запивать большими глотками, чтобы не разбавлять желудочный сок.'],
+  ['Жевать медленно', 'По 20–30 раз, без телефона. Хорошо пережёванная еда легче переваривается, а сытость успевает прийти вовремя.'],
+  ['Не есть за 3 часа до сна', 'Ночью тело восстанавливается, а не переваривает. Поздний ужин чаще даёт изжогу и тяжёлый сон.']
+];
+const PATH_W1 = [
+  { // неделя 1
+    body: { sid: 'p1_7', min: 7, n: 'Зарядка 7 минут', d: 'Шея, плечи, позвоночник и таз — мягко разбудить суставы после сна. Без прыжков и без боли.' },
+    mind: { k: 'breath', min: 3, n: 'Дыхание 3 минуты', d: 'Вдох на 4 счёта, выдох на 6. Круг на экране подскажет ритм.' },
+    food: {
+      n: 'Сладкие напитки → вода', short: 'Без сладких напитков',
+      out: 'Газировка, соки и нектары из пакета, холодный чай из бутылки, энергетики, сладкий кофе из кофейни.',
+      swap: ['Вода — простая или с лимоном, мятой, ягодами', 'Чай — травяной, зелёный или чёрный, без сахара или с ложкой мёда', 'Компот из сухофруктов или ягод без сахара', 'Морс из замороженных ягод, слегка подслащённый мёдом'],
+      why: 'В одном стакане газировки или сока из пакета 5–6 чайных ложек сахара. Жидкий сахар почти не насыщает: он быстро попадает в кровь, даёт всплеск энергии, а через час — усталость и новую тягу к сладкому. Когда уходят только напитки, у многих уже через пару недель выравнивается энергия днём и становится меньше тяги к сладкому.',
+      ifthen: [['Хочется газировки', 'налей минеральную воду с газом и долькой лимона или лайма'], ['Устал(а) днём и тянет на сладкий кофе', 'выпей стакан воды и пройдись 2 минуты; кофе — без сиропа'], ['В гостях или в кафе', 'попроси воду, чай или морс. Один сладкий стакан — не срыв']],
+      tip: 'Держи бутылку воды на виду: на столе, в сумке, в машине.'
+    },
+    lesson: { n: 'Почему маленькие шаги работают', p: [
+      'Большинство людей бросают «новую жизнь с понедельника», потому что меняют всё сразу: еду, спорт, сон. Силы воли хватает на неделю-две.',
+      'Привычка — это действие, которое мозг делает сам, без усилия. В исследовании Университетского колледжа Лондона (Лалли, 2009) новое простое действие становилось автоматическим в среднем примерно за два месяца — у кого-то быстрее, у кого-то дольше.',
+      'Поэтому в «Оси» каждую неделю меняется только одно в питании, а зарядка и тишина растут на пару минут. Одно изменение легко удержать, а через месяц их уже четыре.',
+      'Правило 80/20: неделя засчитана, если правило держится 5 дней из 7. Пропущенный день — не срыв, просто продолжай.'
+    ] }
+  },
+  { // неделя 2
+    body: { sid: 'p1_10', min: 10, n: 'Зарядка 10 минут', d: 'К знакомым движениям добавляются повороты грудного отдела, присед с опорой и подъёмы на носки.' },
+    mind: { k: 'med', id: '03', min: 6, n: 'Медитация «SOS · Антистресс»', d: 'Около 6 минут со звуком и подсказками дыхания: вдох 4, пауза 1, долгий выдох 7.' },
+    food: {
+      n: 'Колбаса и сосиски → настоящее мясо', short: 'Без колбасы и сосисок',
+      out: 'Колбаса, сосиски, сардельки, магазинная ветчина и копчёности.',
+      swap: ['Запечённое мясо: кусок свинины, говядины или индейки с солью и травами — режется на бутерброды на 3–4 дня', 'Курица: отварная или запечённая грудка, бёдра', 'Яйца: варёные, омлет, яичница', 'Сыр с коротким составом: молоко, соль, закваска', 'Домашний паштет из печени'],
+      why: 'Колбасы и сосиски — переработанное мясо: в них много соли, нитрит натрия для розового цвета, крахмал, соя и усилители вкуса. Большие исследования связывают ежедневное переработанное мясо с болезнями кишечника и сердца. Кусок настоящего мяса даёт тот же белок без добавок и дольше насыщает.',
+      ifthen: [['Нет времени на завтрак', 'в выходной запеки кусок мяса или свари 6 яиц — завтраки на 3 дня готовы'], ['Семья просит сосиски', 'сделайте домашние котлетки или куриные «палочки» в духовке'], ['Перекус на работе', 'сыр, варёное яйцо, горсть орехов']],
+      tip: 'Правило первой недели остаётся: напитки без сахара.'
+    },
+    lesson: { n: 'Длинный выдох успокаивает', p: [
+      'Нервная система работает в двух режимах: «бей или беги» и «отдыхай и восстанавливайся». В первом бьётся сердце, напряжены мышцы, пищеварение тормозит. Во втором тело чинит себя, переваривает еду и засыпает.',
+      'Дыхание — единственный «пульт», которым можно переключить режим сознательно. Когда выдох длиннее вдоха, через блуждающий нерв замедляется сердце, и тело получает сигнал: опасности нет.',
+      'Поэтому в медитации «SOS» выдох почти вдвое длиннее вдоха. Достаточно 3–6 минут, чтобы волнение заметно стихло.',
+      'Пользуйся этим в жизни: перед трудным разговором, в пробке, когда не спится. Кнопка SOS вверху экрана — всегда под рукой.'
+    ] }
+  },
+  { // неделя 3
+    body: { sid: 'p1_12', min: 12, n: 'Зарядка 12 минут', walk: 20, d: 'Добавляются ягодичный мост и «нить в иголку». Плюс 2 прогулки в неделю по 20 минут — в любой день.' },
+    mind: { k: 'quiet', min: 8, n: 'Тишина 8 минут', d: 'Сядь удобно и просто замечай дыхание. Мысли уходят — мягко возвращайся к вдоху и выдоху. Круг дышит вместе с тобой.' },
+    food: {
+      n: 'Полуфабрикаты → домашние блюда', short: 'Без полуфабрикатов',
+      out: 'Магазинные пельмени и вареники, наггетсы, готовые котлеты, лапша быстрого приготовления, супы из пакетиков, майонез и готовые соусы.',
+      swap: ['Простые блюда на 15–20 минут: гречка с мясом, омлет с овощами, куриный суп', 'Заготовки на 2–3 дня: сварить крупу, запечь мясо или рыбу, нарезать овощи', 'Домашние пельмени и котлеты впрок — в морозилку', 'Соус: сметана или йогурт с зеленью и чесноком, масло с лимоном'],
+      why: 'В полуфабрикатах много соли, дешёвых жиров, крахмала и добавок, которые продлевают срок хранения и усиливают вкус. С усилителями вкуса хочется съесть больше, чем нужно телу. Домашняя еда из простых продуктов насыщает надолго, а заготовки на 2–3 дня экономят почти столько же времени, сколько полуфабрикаты.',
+      label: ['Смотри на состав, а не на картинку: чем короче список, тем лучше.', 'Первые три ингредиента — основа продукта. Если первыми идут вода, крахмал или «белок соевый», а не мясо — это не мясо.', 'Насторожиться стоит, если есть глутамат натрия (E621), нитрит натрия (E250), модифицированный крахмал, пальмовое масло.', 'Если пунктов больше 5–7 и половина непонятна — проще приготовить дома.'],
+      ifthen: [['Пришёл(шла) поздно, сил нет', 'достань заготовку или свари яйца с овощами — 10 минут'], ['Нет идей, что готовить', 'выбери 3 «дежурных» блюда и чередуй их всю неделю'], ['Выходные', 'приготовь один раз побольше: крупа, мясо, овощи на 2–3 дня']],
+      tip: 'Правила прошлых недель остаются: напитки без сахара, мясо вместо колбасы.'
+    },
+    lesson: { n: 'Суставы питаются движением', p: [
+      'У хряща в суставах нет своих сосудов. Он получает питание из суставной жидкости, как губка: при движении сжимается и снова впитывает её.',
+      'Ночью мы почти не двигаемся, поэтому утром тело скованное, а шея и поясница «деревянные». Несколько минут плавных движений разгоняют жидкость и согревают мышцы.',
+      'Утренняя зарядка — не тренировка на силу. Её задача — пройти каждый сустав по полной безболезненной амплитуде. Поэтому темп медленный, а боль — сигнал сделать движение меньше.',
+      'Прогулка 20 минут добавляет то, чего не даёт зарядка: равномерную нагрузку на сердце, свет и свежий воздух. Лучше днём, при солнце.'
+    ] }
+  },
+  { // неделя 4
+    body: { sid: 'p1_15', min: 15, n: 'Зарядка 15 минут', walk: 20, d: 'Полная зарядка уровня: шея, плечи, позвоночник, таз и мышцы-стабилизаторы. Прогулки — 2 раза в неделю.' },
+    mind: { k: 'med', id: '01', min: 10, when: 'Утро или день', n: 'Медитация «Утро · Энергия»', d: '10 минут, бодрый ритм дыхания. Лучше слушать утром — например, сразу после зарядки, но не перед сном.' },
+    food: {
+      n: 'Магазинные сладости → домашние', short: 'Без магазинных сладостей',
+      out: 'Печенье, вафли, батончики, магазинные торты и пирожные, конфеты, сладкие йогурты и сырки.',
+      swap: ['Домашняя выпечка: пирог, сырники, блины, печенье из простых продуктов', 'Фрукты и ягоды, свежие или замороженные', 'Сухофрукты: финики, курага, чернослив, инжир', 'Мёд — ложка к чаю', 'Горький шоколад от 70% — пара долек'],
+      why: 'В магазинных сладостях сахар соединён с дешёвыми жирами и добавками — именно такое сочетание сильнее всего вызывает тягу «ещё кусочек». Домашняя выпечка остаётся: ты сам решаешь, сколько сахара и какое масло, а печь дольше, чем открыть пачку, — поэтому сладкого естественно становится меньше. Фрукты и сухофрукты дают сладость вместе с клетчаткой, которая замедляет сахар и кормит полезные бактерии кишечника.',
+      label: ['Сахар прячется под разными именами: глюкозный сироп, фруктоза, декстроза, мальтодекстрин, патока, инвертный сироп.', 'Жиры: пальмовое масло, маргарин, «растительные жиры» без названия, гидрогенизированные жиры.', 'В 100 г сладкого йогурта или сырка бывает до 3–4 ложек сахара. Бери простой йогурт и добавляй ягоды и мёд сам.', 'Чем дольше хранится сладость (месяцы), тем больше в ней добавок.'],
+      ifthen: [['Тянет на сладкое после обеда', 'съешь фрукт или пару фиников с орехами и выпей воды'], ['Сладкое к чаю на работе', 'принеси свою выпечку или сухофрукты'], ['Праздник, угощают тортом', 'съешь кусочек с удовольствием — для этого и есть свободный день правила 80/20']],
+      tip: 'После этой недели у тебя четыре правила: напитки, мясо, домашняя еда, сладости. Это и есть «настоящая еда».'
+    },
+    lesson: { n: 'Вкус меняется за несколько недель', p: [
+      'Вкусовые клетки на языке обновляются примерно за две недели. Когда сладкого и солёного становится меньше, вкус постепенно настраивается заново.',
+      'Многие замечают это к концу первого месяца: яблоко кажется сладким, а магазинное печенье — приторным. Это не сила воли, а работа тела.',
+      'Тяга к сладкому сильнее всего в первые дни, потом слабеет. Помогают сытный завтрак с белком, вода и сон: усталость часто маскируется под голод.',
+      'Ты прошёл(ла) уровень «Основа», если правила держатся большую часть дней. Следующий уровень — «Ритм»: домашняя кухня и первые тренировки.'
+    ] }
+  }
+];
+/* утренняя зарядка уровня 1: короткие версии упражнений базового курса */
+const PATH_SESS = {
+  p1_7: { n: 'Зарядка 7 минут', c: 'morning', min: '7 мин', items: [['chin_tuck', '8 × 5 с'], ['neck_stretch', '30 с на сторону'], ['shoulder_circles', '45 с'], ['trunk_swings', '1 мин'], ['cat_cow', '8 раз'], ['hip_circles', '8 в каждую сторону'], ['wall_angels', '8 раз']] },
+  p1_10: { n: 'Зарядка 10 минут', c: 'morning', min: '10 мин', items: [['chin_tuck', '8 × 5 с'], ['neck_stretch', '30 с на сторону'], ['shoulder_circles', '45 с'], ['trunk_swings', '1 мин'], ['cat_cow', '8 раз'], ['open_book', '6 на сторону'], ['hip_circles', '8 в каждую сторону'], ['squat_hold', '45 с'], ['calf_raise', '15 раз'], ['wall_angels', '8 раз']] },
+  p1_12: { n: 'Зарядка 12 минут', c: 'morning', min: '12 мин', items: [['chin_tuck', '8 × 5 с'], ['neck_stretch', '30 с на сторону'], ['shoulder_circles', '45 с'], ['trunk_swings', '1 мин'], ['cat_cow', '8 раз'], ['thread_needle', '6 на сторону'], ['open_book', '6 на сторону'], ['hip_circles', '8 в каждую сторону'], ['glute_bridge', '12 раз'], ['squat_hold', '45 с'], ['calf_raise', '15 раз'], ['wall_angels', '10 раз']] },
+  p1_15: { n: 'Зарядка 15 минут', c: 'morning', min: '15 мин', items: [['chin_tuck', '8 × 5 с'], ['neck_stretch', '30 с на сторону'], ['shoulder_circles', '45 с'], ['trunk_swings', '1 мин'], ['cat_cow', '10 раз'], ['thread_needle', '6 на сторону'], ['open_book', '6 на сторону'], ['hip_circles', '8 в каждую сторону'], ['glute_bridge', '12 раз'], ['bird_dog', '6 на сторону'], ['prone_extension', '8 раз'], ['squat_hold', '45 с'], ['calf_raise', '15 раз'], ['wall_angels', '10 раз'], ['childs_pose', '45 с']] }
+};
+Object.assign(SESS, PATH_SESS);
+</script>
 <script>/* src/app.js */
 (function () {
 'use strict';
@@ -7949,12 +8177,12 @@ const dateLong = k => { const d = kd(k); return d.getDate() + ' ' + MONTHS[d.get
 const S = {
   v: 5, onb: 0, start: '', tier: 'b', places: Object.assign({}, PRESETS[1][2]), ovr: {}, week: { b: 1, a: 1, p: 1 },
   done: {}, owned: {}, log: [], xpArch: 0, zones: {}, focus: [], ach: {}, read: {}, habits: {}, tlog: {}, lday: null,
-  sex: '', age: '', stage: '', gear: {}, light: '', extra: { qg: 0, tc: 0 }, gut: null, swap: {}, easier: {}, goals: [], chal: {},
+  sex: '', age: '', stage: '', gear: {}, light: '', extra: { qg: 0, tc: 0 }, gut: null, swap: {}, easier: {}, goals: [], chal: {}, path: null,
   set: { voice: 1, count: 1, sound: 1, vib: 1, gl: 1, holo: 1, ui: 'dark' }, updatedAt: 0
 };
 const UI = { tab: 'today', mv: 'plan', gtab: 'path', day: todayIdx(), q: '', fz: 'all', ft: 'all', view: 'front', sync: 'local', resetAsk: false, showRest: false, prefs: false, allAch: false, allTests: false };
 
-const PKEYS = ['v', 'onb', 'start', 'tier', 'places', 'ovr', 'week', 'done', 'owned', 'log', 'xpArch', 'zones', 'focus', 'ach', 'read', 'habits', 'tlog', 'lday', 'sex', 'age', 'stage', 'gear', 'light', 'extra', 'gut', 'swap', 'easier', 'goals', 'chal', 'set', 'updatedAt'];
+const PKEYS = ['v', 'onb', 'start', 'tier', 'places', 'ovr', 'week', 'done', 'owned', 'log', 'xpArch', 'zones', 'focus', 'ach', 'read', 'habits', 'tlog', 'lday', 'sex', 'age', 'stage', 'gear', 'light', 'extra', 'gut', 'swap', 'easier', 'goals', 'chal', 'path', 'set', 'updatedAt'];
 function persist() { const o = {}; PKEYS.forEach(k => { o[k] = S[k]; }); o.v = 5; return JSON.parse(JSON.stringify(o)); }
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 function apply(d) {
@@ -7978,6 +8206,7 @@ function apply(d) {
   S.gut = isObj(d.gut) ? JSON.parse(JSON.stringify(d.gut)) : null;
   S.chal = isObj(d.chal) ? JSON.parse(JSON.stringify(d.chal)) : {};
   S.xpArch = Number(d.xpArch) || 0;
+  S.path = cleanPath(d.path);
   S.onb = d.onb ? 1 : 0;
   S.start = typeof d.start === 'string' ? d.start : '';
   S.lday = isObj(d.lday) ? d.lday : null;
@@ -8228,7 +8457,9 @@ function stats() {
   const key = S.updatedAt + '|' + t + '|' + S.log.length;
   if (MEMO.k === key && MEMO.v) return MEMO.v;
   const act = new Set(S.log.map(e => e.d));
-  let xp = S.xpArch, minutes = 0, morning = 0, pelvic = 0;
+  let pathXP = 0;
+  if (S.path && isObj(S.path.marks)) Object.entries(S.path.marks).forEach(([d, m]) => { const n = Object.keys(m || {}).length; if (n) { act.add(d); pathXP += 5 * n; } });
+  let xp = S.xpArch + pathXP, minutes = 0, morning = 0, pelvic = 0;
   const zonesUsed = new Set();
   S.log.forEach(e => {
     xp += e.x || 0; minutes += e.m || 0;
@@ -8757,6 +8988,334 @@ function cycler(cv, ids, onSwitch, cycles) {
   return { destroy() { dead = true; clearTimeout(tm); if (m) m.destroy(); }, repaint() { if (m) m.repaint(); } };
 }
 
+/* ---------- единый путь: 5 уровней, линии тело / питание / разум (app2/LEVELS.md) ---------- */
+const PATH_DAYS = 7, PATH_NEED = 5, PATH_W = PATH_W1.length;
+const daysBetween = (a, b) => Math.round((kd(b) - kd(a)) / 864e5);
+function newPath() { const t = today(); return { body: { lvl: 1, wk: 1, start: t }, food: { lvl: 1, wk: 1, start: t }, mind: { lvl: 1, wk: 1, start: t }, marks: {}, freeze: 0 }; }
+function cleanPath(d) {
+  if (!isObj(d)) return null;
+  const p = newPath();
+  PATH_LINES.forEach(([k]) => { const x = isObj(d[k]) ? d[k] : {}; p[k] = { lvl: clamp(Number(x.lvl) || 1, 1, PATH_LV.length), wk: clamp(Number(x.wk) || 1, 1, PATH_W), start: typeof x.start === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.start) ? x.start : today() }; });
+  p.marks = isObj(d.marks) ? JSON.parse(JSON.stringify(d.marks)) : {};
+  p.freeze = Number(d.freeze) || 0;
+  ['goal', 'mins', 'am', 'pm'].forEach(k => { if (typeof d[k] === 'string') p[k] = d[k]; });
+  return p;
+}
+function ensurePath() { if (!S.path) { S.path = newPath(); saveLocal(); } return S.path; }
+const pmarks = (d) => (S.path && S.path.marks[d || today()]) || {};
+function lineMarks(line) { const p = S.path[line]; let n = 0; for (let i = 0; i < PATH_DAYS; i++) if ((S.path.marks[addDays(p.start, i)] || {})[line]) n++; return n; }
+function weekWalks() { const p = S.path.body; let n = 0; for (let i = 0; i < PATH_DAYS; i++) if ((S.path.marks[addDays(p.start, i)] || {}).walk) n++; return n; }
+// новая неделя открывается, когда правило недели отмечено 5 дней из 7; иначе — ещё неделя на том же шаге
+function pathTick() {
+  const P = ensurePath(), news = [];
+  PATH_LINES.forEach(([k, n]) => {
+    const p = P[k];
+    let guard = 0;
+    while (daysBetween(p.start, today()) >= PATH_DAYS && guard++ < 60) {
+      const ok = lineMarks(k) >= PATH_NEED;
+      p.start = addDays(p.start, PATH_DAYS);
+      if (ok && p.lvl === 1) { stepLine(k, 1, true); news.push(n); }
+    }
+  });
+  if (news.length) { commit(); setTimeout(() => toast('Новая неделя: ' + news.join(', ').toLowerCase()), 400); }
+}
+function stepLine(k, dir, keepStart) {
+  const p = S.path[k];
+  if (dir > 0) { if (p.lvl === 1 && p.wk < PATH_W) p.wk++; else if (p.lvl < PATH_LV.length) { p.lvl++; p.wk = 1; } }
+  else { if (p.wk > 1) p.wk--; else if (p.lvl > 1) { p.lvl--; p.wk = p.lvl === 1 ? PATH_W : 1; } }
+  if (!keepStart) p.start = today();
+}
+function pathMark(k, on) {
+  const P = ensurePath(), t = today();
+  const m = P.marks[t] = P.marks[t] || {};
+  const was = !!m[k];
+  if (on === undefined) on = !was;
+  if (on) m[k] = 1; else delete m[k];
+  if (!Object.keys(m).length) delete P.marks[t];
+  const keys = Object.keys(P.marks).sort(); while (keys.length > 200) delete P.marks[keys.shift()];
+  if (was !== !!on) progressed();
+  const d = pmarks();
+  if (on && !was && d.body && d.food && d.mind && ['body', 'food', 'mind'].includes(k)) setTimeout(() => toast('Все три шага дня сделаны. Так держать!'), 200);
+  return on;
+}
+// what the line holds now: level 1 by weeks; levels 2–5 are summaries until their content is written
+const lineWeek = k => { const p = S.path[k]; return PATH_W1[clamp(p.wk, 1, PATH_W) - 1]; };
+const mindStep = () => S.path && S.path.mind.lvl === 1 ? lineWeek('mind').mind : null;
+function pathDay() { const p = S.path.food; return Math.min(PATH_W * PATH_DAYS, (p.wk - 1) * PATH_DAYS + Math.min(PATH_DAYS - 1, Math.max(0, daysBetween(p.start, today()))) + 1); }
+function pathNow() { const h = new Date().getHours(); return h < 12 ? 'body' : h < 18 ? 'food' : 'mind'; }
+function softStreak() { const st = stats(); return st.streak; }
+
+const chk = (on, act, v, label) => `<button class="pchk" data-act="${act}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}"><span class="box">${ic('check')}</span><span>${label}</span></button>`;
+function vToday() {
+  const P = ensurePath(); pathTick();
+  const m = pmarks(), now = pathNow(), st = stats();
+  const f = P.food, lv = PATH_LV[f.lvl - 1];
+  const head = f.lvl === 1 ? `Уровень 1 · неделя ${f.wk}` : `Уровень ${f.lvl} «${lv.n}»`, sub = f.lvl === 1 ? `«Основа» · день ${pathDay()} из ${PATH_W * PATH_DAYS}` : lv.term;
+  const streak = st.streak ? `Серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])}. Один пропуск в неделю серию не прерывает` : 'Сделай любой шаг сегодня — начнётся серия';
+  const tag = k => { const p = P[k]; return p.lvl !== f.lvl || p.wk !== f.wk ? `<span class="ptag">${p.lvl === 1 ? 'неделя ' + p.wk : 'уровень ' + p.lvl}</span>` : ''; };
+  // утро · тело
+  let body;
+  if (P.body.lvl === 1) {
+    const b = lineWeek('body').body, ex = MOVES.cat_cow ? 'cat_cow' : (SESS[b.sid].items.find(x => MOVES[x[0]]) || [])[0];
+    const walks = b.walk ? weekWalks() : 0;
+    body = `<section class="card pcard" data-k="body" data-now="${now === 'body' ? 1 : 0}" id="pc-body">
+      <div class="pc-h"><span class="pc-k">Утро · тело</span>${tag('body')}</div>
+      <div class="pc-m">${ex ? `<span class="pc-th">${thumb(ex)}</span>` : ''}<div><h2 class="pc-t">${esc(b.n)}</h2><p class="pc-d">${esc(b.d)}</p></div></div>
+      <div class="pc-a"><button class="btn" data-act="go-s" data-v="~${b.sid}">${ic('play')}Начать</button><button class="btn ghost sm" data-act="open-s" data-v="~${b.sid}">Состав</button></div>
+      ${chk(m.body, 'pmark', 'body', 'Зарядка сделана')}
+      ${b.walk ? `<div class="pc-walk">${chk(m.walk, 'pmark', 'walk', `Прогулка ${b.walk} минут сегодня`)}<span class="small muted">На неделе: ${walks} из 2</span></div>` : ''}
+      ${P.mins && P.mins !== '10' ? `<button class="linkbtn" data-act="open-s" data-v="~neck">Есть ещё время? Комплекс для шеи, 12–15 минут</button>` : ''}
+    </section>`;
+  } else {
+    const L = PATH_LV[P.body.lvl - 1];
+    body = `<section class="card pcard" data-k="body" data-now="${now === 'body' ? 1 : 0}" id="pc-body"><div class="pc-h"><span class="pc-k">Утро · тело</span><span class="ptag">уровень ${P.body.lvl}</span></div>
+      <h2 class="pc-t">${esc(L.n)}</h2><p class="pc-d">${esc(L.body)} Подробные недели уровня готовятся — пока занимайся по курсу тела.</p>
+      <div class="pc-a"><button class="btn" data-act="tab" data-v="plan">${ic('play')}Курс тела</button></div>${chk(m.body, 'pmark', 'body', 'Занятие сделано')}</section>`;
+  }
+  // день · питание
+  let food;
+  if (f.lvl === 1) {
+    const fd = lineWeek('food').food, n = lineMarks('food'), left = PATH_DAYS - Math.max(0, daysBetween(f.start, today()));
+    const ready = n >= PATH_NEED && f.wk < PATH_W;
+    food = `<section class="card pcard" data-k="food" data-now="${now === 'food' ? 1 : 0}" id="pc-food">
+      <div class="pc-h"><span class="pc-k">День · питание</span><span class="ptag">правило недели</span></div>
+      <h2 class="pc-t">${esc(fd.n)}</h2>
+      <p class="pc-d"><b>Убираем:</b> ${esc(fd.out)}</p>
+      <p class="pc-d"><b>Чем заменить:</b> ${esc(fd.swap.slice(0, 3).map(x => x.split(' — ')[0].split(':')[0]).join(', ').toLowerCase())}.</p>
+      <div class="pc-a"><button class="btn ghost sm" data-act="pfood" data-v="${f.wk}">Почему это работает</button></div>
+      ${chk(m.food, 'pmark', 'food', 'Держу правило сегодня')}
+      <div class="pc-prog"><div class="pdots">${Array.from({ length: PATH_NEED }, (_, i) => `<i data-on="${i < n ? 1 : 0}"></i>`).join('')}</div><span class="small muted">${n >= PATH_NEED ? 'Неделя засчитана' : `${n} из ${PATH_NEED} дней · осталось ${left} ${plural(left, ['день', 'дня', 'дней'])}`}</span></div>
+      ${ready ? `<div class="tip"><p>Правило держится ${n} ${plural(n, ['день', 'дня', 'дней'])} — неделя засчитана. Следующий шаг откроется сам через ${left} ${plural(left, ['день', 'дня', 'дней'])}, или можно перейти сейчас.</p><button class="btn sm ghost" data-act="pnext" data-v="all">Неделя ${f.wk + 1}</button></div>` : ''}
+    </section>`;
+  } else {
+    food = `<section class="card pcard" data-k="food" data-now="${now === 'food' ? 1 : 0}" id="pc-food"><div class="pc-h"><span class="pc-k">День · питание</span><span class="ptag">уровень ${f.lvl}</span></div>
+      <h2 class="pc-t">${esc(lv.n)}</h2><p class="pc-d">${esc(lv.food)} Шаги уровня готовятся — пока держи четыре правила «Основы».</p>
+      <div class="pc-a"><button class="btn ghost sm" data-act="tab" data-v="food">Раздел «Питание»</button></div>${chk(m.food, 'pmark', 'food', 'Держу правило сегодня')}</section>`;
+  }
+  // вечер · разум
+  let mind;
+  if (P.mind.lvl === 1) {
+    const md = lineWeek('mind').mind;
+    const btn = md.k === 'med' ? `<button class="btn" data-act="pmed" data-v="${md.id}">${ic('play')}Слушать</button>` : `<button class="btn" data-act="breath" data-v="${md.k}|${md.min}|mind">${ic('play')}Начать</button>`;
+    mind = `<section class="card pcard" data-k="mind" data-now="${now === 'mind' ? 1 : 0}" id="pc-mind">
+      <div class="pc-h"><span class="pc-k">${esc(md.when || 'Вечер')} · разум</span>${tag('mind')}</div>
+      <h2 class="pc-t">${esc(md.n)}</h2><p class="pc-d">${esc(md.d)}</p>
+      <div class="pc-a">${btn}</div>
+      ${chk(m.mind, 'pmark', 'mind', 'Сделано')}
+    </section>`;
+  } else {
+    const L = PATH_LV[P.mind.lvl - 1], c = L.courses.find(x => x[0] === 'mind');
+    mind = `<section class="card pcard" data-k="mind" data-now="${now === 'mind' ? 1 : 0}" id="pc-mind"><div class="pc-h"><span class="pc-k">Вечер · разум</span><span class="ptag">уровень ${P.mind.lvl}</span></div>
+      <h2 class="pc-t">${esc(c ? c[1] : L.n)}</h2><p class="pc-d">${esc(L.mind)}</p>
+      <div class="pc-a">${c ? `<button class="btn" data-act="mind" data-v="${c[3]}">${ic('play')}Открыть курс</button>` : ''}</div>${chk(m.mind, 'pmark', 'mind', 'Сделано')}</section>`;
+  }
+  const les = lineWeek('food').lesson;
+  const lesson = `<button class="card plesson" data-act="plesson" data-v="${f.wk}">${ic('book')}<span><small>Урок на 2 минуты${m.lesson ? ' · прочитано' : ''}</small><b>${esc(les.n)}</b></span>${ic('chev')}</button>`;
+  return `<div class="ptoday">
+  <div class="phead"><div class="lbl">${greet()} · ${esc(sub)}</div><h1 class="ph-l">${esc(head)}</h1><p class="small muted pstreak">${ic('flame', 'fl')}<span>${esc(streak)}</span></p></div>
+  <div class="split"><div class="col">${body}${food}</div><div class="col">${mind}${lesson}
+  <button class="card psos" data-act="sos"><b>SOS</b><span>Тревожно или не по себе? 3 минуты спокойного дыхания</span></button>
+  <p class="small muted pmore">Курс тела по неделям, медитации, питание и знания — в «Практиках». Лёгкий день, привычки и награды — в разделе «Я».</p>
+  </div></div></div>`;
+}
+function mountToday() { }
+
+function openFoodStep(wk) {
+  const w = PATH_W1[clamp(Number(wk) || 1, 1, PATH_W) - 1], fd = w.food;
+  const html = sheetHead(fd.n, `<div class="tagrow"><span class="tag">Уровень 1 · неделя ${PATH_W1.indexOf(w) + 1}</span><span class="tag">5 дней из 7</span></div>`) +
+    `<div class="blk"><h3>Убираем</h3><p>${esc(fd.out)}</p></div>
+    <div class="blk"><h3>Чем заменить</h3><ul class="pl">${fd.swap.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="blk"><h3>Почему это работает</h3><p>${esc(fd.why)}</p></div>
+    ${fd.label ? `<div class="blk"><h3>Как читать этикетку</h3><ul class="pl">${fd.label.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="blk"><h3>Если — то</h3><div class="ift">${fd.ifthen.map(([a, b]) => `<div><b>Если ${esc(a.charAt(0).toLowerCase() + a.slice(1))}</b><span>→ ${esc(b)}</span></div>`).join('')}</div></div>
+    ${fd.tip ? `<p class="tipl">${esc(fd.tip)}</p>` : ''}
+    <details class="more"><summary>Фон уровня: пищеварение</summary><div class="gut1">${PATH_GUT1.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p class="small muted">Это не правило недели: просто мягко двигайся к этому весь уровень.</p></details>
+    <p class="small muted">Свободный день — не срыв: неделя засчитывается, если правило держится 5 дней из 7. Материал для общего здоровья, он не заменяет врача: при болезнях пищеварения и особых диетах посоветуйтесь со своим специалистом.</p>`;
+  openSheet(html);
+}
+function openPathLesson(wk) {
+  const w = PATH_W1[clamp(Number(wk) || 1, 1, PATH_W) - 1], l = w.lesson, read = pmarks().lesson;
+  const html = sheetHead(l.n, `<div class="tagrow"><span class="tag">2 минуты</span><span class="tag">Неделя ${PATH_W1.indexOf(w) + 1}</span></div>`) +
+    `<div class="lesson-b">${l.p.map(p => `<p>${esc(p)}</p>`).join('')}</div><p class="small muted">Это не замена врача: если что-то беспокоит, обсудите со своим специалистом.</p>` +
+    (read ? `<p class="done-l">${ic('check')}Прочитано сегодня</p>` : `<button class="btn wide" data-act="plesson-ok">${ic('check')}Прочитано</button>`);
+  openSheet(html);
+}
+
+/* дыхание и тишина: круг растёт на вдохе 4 с и сжимается на выдохе 6 с; SOS — 3 минуты */
+const BR = { on: false, raf: 0 };
+function openBreath(kind, min, src) {
+  closeSheet();
+  audioInit();
+  let el = document.getElementById('breath');
+  if (!el) { el = document.createElement('section'); el.id = 'breath'; el.className = 'breath'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'br-t'); document.getElementById('app').appendChild(el); }
+  const title = kind === 'quiet' ? 'Тишина' : kind === 'sos' ? 'SOS · дыхание' : 'Дыхание';
+  Object.assign(BR, { on: true, kind, src, dur: min * 60, acc: 0, t0: performance.now(), paused: false, done: false });
+  el.innerHTML = `<div class="br-top"><h2 id="br-t">${title}</h2><button class="iconbtn" data-act="br-x" aria-label="Закрыть">${ic('close')}</button></div>
+    <div class="br-mid"><div class="br-orb" id="br-orb"><span id="br-ph">Вдох</span></div><p class="br-hint" id="br-hint">${kind === 'quiet' ? 'Просто замечай дыхание. Мысли уходят — мягко возвращайся.' : 'Вдох носом на 4 счёта, выдох медленно на 6.'}</p></div>
+    <div class="br-bot"><div class="br-time num" id="br-time">${fmtTime(min * 60)}</div><div class="bar"><i id="br-bar" style="width:0%"></i></div>
+    <div class="acts"><button class="btn ghost" data-act="br-pause" id="br-pause">Пауза</button><button class="btn" data-act="br-end">Закончить</button></div></div>`;
+  el.hidden = false; document.body.style.overflow = 'hidden';
+  wakeOn();
+  cancelAnimationFrame(BR.raf);
+  const orb = el.querySelector('#br-orb'), ph = el.querySelector('#br-ph'), tm = el.querySelector('#br-time'), bar = el.querySelector('#br-bar');
+  let lastPh = '';
+  const loop = () => {
+    if (!BR.on) return;
+    BR.raf = requestAnimationFrame(loop);
+    const t = BR.paused ? BR.acc : BR.acc + (performance.now() - BR.t0) / 1000;
+    const c = t % 10, inh = c < 4, k = inh ? c / 4 : 1 - (c - 4) / 6;
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * k);
+    orb.style.setProperty('--s', (0.55 + 0.45 * e).toFixed(3));
+    const p = BR.paused ? 'Пауза' : inh ? 'Вдох' : 'Выдох';
+    if (p !== lastPh) { ph.textContent = p; lastPh = p; }
+    const left = Math.max(0, BR.dur - t);
+    tm.textContent = fmtTime(Math.ceil(left));
+    bar.style.width = Math.min(100, t / BR.dur * 100).toFixed(1) + '%';
+    if (left <= 0 && !BR.done) breathDone(true);
+  };
+  loop();
+}
+function breathPause() { if (!BR.on) return; if (BR.paused) { BR.t0 = performance.now(); BR.paused = false; } else { BR.acc += (performance.now() - BR.t0) / 1000; BR.paused = true; } const b = document.getElementById('br-pause'); if (b) b.textContent = BR.paused ? 'Дальше' : 'Пауза'; }
+function breathDone(full) {
+  const t = BR.paused ? BR.acc : BR.acc + (performance.now() - BR.t0) / 1000;
+  BR.done = true; BR.on = false; cancelAnimationFrame(BR.raf); wakeOff();
+  const el = document.getElementById('breath'); if (el) { el.hidden = true; el.innerHTML = ''; }
+  document.body.style.overflow = '';
+  if (t >= 20) mindAdd(Math.min(t, BR.dur), true);
+  if (full) { beep(528, 0.5, 0.15); }
+  if (BR.src === 'mind' && t >= BR.dur * 0.8) { pathMark('mind', true); toast('Готово: шаг «Разум» на сегодня сделан'); }
+  else if (full) toast('Готово. Хорошо, что нашлось время для себя');
+  if (UI.tab === 'today' && !ovOpen()) render();
+}
+function lightRowH() { return `<button class="lrow lightday" data-act="light" role="switch" aria-checked="${isLight() ? 'true' : 'false'}"><span>Лёгкий день<small>Устали, плохо спали или нездоровится — меньше подходов в курсе тела, без интервалов</small></span><span class="toggle" aria-hidden="true"></span></button>`; }
+
+/* «Путь»: лестница из 5 уровней, у каждого три линии; курсы следующих уровней видны с пометкой */
+function vPath() {
+  const P = ensurePath(); pathTick();
+  const cur = Math.min(P.body.lvl, P.food.lvl, P.mind.lvl), top = Math.max(P.body.lvl, P.food.lvl, P.mind.lvl);
+  const lineRow = (k, n, li) => {
+    const p = P[k];
+    const pct = p.lvl > li ? 100 : p.lvl < li ? 0 : li === 1 ? Math.round(((p.wk - 1) + Math.min(1, lineMarks(k) / PATH_NEED)) / PATH_W * 100) : 5;
+    const txt = p.lvl > li ? 'пройдено' : p.lvl < li ? '' : li === 1 ? `неделя ${p.wk} из ${PATH_W}` : 'сейчас здесь';
+    return `<div class="pl-row" data-k="${k}"><span>${n}</span><div class="bar"><i style="width:${pct}%"></i></div><small>${txt}</small></div>`;
+  };
+  const levels = PATH_LV.map((L, i) => {
+    const li = i + 1, on = li >= cur && li <= top, done = li < cur, lock = li > top;
+    const weeks = li === 1 ? `<details class="more"${on ? ' open' : ''}><summary>4 недели уровня</summary><ol class="p1w">${PATH_W1.map((w, j) => `<li data-on="${P.food.lvl === 1 && P.food.wk === j + 1 ? 1 : 0}"><b>Неделя ${j + 1}</b><span>${esc(w.food.short)} · ${esc(w.body.n.toLowerCase())}${w.body.walk ? ' + прогулки' : ''} · ${esc(w.mind.n.split(' «')[0].toLowerCase())}${w.mind.id ? ' ' + w.mind.id : ''}</span></li>`).join('')}</ol></details>` : '';
+    const courses = L.courses.length ? `<div class="pcs">${L.courses.map(([k, n, act, v]) => `<button class="pc-c" data-act="${act}" data-v="${v}">${lock ? ic('lock') : ''}<span>${esc(n)}</span></button>`).join('')}</div>` : '';
+    return `<li class="plv" data-on="${on ? 1 : 0}" data-done="${done ? 1 : 0}"><div class="plv-n">${done ? ic('check') : li}</div><div class="plv-b">
+      <div class="plv-h"><b>${esc(L.n)}</b><small>${esc(L.term)}${li === 1 ? ' · бесплатно' : li > top ? ` · ${ic('lock')} откроется на уровне ${li}, в тестовой версии открыто` : ' · подписка'}</small></div>
+      ${on || done ? `<div class="pl-rows">${PATH_LINES.map(([k, n]) => lineRow(k, n, li)).join('')}</div>` : ''}
+      <dl class="plv-l"><dt>Питание</dt><dd>${esc(L.food)}</dd><dt>Тело</dt><dd>${esc(L.body)}</dd><dt>Разум</dt><dd>${esc(L.mind)}</dd></dl>
+      ${weeks}${courses}</div></li>`;
+  }).join('');
+  const lines = PATH_LINES.map(([k, n]) => { const p = P[k]; return `<div class="pline"><div><b>${n}</b><small>уровень ${p.lvl}${p.lvl === 1 ? ', неделя ' + p.wk : ''}</small></div><div class="acts"><button class="btn sm ghost" data-act="pstep" data-v="${k}|-1"${p.lvl === 1 && p.wk === 1 ? ' disabled' : ''}>Шаг назад</button><button class="btn sm ghost" data-act="pstep" data-v="${k}|1"${p.lvl === PATH_LV.length ? ' disabled' : ''}>Уже умею</button></div></div>`; }).join('');
+  const progs = [
+    ['Курс тела по неделям', 'Зарядки, осанка, сила и восстановление: три уровня курса.', 'var(--c-move)', 'tab', 'plan'],
+    ['Путь света', 'Курс медитаций по неделям: от расслабления к внутреннему свету.', 'var(--c-mind)', 'mind', 'put-sveta'],
+    ['Путь творца', 'Продолжение «Пути света»: открыть, делать, направлять, отпускать.', 'var(--c-mind)', 'mind', 'put-tvorca'],
+    ['Питание и ЖКТ по этапам', 'Протоколы, чек-лист, меню и знания о пищеварении.', 'var(--c-food)', 'tab', 'food']
+  ];
+  return `<div class="col pathcol">
+  <section class="card pathhead"><div class="ph-k">Путь · 5 уровней</div><h2 class="ph-h">Шаг за шагом к здоровому телу и спокойной голове</h2>
+  <p class="small muted">На каждом уровне — свой шаг в питании, теле и разуме. Новая неделя открывается, когда шаг держится 5 дней из 7. Линии могут идти на разных уровнях.</p></section>
+  <ol class="plad">${levels}</ol>
+  <h2 class="h3 ph-sub">Мои линии</h2>
+  <section class="card plines">${lines}<p class="small muted">«Шаг назад» возвращает линию на неделю или уровень назад — очки и серия сохраняются. «Уже умею» — если этот шаг давно в твоей жизни.</p></section>
+  <h2 class="h3 ph-sub">Все программы</h2>
+  ${progs.map(([n, d, c, act, v]) => `<button class="card prog" data-act="${act}" data-v="${v}" style="--pc:${c}"><span class="pg-n">${esc(n)}</span><span class="pg-d">${esc(d)}</span></button>`).join('')}
+  </div>`;
+}
+
+/* вход для новичка: фраза, три вопроса, план, напоминания, первое действие */
+function ovOnb() {
+  const o = UI.onb, st = o.step;
+  const N = 5, si = st === 'pro' ? 1 : st;
+  const dots = `<div class="dots" aria-label="Шаг ${si + 1} из ${N}">${Array.from({ length: N }, (_, i) => `<i data-on="${i <= si ? 1 : 0}"></i>`).join('')}</div>`;
+  const w = PATH_W1[0];
+  let body = '', next = 'Дальше';
+  if (st === 0) {
+    body = `<div class="onb-hero"><div class="onb-orb" aria-hidden="true"></div><h1 class="onb-t">Ось<i>.</i></h1>
+      <p class="lead">Шаг за шагом к здоровому телу и спокойной голове</p>
+      <p class="muted">Каждый день три коротких шага: утром тело, днём питание, вечером тишина. Одно новое в неделю — и через месяц это уже привычки.</p></div>`;
+    next = 'Начать';
+  } else if (st === 1) {
+    body = `<h1 class="h1">Три вопроса</h1><p class="muted">Это займёт минуту.</p>
+      <h2 class="onb-q">Кто ты и сколько лет</h2>${segBtns('o2', 'sex:' + o.sex, [['sex:m', 'Мужчина'], ['sex:f', 'Женщина']])}${segBtns('o2', 'age:' + o.age, [['age:', 'до 40'], ['age:40', '40–59'], ['age:60', '60+']])}
+      <h2 class="onb-q">Что сейчас важнее</h2>${segBtns('o2', 'goal:' + o.goal, [['goal:energy', 'Энергия'], ['goal:back', 'Спина и тело'], ['goal:calm', 'Стресс и сон'], ['goal:food', 'Питание']])}
+      <h2 class="onb-q">Сколько минут в день</h2>${segBtns('o2', 'mins:' + o.mins, [['mins:10', '10 минут'], ['mins:20', '20 минут'], ['mins:30', '30 минут']])}`;
+  } else if (st === 'pro') {
+    body = `<h1 class="h1">Что уже есть в жизни</h1><p class="muted">Отметь, что делаешь давно и без труда. Эта линия начнётся со второго уровня, остальные — с первого.</p>
+      <div class="onb-p">${[['food', 'Питание', 'Почти не пью сладких напитков, не ем колбасу, полуфабрикаты и магазинные сладости'], ['body', 'Тело', 'Делаю зарядку или тренируюсь 3 раза в неделю и чаще'], ['mind', 'Разум', 'Медитирую или делаю дыхательные практики 10 минут несколько раз в неделю']].map(([k, n, d]) => `<button class="op" data-act="o2pro" data-v="${k}" aria-pressed="${o.pro[k] ? 'true' : 'false'}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+  } else if (st === 2) {
+    const accent = { energy: 'Акцент — энергия: вода вместо сладких напитков уже на этой неделе даёт ровнее силы днём.', back: 'Акцент — спина: зарядка начинается с шеи и позвоночника.', calm: 'Акцент — спокойствие: кнопка SOS с дыханием всегда вверху экрана.', food: 'Акцент — питание: каждую неделю одно правило, у каждого «убираем» есть «чем заменить».' }[o.goal] || '';
+    body = `<div class="lbl">Твой план</div><h1 class="h1">Уровень 1 «Основа» · неделя 1</h1><p class="muted">Три шага на каждый день — около ${w.body.min + w.mind.min} минут вместе.</p>
+      <ul class="onb-plan">
+        <li data-k="body"><small>Утро · тело</small><b>${esc(w.body.n)}</b><span>Шея, плечи, позвоночник — без прыжков и без боли</span></li>
+        <li data-k="food"><small>День · питание</small><b>${esc(w.food.n)}</b><span>Вода, чай, компот без сахара, морс</span></li>
+        <li data-k="mind"><small>Вечер · разум</small><b>${esc(w.mind.n)}</b><span>Вдох на 4, выдох на 6</span></li>
+      </ul>
+      ${accent ? `<p class="small">${esc(accent)}</p>` : ''}
+      <p class="small muted">Слушай тело: если больно — делай движение меньше. Приложение не заменяет врача; при беременности, после травм и операций начинай особенно мягко.</p>`;
+  } else if (st === 3) {
+    body = `<h1 class="h1">Когда напомнить?</h1><p class="muted">Утром — о зарядке, вечером — о тишине.</p>
+      <div class="onb-tm"><label><span>Утро</span><input type="time" id="o2am" value="${esc(o.am)}"></label><label><span>Вечер</span><input type="time" id="o2pm" value="${esc(o.pm)}"></label></div>
+      <p class="small muted">Время сохранится. Сами напоминания появятся в ближайшем обновлении приложения.</p>
+      <div class="care home"><b>Ось на экране «Домой»</b><p>На iPhone: в Safari нажми «Поделиться» → «На экран „Домой“». На Android: меню ⋮ → «Добавить на главный экран». Приложение будет открываться как обычное.</p></div>`;
+  } else {
+    body = `<h1 class="h1">Начнём прямо сейчас?</h1><p class="muted">Первый шаг — самый важный. Выбери, что ближе.</p>
+      <div class="onb-p"><button class="op big" data-act="o2go" data-v="breath"><b>3 минуты дыхания</b><small>Сесть удобно и подышать с кругом. Можно прямо здесь.</small></button>
+      <button class="op big" data-act="o2go" data-v="body"><b>Зарядка 7 минут</b><small>Встать и мягко размять шею, плечи и спину.</small></button></div>`;
+    next = 'Позже, сначала осмотрюсь';
+  }
+  const foot = st === 4 ? `<button class="btn ghost grow" data-act="o2go" data-v="">${next}</button>`
+    : `${st !== 0 ? `<button class="btn ghost" data-act="o2back">Назад</button>` : ''}<button class="btn grow" data-act="o2next">${next}</button>`;
+  const html = `<div class="ov-top"><div class="wrap"><h2 id="ov-title" class="sr">Знакомство</h2>${dots}<span class="grow"></span><button class="linkbtn" data-act="o2go" data-v="">Пропустить</button></div></div>
+    <div class="wrap ov-body onb">${body}<div class="onb-f">${foot}</div>${st === 0 ? `<button class="linkbtn onb-pro" data-act="o2pro-start">Я не новичок</button>` : ''}</div>`;
+  return { html };
+}
+function onbSaveTimes() { const a = document.getElementById('o2am'), p = document.getElementById('o2pm'); if (a && a.value) UI.onb.am = a.value; if (p && p.value) UI.onb.pm = p.value; }
+function finishOnb(skip, then) {
+  const o = UI.onb || {};
+  onbSaveTimes();
+  if (!skip || o.sex) {
+    S.sex = o.sex || S.sex || 'm';
+    S.age = o.age || '';
+    if (S.sex !== 'f') S.stage = '';
+    S.tier = 'b';
+  }
+  const P = S.path = S.path || newPath();
+  if (o.pro) PATH_LINES.forEach(([k]) => { if (o.pro[k]) { P[k] = { lvl: 2, wk: 1, start: today() }; } });
+  ['goal', 'mins', 'am', 'pm'].forEach(k => { if (o[k]) P[k] = o[k]; });
+  S.onb = 1;
+  if (!S.sex) S.sex = 'm';
+  if (!S.start) S.start = today();
+  commit();
+  applySex();
+  OV.stack = OV.stack.filter(x => x[0] !== 'onb');
+  renderOv();
+  UI.tab = 'today';
+  render();
+  try { history.replaceState(null, '', '#today'); } catch (e) { }
+  if (then === 'breath') openBreath('breath', 3, 'mind');
+  else if (then === 'body') { const s = SESS.p1_7; openPlayer({ kind: 's', sid: 'p1_7', key: null, title: s.n }, s.items, true); }
+}
+function o2Act(act, v, b) {
+  const o = UI.onb;
+  if (act === 'o2') { const [k, val] = v.split(':'); o[k] = val; pressOne(b, '[data-act="o2"][data-v^="' + k + ':"]'); return true; }
+  if (act === 'o2next') {
+    if (o.step === 1 && !o.sex) { toast('Выбери, кто будет заниматься'); return true; }
+    if (o.step === 3) onbSaveTimes();
+    o.step = o.step === 'pro' ? 2 : (o.step === 1 && o.pro) ? 'pro' : o.step + 1;
+    renderOv(); return true;
+  }
+  if (act === 'o2back') { onbSaveTimes(); o.step = o.step === 'pro' ? 1 : o.step === 2 && o.pro ? 'pro' : Math.max(0, o.step - 1); renderOv(); return true; }
+  if (act === 'o2pro-start') { o.pro = { food: 0, body: 0, mind: 0 }; o.step = 1; renderOv(); return true; }
+  if (act === 'o2pro') { o.pro[v] = o.pro[v] ? 0 : 1; b.setAttribute('aria-pressed', o.pro[v] ? 'true' : 'false'); return true; }
+  if (act === 'o2go') { finishOnb(!v && o.step < 2, v); return true; }
+  return false;
+}
+
 /* ---------- top bar and tabs ---------- */
 /* bottom menu: four sections, as in Headspace and Fitbit — themes (body, mind, food, knowledge) live as filters inside «Практики» */
 const TABS = [['today', 'Сегодня', 'sun'], ['lib', 'Практики', 'lib'], ['path', 'Путь', 'path'], ['progress', 'Я', 'me']];
@@ -8769,6 +9328,7 @@ function renderTop() {
   document.getElementById('app').dataset.tier = S.tier;
   document.getElementById('app').dataset.tab = UI.tab;
   document.getElementById('stats').innerHTML =
+    `<button class="pill sos" data-act="sos" aria-label="SOS: 3 минуты спокойного дыхания">SOS</button>` +
     `<button class="pill" data-act="tab" data-v="progress" data-on="${st.streak > 0 ? 1 : 0}" aria-label="Серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])} подряд">${ic('flame', 'fl')}<span>${st.streak}</span></button>` +
     `<button class="pill lv" data-act="tab" data-v="progress" aria-label="Уровень ${esc(lvlTitle(st.lvl))}">${ic('vert', 'vt')}<span>${vcode(st.lvl)}</span></button>`;
   document.getElementById('tabs').innerHTML = TABS.map(([k, n, icon]) =>
@@ -8786,81 +9346,6 @@ function lessonOfDay() {
   S.lday = { d: t, id };
   saveLocal();
   return id;
-}
-function vToday() {
-  const st = stats(), tp = todayPlan(), t = TIERS[S.tier], wc = weekCounts(S.tier, tp.week);
-  const nx = tp.next;
-  const dayStr = DAYS_FULL[tp.day] + ', ' + dateLong(today());
-  let hero;
-  if (nx) {
-    const place = PLACES[placeOf(S.tier, tp.day, nx.sid)];
-    hero = `<section class="card hero">
-      <div class="stage hs"><canvas id="hero-cv" aria-hidden="true"></canvas>
-        <div class="over"><span class="tag" id="hero-ex"></span><span class="tag">${sessMin(nx.s)}</span></div></div>
-      <div class="hb">
-        <div><div class="lbl">${nx.s.c === 'morning' ? 'Зарядка' : 'Тренировка дня'}</div><h1 class="h1">${esc(nx.s.n)}</h1></div>
-        <div class="meta"><span class="tag">${nx.s.items.length} ${plural(nx.s.items.length, ['упражнение', 'упражнения', 'упражнений'])}</span><span class="tag">${ic('pin')}${esc(place)}</span></div>
-        <div class="acts"><button class="btn" data-act="go-s" data-v="${nx.key}~${nx.sid}">${ic('play')}Начать</button><button class="btn ghost" data-act="open-s" data-v="${nx.key}~${nx.sid}">${ic('list')}Состав</button></div>
-      </div></section>`;
-  } else {
-    hero = `<section class="card hero calm">
-      <div class="stage hs"><canvas id="hero-cv" aria-hidden="true"></canvas></div>
-      <div class="hb"><div><div class="lbl">План на сегодня</div><h1 class="h1">Всё сделано</h1></div>
-      <p class="muted">Хорошая работа. Если хочется ещё, возьмите комплекс для своей зоны или разминку для офиса.</p></div></section>`;
-  }
-  const rows = tp.list.map(x => {
-    const isNext = nx && x.key === nx.key;
-    return `<button class="srow" data-act="open-s" data-v="${x.key}~${x.sid}" data-done="${x.done ? 1 : 0}" data-next="${isNext ? 1 : 0}"><span class="st">${x.done ? ic('check') : ''}</span><span><b>${esc(x.s.n)}</b><small>${x.s.c === 'morning' ? 'Зарядка, ' : ''}${sessMin(x.s)}</small></span><span class="go">${x.done ? 'Готово' : ic('chev')}</span></button>`;
-  }).join('');
-  const stText = st.streak ? `Серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])} подряд${st.activeToday ? '' : '. Позанимайтесь сегодня, чтобы не прервать'}` : 'Начните серию сегодня';
-  const lastWeek = tp.week >= t.weeks;
-  const ready = wc.total && wc.done >= Math.ceil(wc.total * 0.7);
-  const weekTip = ready ? (lastWeek
-    ? `<div class="tip"><p>Уровень почти пройден. Повторите тесты и, если всё без боли, переходите дальше.</p><button class="btn sm ghost" data-act="tab" data-v="progress">К тестам</button></div>`
-    : `<div class="tip"><p>Неделя закрыта на ${Math.round(wc.done / wc.total * 100)}%. Можно переходить к следующей.</p><button class="btn sm ghost" data-act="week" data-v="1">Неделя ${tp.week + 1}</button></div>`) : '';
-  const focus = S.focus.length ? `<div class="sec-h"><h2>Ваши зоны</h2><button class="lnk" data-act="tab" data-v="body">Все зоны</button></div>
-    <div class="zrow">${S.focus.map(zoneCard).join('')}</div>`
-    : `<section class="card pick-z"><div><h2 class="h3">Что беспокоит?</h2><p class="small muted">Выберите зоны: шея, плечи, поясница, таз. Для каждой — лестница упражнений от мягких к сильным.</p></div><button class="btn sm" data-act="tab" data-v="body">${ic('target')}Выбрать</button></section>`;
-  const lid = lessonOfDay(), th = THEORY[lid];
-  const hd = S.habits[today()] || {};
-  const hab = HABITS[S.tier];
-  const office = SESS.office ? `<section class="card office"><div class="oth">${thumb(SESS.office.items[0][0])}</div><div><h2 class="h3">Засиделись?</h2><p class="small muted">Разминка прямо у рабочего стола, ${esc(SESS.office.min)}.</p></div><button class="btn sm ghost" data-act="open-s" data-v="~office" aria-label="Открыть разминку для офиса">${ic('play')}</button></section>` : '';
-  const lightRow = `<button class="lrow lightday" data-act="light" role="switch" aria-checked="${isLight() ? 'true' : 'false'}"><span>Лёгкий день<small>Устали, плохо спали или нездоровится — меньше подходов, без интервалов</small></span><span class="toggle" aria-hidden="true"></span></button>`;
-  const pregNote = S.sex === 'f' && S.stage === 'preg' ? `<section class="card care"><b>Мягкий режим для беременности</b><p>Без прыжков, упражнений лёжа на животе и долгих лёжа на спине. Остановитесь и свяжитесь с врачом, если появились кровотечение, головокружение, боль в груди или животе, регулярные схватки.</p><button class="btn sm ghost" data-act="lesson" data-v="th_preg">Подробнее</button></section>` : '';
-  const weekText = wc.done ? `Сделано ${wc.done} из ${wc.total} занятий недели` : `На этой неделе ${wc.total} ${plural(wc.total, ['занятие', 'занятия', 'занятий'])}, сегодня ${tp.list.length}`;
-  const more = [
-    `<section class="card lesson mini">
-    <div class="lt">${ic('book')}<span class="lbl">Урок дня, одна минута</span></div>
-    <h2 class="h3">${esc(th.n)}</h2><p class="muted clamp3">${esc(th.p[0])}</p>
-    <div class="acts"><button class="btn sm ghost" data-act="lesson" data-v="${lid}">Читать</button>${S.read[lid] ? '<span class="tag">Прочитано</span>' : '<span class="xp">+10 XP</span>'}</div>
-  </section>`,
-    office,
-    S.focus.length ? '' : focus
-  ].filter(Boolean);
-  return `<div class="split"><div class="col">
-  <div class="hello"><h1 class="h2">${greet()}</h1><p class="muted">${esc(dayStr)}</p></div>
-  ${hero}
-  <section class="card lightcard">${lightRow}</section>
-  ${mindCard()}
-  ${pregNote}
-  <section class="card weekcard">
-    <div class="ring">${ring(wc.done, wc.total, 32, 7)}<div class="rv">${tp.week}<small>неделя</small></div></div>
-    <div><b class="h3">Неделя ${tp.week} из ${t.weeks}</b><div class="small muted">${weekText}</div><div class="small muted">${stText}</div>${st.lvl < 25 ? `<div class="small muted">До уровня ${esc(VERT[st.lvl])}: ${lvlXP(st.lvl + 1) - st.xp} XP</div>` : ''}
-      <div class="wdays">${DAYS.map((n, i) => { const v = dayStatus(S.tier, tp.week, i); return `<div class="wd" data-v="${v}"${i === tp.day ? ' data-today="1"' : ''}><i>${v === 'all' ? ic('check') : ''}</i>${n}</div>`; }).join('')}</div>
-    </div>${weekTip}
-  </section>
-  </div><div class="col">
-  ${dayRings()}
-  <section class="slist" id="sl" aria-label="План на сегодня">${rows}</section>
-  <section class="card" id="habcard"><div class="sec-h tight"><h2 class="h3">Привычки дня</h2><span class="small muted" id="hab-n">${Object.keys(hd).length} из ${hab.length}</span></div>
-    <div class="habits">${hab.map(([h], i) => `<button class="hrow" data-act="habit" data-v="${i}" aria-pressed="${hd[i] ? 'true' : 'false'}"><span class="box">${ic('check')}</span><span>${esc(h)}</span><span class="xp">+5</span></button>`).join('')}</div>
-  </section>
-  ${gutCard()}
-  </div></div>
-  ${S.focus.length ? focus : ''}
-  <div class="sec-h"><h2>Ещё сегодня</h2></div>
-  <div class="hscroll">${more.join('')}</div>
-`;
 }
 // three rings of the day: movement (today's sessions), nutrition (today's checklist), habits
 function dayRings() {
@@ -8896,20 +9381,6 @@ function zoneCard(zid) {
     <div class="acts"><button class="btn sm" data-act="go-z" data-v="${zid}">${ic('play')}${estMin(z.steps[s.step].ex)} мин</button><span class="small muted">${Math.min(s.n, NEED)} из ${NEED}</span></div>
   </article>`;
 }
-function mountToday() {
-  const cv = document.getElementById('hero-cv');
-  if (!cv) return;
-  const tp = todayPlan();
-  if (tp.next) {
-    const ids = tp.next.s.items.map(x => x[0]).filter(id => MOVES[id]);
-    const lab = document.getElementById('hero-ex');
-    live('main', cycler(cv, ids, (i, id) => { if (lab) lab.textContent = (i + 1) + ' из ' + ids.length + ': ' + EXM[id].n; }, 2));
-  } else {
-    const calm = ['childs_pose', 'legs_wall', 'supine_twist'].filter(id => MOVES[id]);
-    live('main', cycler(cv, calm, null, 2));
-  }
-}
-
 /* ---------- Plan ---------- */
 function vPlan() {
   const t = TIERS[S.tier], week = curWeek(), wc = weekCounts(S.tier, week), day = UI.day;
@@ -9175,6 +9646,7 @@ function vProgress() {
   <div class="ach">${achShow.map(a => `<button class="badge" data-act="ach" data-v="${a[0]}" data-on="${S.ach[a[0]] ? 1 : 0}"><span class="bi">${ic(S.ach[a[0]] ? a[3] : 'lock')}</span>${esc(a[1])}</button>`).join('')}</div>
   ${ACH.length > achShow.length || UI.allAch ? `<button class="linkbtn more" data-act="more" data-v="allAch">${UI.allAch ? 'Свернуть' : `Все награды (${ACH.length})`}</button>` : ''}
   </div></div>
+  <section class="card lightcard">${lightRowH()}</section>
   <section class="card rows">
     <button class="lrow" data-act="lessons"><span>Уроки<small>Прочитано ${Object.keys(S.read).length} из ${lessonsAll}</small></span>${ic('chev')}</button>
     <button class="lrow" data-act="lit"><span>Литература и исследования<small>${LIT.length} источников, на которых построен курс</small></span>${ic('chev')}</button>
@@ -9268,13 +9740,15 @@ function mindPrep() {
 /* minutes of mind practice per day, kept on this device: { 'YYYY-MM-DD': seconds } */
 const MIND_KEY = 'os-mind-sec', MIND_GOAL = 5;
 function mindSec(day) { try { const o = JSON.parse(localStorage.getItem(MIND_KEY) || '{}'); return +o[day || today()] || 0; } catch (e) { return 0; } }
-function mindAdd(sec) {
+function mindAdd(sec, noMark) {
   try {
     const o = JSON.parse(localStorage.getItem(MIND_KEY) || '{}'), k = today(), before = +o[k] || 0;
     o[k] = before + sec;
+    // шаг «Разум» засчитывается сам, когда прослушано почти столько минут, сколько в шаге недели
+    const ms = mindStep();
+    if (!noMark && S.path && !pmarks().mind && o[k] >= (ms ? ms.min : 5) * 60 * 0.8) { pathMark('mind', true); toast('Шаг «Разум» на сегодня засчитан'); }
     const keys = Object.keys(o).sort(); while (keys.length > 120) delete o[keys.shift()];
     localStorage.setItem(MIND_KEY, JSON.stringify(o));
-    if (Math.floor(before / 60) !== Math.floor(o[k] / 60)) refreshRings();
   } catch (e) { }
 }
 function mindShow(on) {
@@ -9316,26 +9790,6 @@ function libBar() {
 function libMark() {
   const know = UI.tab === 'mind' && MIND.view === 'znaniya';
   document.querySelectorAll('#libbar .lb').forEach(b => { const k = b.dataset.k; const on = k === 'know' ? know : k === 'mind' ? (UI.tab === 'mind' && !know) : UI.tab === k; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-}
-/* «Путь»: steps from simple to deep, programs open in order */
-function vPath() {
-  const tierN = { b: 'Базовый', a: 'Любительский', p: 'Продвинутый' }[S.tier] || 'Базовый';
-  const steps = [['База', 'бесплатно', 'Основа тела и спокойной головы: зарядки, осанка, дыхание, первые медитации.'], ['Практик', 'подписка', 'Больше силы и глубины: курс тела посложнее, «Путь творца», этапы питания.'], ['Мастер', 'подписка', 'Продвинутый курс, длинные практики и свои программы.']];
-  const cur = { b: 0, a: 1, p: 2 }[S.tier] || 0;
-  const progs = [
-    ['7 дней Оси', 'Каждый день 10–15 минут: зарядка и короткая практика для головы. Лучший старт.', 'var(--c-gold)', '', '', 'Скоро'],
-    ['Курс тела · ' + tierN, 'План по неделям: зарядки, осанка, сила и восстановление.', 'var(--c-move)', 'tab', 'plan', ''],
-    ['Путь света', 'Курс медитаций по неделям: от расслабления к внутреннему свету.', 'var(--c-mind)', 'mind', 'put-sveta', ''],
-    ['Путь творца', 'Продолжение «Пути света»: открыть, делать, направлять, отпускать.', 'var(--c-mind)', 'mind', 'put-tvorca', ''],
-    ['Питание по этапам', 'Шаг за шагом: от простых правил тарелки до восстановления пищеварения.', 'var(--c-food)', 'tab', 'food', '']
-  ];
-  return `<div class="col pathcol">
-  <section class="card pathhead"><div class="ph-k">Путь</div><h2 class="ph-h">Шаг за шагом к здоровому телу и спокойной голове</h2>
-  <ol class="ph-steps">${steps.map(([n, p, d], i) => `<li class="${i === cur ? 'on' : ''}${i < cur ? ' done' : ''}"><b>${i + 1}</b><div><div class="ph-n">${n} <small>${p}</small></div><p>${d}</p></div></li>`).join('')}</ol>
-  <p class="small muted">В тестовой версии открыты все ступени.</p></section>
-  <h2 class="h3 ph-sub">Программы</h2>
-  ${progs.map(([n, d, c, act, v, soon]) => `<button class="card prog"${act ? ` data-act="${act}" data-v="${v}"` : ' disabled'} style="--pc:${c}"><span class="pg-n">${esc(n)}${soon ? ` <em>${soon}</em>` : ''}</span><span class="pg-d">${esc(d)}</span></button>`).join('')}
-  </div>`;
 }
 function render() {
   figLook();
@@ -9610,32 +10064,6 @@ function ovLessons() {
 }
 
 /* onboarding */
-function ovOnb() {
-  const o = UI.onb, st = o.step;
-  const dots = `<div class="dots" aria-label="Шаг ${st + 1} из 8">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<i data-on="${i <= st ? 1 : 0}"></i>`).join('')}</div>`;
-  let body = '';
-  if (st === 0) body = `<div class="stage onb-st"><canvas id="onb-cv" aria-hidden="true"></canvas></div>
-    <h1 class="onb-t">Ось<i>.</i></h1>
-    <p class="lead">Тело и питание в одном месте: восстановление спины и суставов, сила и здоровый ЖКТ.</p>
-    <ul class="onb-l"><li>${ic('calendar')}<span>Каждый день — короткий план, тренировка с таймером и голосом, чек-лист питания</span></li><li>${ic('stairs')}<span>Лестницы упражнений для проблемных зон: шаг за шагом от лёгкого к сильному</span></li><li>${ic('leaf')}<span>Восстановление ЖКТ по этапам и меню по совместимости продуктов</span></li><li>${ic('vert')}<span>Уровни-позвонки: соберите позвоночник от крестца до атланта</span></li></ul>`;
-  else if (st === 1) body = `<h1 class="h1">Кто будет заниматься?</h1><p class="muted">Основа курса одинаковая, но есть отличия: упражнения для тазового дна, пресс после беременности, уроки и фигура в анимации.</p>
-    <div class="onb-p">${[['m', 'Мужчина', 'Мужское здоровье: тазовое дно, сосуды и больше силовых'], ['f', 'Женщина', 'Тазовое дно, пресс после родов, кости и цикл']].map(([k, n, d]) => `<button class="op" data-act="onb-sex" data-v="${k}" aria-pressed="${o.sex === k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
-  else if (st === 2) body = onbAbout(o);
-  else if (st === 3) body = `<h1 class="h1">Что беспокоит?</h1><p class="muted">Выберите одну или несколько зон. Для каждой будет своя лестница упражнений, а на главной — комплекс на 5–10 минут.</p>
-    <div class="onb-z">${ZONES.map(z => `<button class="oz" data-act="onb-z" data-v="${z.id}" aria-pressed="${o.focus.includes(z.id)}"><b>${esc(z.n)}</b><small>${esc(z.full)}</small></button>`).join('')}</div>`;
-  else if (st === 4) body = `<h1 class="h1">С какого уровня начнём?</h1><p class="muted">Если давно не занимались или что-то болит, начните с базового. Уровень можно поменять в любой момент.</p>
-    <div class="onb-t3">${['b', 'a', 'p'].map(k => `<button class="ot" data-t="${k}" data-act="onb-t" data-v="${k}" aria-pressed="${o.tier === k}"><span class="tape" data-t="${k}">${esc(TIERS[k].name)}</span><b>${esc(TIERS[k].sub)}, ${TIERS[k].weeks} нед.</b><small>${esc(TIERS[k].who)}</small><small class="muted">${esc(TIERS[k].time)}</small></button>`).join('')}</div>
-    <p class="small muted">Любительский и продвинутый уровни платные. В тестовой версии открыты.</p>`;
-  else if (st === 5) body = onbGear(o);
-  else if (st === 6) body = `<h1 class="h1">Где будете заниматься?</h1><p class="muted">План подстроит упражнения и список инвентаря. Для отдельных дней место можно поменять.</p>
-    <div class="onb-p">${PRESETS.map(([k, n, p]) => `<button class="op" data-act="onb-p" data-v="${k}" aria-pressed="${o.preset === k}"><b>${esc(n)}</b><small>${CATS.map(([c, cn]) => `${cn.toLowerCase()}: ${PLACES[p[c]].toLowerCase()}`).slice(0, 3).join(', ')}</small></button>`).join('')}</div>`;
-  else body = `<h1 class="h1">Добавить восточные практики?</h1><p class="muted">По желанию. Основа курса — восстанавливающие упражнения, йога уже входит в план. Цигун и тайцзи добавят по два коротких занятия в неделю.</p>
-    <div class="onb-p">${[['qg', 'Цигун', 'Ба Дуань Цзинь: восемь плавных движений, 12–15 минут'], ['tc', 'Тайцзи', 'Основы: перенос веса, равновесие, мягкая сила, 15 минут']].map(([k, n, d]) => `<button class="op" data-act="onb-x" data-v="${k}" aria-pressed="${!!o.extra[k]}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
-    <p class="small muted">Можно включить или выключить позже в плане.</p>${onbCare(o)}`;
-  const html = `<div class="ov-top"><div class="wrap"><h2 id="ov-title" class="sr">Знакомство с курсом</h2>${dots}<span class="grow"></span><button class="linkbtn" data-act="onb-skip">Пропустить</button></div></div>
-    <div class="wrap ov-body onb">${body}<div class="onb-f">${st > 0 ? `<button class="btn ghost" data-act="onb-back">Назад</button>` : ''}<button class="btn grow" data-act="onb-next">${st === 7 ? 'Начать курс' : st === 0 ? 'Познакомиться' : 'Дальше'}</button></div></div>`;
-  return { html, mount: el => { const cv = el.querySelector('#onb-cv'); if (cv) live('ov', cycler(cv, ['cat_cow', 'wall_angels', 'bird_dog', 'glute_bridge', 'plank'], null, 2)); } };
-}
 const segBtns = (act, cur, opts) => `<div class="onb-c" role="group">${opts.map(([k, n]) => `<button data-act="${act}" data-v="${k}" aria-pressed="${cur === k}">${n}</button>`).join('')}</div>`;
 function onbAbout(o) {
   return `<h1 class="h1">Немного о вас</h1><p class="muted">План подстроится под возраст, время и этап жизни.</p>
@@ -9651,35 +10079,6 @@ function onbCare(o) {
   const preg = o.sex === 'f' && o.stage === 'preg';
   return `<div class="care"><b>Слушайте тело</b><p>Если недавно была травма или операция, есть сильная боль — начните с базового уровня и двигайтесь без боли. Курс — не замена врача.</p>${preg ? '<p>Для беременности включён мягкий режим: без прыжков, упражнений лёжа на животе и долгих лёжа на спине. Занимайтесь, если врач не против.</p>' : ''}</div>`;
 }
-function finishOnb(skip) {
-  const o = UI.onb;
-  if (!skip) {
-    S.focus = o.focus.slice();
-    S.goals = o.focus.filter(g => GM[g]).slice(0, 3);
-    S.tier = o.tier;
-    S.sex = o.sex || 'm';
-    S.age = o.age || '';
-    S.stage = S.sex === 'f' ? (o.stage || '') : '';
-    S.gear = Object.assign({}, o.gear);
-    if ((S.stage === 'preg' || S.stage === 'post') && !S.focus.includes('pelvic') && S.focus.length < 4) S.focus.push('pelvic');
-    if (S.stage === 'post' && !S.focus.includes('core') && S.focus.length < 4) S.focus.push('core');
-    S.extra = Object.assign({ qg: 0, tc: 0 }, o.extra);
-    const p = PRESETS.find(x => x[0] === o.preset);
-    if (p) S.places = Object.assign({}, p[2]);
-    if (S.gear.bike && S.places.cardio === 'home') S.places.cardio = 'out';
-  }
-  S.onb = 1;
-  if (!S.sex) S.sex = 'm';
-  if (!S.start) S.start = today();
-  commit();
-  applySex();
-  OV.stack = OV.stack.filter(x => x[0] !== 'onb');
-  if (!skip) OV.stack.push(['plan']);
-  renderOv();
-  UI.tab = 'today';
-  render();
-}
-
 /* ---------- workout player ---------- */
 function mkTimer() {
   return {
@@ -10021,6 +10420,7 @@ function plFinish(complete) {
       S.zones[meta.zone] = z;
     }
     addLog(entry);
+    if (complete && (/^p1_/.test(entry.id) || minutes >= 5)) { ensurePath(); const t = today(); (S.path.marks[t] = S.path.marks[t] || {}).body = 1; }
   }
   commit();
   const got = checkAch();
@@ -10280,7 +10680,19 @@ document.addEventListener('click', ev => {
   if (b.disabled) return;
   const v = b.dataset.v, act = b.dataset.act;
   if (act.startsWith('g:')) return; // the nutrition module handles its own buttons
+  if (act.startsWith('o2') && UI.onb && o2Act(act, v, b)) return;
   switch (act) {
+    case 'pmark': { const on = pathMark(v); b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (v === 'food' || v === 'walk') render(); break; }
+    case 'pfood': openFoodStep(v); break;
+    case 'plesson': openPathLesson(v); break;
+    case 'plesson-ok': pathMark('lesson', true); closeSheet(); if (UI.tab === 'today') render(); toast('Урок прочитан'); break;
+    case 'pnext': PATH_LINES.forEach(([k]) => { const p = S.path[k]; if (p.lvl === 1 && lineMarks(k) >= PATH_NEED) stepLine(k, 1); }); commit(); render(); toast('Новая неделя открыта'); break;
+    case 'pstep': { const [k, d] = v.split('|'); stepLine(k, Number(d)); commit(); render(); const p = S.path[k]; toast(PATH_LINES.find(x => x[0] === k)[1] + ': уровень ' + p.lvl + (p.lvl === 1 ? ', неделя ' + p.wk : '')); break; }
+    case 'pmed': MIND.view = 'med-' + v; goTab('mind'); mindView('med-' + v); break;
+    case 'breath': { const [k, m, src] = v.split('|'); openBreath(k, Number(m) || 3, src); break; }
+    case 'sos': openBreath('sos', 3, mindStep() && mindStep().k === 'breath' ? 'mind' : ''); break;
+    case 'br-pause': breathPause(); break;
+    case 'br-end': case 'br-x': breathDone(false); break;
     case 'tab': goTab(v); break;
     case 'lib': if (v === 'know') { MIND.view = 'znaniya'; goTab('mind'); mindView('znaniya'); }
       else if (v === 'mind') { if (MIND.view !== 'meditacii') MIND.view = 'meditacii'; goTab('mind'); mindView('meditacii'); }
@@ -10400,6 +10812,7 @@ document.addEventListener('submit', ev => {
 });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Escape') return;
+  if (BR.on) { breathDone(false); return; }
   if (sheetOpen()) { closeSheet(); return; }
   if (PL.open) { const ask = document.getElementById('pask'); if (ask && !ask.hidden) { ask.hidden = true; plSetPause(false); } else if (PL.phase === 'work' || PL.phase === 'rest') plAsk(); else plExit(); return; }
   if (ovOpen() && OV.stack[OV.stack.length - 1][0] !== 'onb') backOv();
@@ -10434,7 +10847,7 @@ if (typeof GUT !== 'undefined') GUT.init(S.gut, {
   if (LIB_TABS.includes(UI.tab)) UI.lib = UI.tab;
 }
 render();
-if (!S.onb) { UI.onb = { step: 0, focus: S.focus.slice(), tier: S.tier, preset: presetActive() || 'homeout', sex: S.sex || '', age: S.age || '', stage: S.stage || '', time: '', gear: Object.assign({}, S.gear), extra: Object.assign({}, S.extra) }; openOv('onb'); }
+if (!S.onb) { UI.onb = { step: 0, sex: S.sex || '', age: S.age || '', goal: '', mins: '10', am: '08:00', pm: '21:00', pro: null }; openOv('onb'); }
 let bootTries = 0;
 (function boot() { initRemote().then(ok => { if (!ok && bootTries++ < 5) setTimeout(boot, 800); }); })();
 

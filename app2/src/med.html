@@ -1555,9 +1555,11 @@ function view(v,scroll){['med','ps','tv','kn'].forEach(k=>document.getElementByI
  try{history.replaceState(null,'',HS[v])}catch(e){}
  if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)view(b.dataset.view,true)});
-window.medPick=id=>{view('med',false);const b=document.querySelector('#t'+id+' .go');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}};
-view(hv(),false);
-addEventListener('hashchange',()=>view(hv(),false));
+window.medPick=id=>{view('med',false);const t=document.getElementById('t'+id),b=t&&t.querySelector('.go');if(b){if(!t.classList.contains('on'))b.click();window.scrollTo({top:0,behavior:'smooth'})}};
+/* #med-03 — открыть медитацию сразу (так её запускает карточка «Разум» на экране «Сегодня») */
+const hashPick=()=>{const m=/^#med-(\w+)/.exec(location.hash);if(m)window.medPick(m[1]);return!!m};
+if(!hashPick())view(hv(),false);
+addEventListener('hashchange',()=>{if(!hashPick())view(hv(),false)});
 }
 </script>
 <script>
