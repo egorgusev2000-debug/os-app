@@ -1788,10 +1788,21 @@ ul.pl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .onb-plan span { font-size: 13.5px; color: var(--muted); }
 .onb-tm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .onb-tm label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
-.onb-tm input { width: 100%; min-width: 0; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1px solid var(--line-ctl); background: var(--surface); color: var(--ink); font: 600 17px var(--f-display); padding: 0 10px; color-scheme: dark light; }
+.onb-tm input { width: 100%; min-width: 0; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1px solid var(--line-ctl); background: var(--surface); color: var(--ink); font: 600 16px var(--f-display); padding: 0 8px; color-scheme: dark light; }
 .care.home { margin-top: 6px; }
 .op.big { padding: 18px 16px; }
 .op.big b { font-size: 17px; }
+.calbtn { margin-top: 14px; white-space: normal; height: auto; min-height: 48px; padding: 10px 16px; text-align: center; line-height: 1.25; max-width: 100%; }
+.calbtn svg { width: 18px; height: 18px; }
+.remind { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.onb-tm > label { min-width: 0; }
+.remind .calbtn { margin-top: 2px; }
+.pbonus { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: color-mix(in srgb, var(--c-mind) 10%, var(--surface)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--c-mind) 60%, transparent); }
+.pbonus div { display: grid; gap: 2px; min-width: 0; }
+.pbonus small { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--c-mind); }
+.pbonus b { font-weight: 600; font-size: 15px; }
+.pbonus span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.pbonus .btn { --tier: var(--c-mind); }
 </style>
 <div class="app" id="app" data-tier="b">
   <header class="top">
@@ -6278,7 +6289,7 @@ const PATH_W1 = [
   },
   { // неделя 4
     body: { sid: 'p1_15', min: 15, n: 'Зарядка 15 минут', walk: 20, d: 'Полная зарядка уровня: шея, плечи, позвоночник, таз и мышцы-стабилизаторы. Прогулки — 2 раза в неделю.' },
-    mind: { k: 'med', id: '01', min: 10, when: 'Утро или день', n: 'Медитация «Утро · Энергия»', d: '10 минут, бодрый ритм дыхания. Лучше слушать утром — например, сразу после зарядки, но не перед сном.' },
+    mind: { k: 'quiet', min: 10, n: 'Тишина 10 минут', d: 'Как на неделе 3, но чуть дольше. Сядь удобно, замечай дыхание и звуки вокруг. Мысли уходят — мягко возвращайся.', bonus: { id: '01', n: 'Медитация «Утро · Энергия»', d: '10 минут, бодрый ритм дыхания. Хорошо сразу после зарядки, но не перед сном.' } },
     food: {
       n: 'Магазинные сладости → домашние', short: 'Без магазинных сладостей',
       out: 'Печенье, вафли, батончики, магазинные торты и пирожные, конфеты, сладкие йогурты и сырки.',
@@ -9109,11 +9120,13 @@ function vToday() {
       <h2 class="pc-t">${esc(c ? c[1] : L.n)}</h2><p class="pc-d">${esc(L.mind)}</p>
       <div class="pc-a">${c ? `<button class="btn" data-act="mind" data-v="${c[3]}">${ic('play')}Открыть курс</button>` : ''}</div>${chk(m.mind, 'pmark', 'mind', 'Сделано')}</section>`;
   }
+  const bn = P.mind.lvl === 1 && lineWeek('mind').mind.bonus;
+  const bonus = bn ? `<section class="card pbonus"><div><small>Бонус утром, по желанию</small><b>${esc(bn.n)}</b><span>${esc(bn.d)}</span></div><button class="btn sm ghost" data-act="pmed" data-v="${bn.id}" aria-label="Слушать: ${esc(bn.n)}">${ic('play')}Слушать</button></section>` : '';
   const les = lineWeek('food').lesson;
   const lesson = `<button class="card plesson" data-act="plesson" data-v="${f.wk}">${ic('book')}<span><small>Урок на 2 минуты${m.lesson ? ' · прочитано' : ''}</small><b>${esc(les.n)}</b></span>${ic('chev')}</button>`;
   return `<div class="ptoday">
   <div class="phead"><div class="lbl">${greet()} · ${esc(sub)}</div><h1 class="ph-l">${esc(head)}</h1><p class="small muted pstreak">${ic('flame', 'fl')}<span>${esc(streak)}</span></p></div>
-  <div class="split"><div class="col">${body}${food}</div><div class="col">${mind}${lesson}
+  <div class="split"><div class="col">${body}${bonus}${food}</div><div class="col">${mind}${lesson}
   <button class="card psos" data-act="sos"><b>SOS</b><span>Тревожно или не по себе? 3 минуты спокойного дыхания</span></button>
   <p class="small muted pmore">Курс тела по неделям, медитации, питание и знания — в «Практиках». Лёгкий день, привычки и награды — в разделе «Я».</p>
   </div></div></div>`;
@@ -9260,8 +9273,9 @@ function ovOnb() {
   } else if (st === 3) {
     body = `<h1 class="h1">Когда напомнить?</h1><p class="muted">Утром — о зарядке, вечером — о тишине.</p>
       <div class="onb-tm"><label><span>Утро</span><input type="time" id="o2am" value="${esc(o.am)}"></label><label><span>Вечер</span><input type="time" id="o2pm" value="${esc(o.pm)}"></label></div>
-      <p class="small muted">Время сохранится. Сами напоминания появятся в ближайшем обновлении приложения.</p>
-      <div class="care home"><b>Ось на экране «Домой»</b><p>На iPhone: в Safari нажми «Поделиться» → «На экран „Домой“». На Android: меню ⋮ → «Добавить на главный экран». Приложение будет открываться как обычное.</p></div>`;
+      <p class="small muted">Календарь телефона напомнит каждый день в это время. Время можно поменять потом в разделе «Я».</p>
+      ${calBtnH('o2cal')}
+      ${homeHintH()}`;
   } else {
     body = `<h1 class="h1">Начнём прямо сейчас?</h1><p class="muted">Первый шаг — самый важный. Выбери, что ближе.</p>
       <div class="onb-p"><button class="op big" data-act="o2go" data-v="breath"><b>3 минуты дыхания</b><small>Сесть удобно и подышать с кругом. Можно прямо здесь.</small></button>
@@ -9274,6 +9288,44 @@ function ovOnb() {
     <div class="wrap ov-body onb">${body}<div class="onb-f">${foot}</div>${st === 0 ? `<button class="linkbtn onb-pro" data-act="o2pro-start">Я не новичок</button>` : ''}</div>`;
   return { html };
 }
+/* напоминания: файл .ics с двумя ежедневными событиями и сигналом — его открывает Календарь на iPhone, Android и компьютере */
+const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isStandalone = () => { try { return !!navigator.standalone || window.matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } };
+// подсказка «На экран „Домой“» — только в Safari на iPhone и iPad и только пока приложение не добавлено
+const showHomeHint = () => isIOS() && /Safari\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA\//.test(navigator.userAgent) && !isStandalone();
+const homeHintH = () => showHomeHint() ? `<div class="care home"><b>Ось на экране «Домой»</b><p>Внизу Safari нажми «Поделиться» (квадрат со стрелкой) → «На экран „Домой“» → «Добавить». Ось будет открываться как обычное приложение.</p></div>` : '';
+// строки длиннее 75 байт переносятся (RFC 5545), не разрывая буквы
+function icsFold(line) {
+  const enc = new TextEncoder(); let out = '', cur = '', n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += b; }
+  return out + cur;
+}
+function icsText(am, pm) {
+  const t = today().replace(/-/g, ''), hm = v => (/^\d\d:\d\d$/.test(v || '') ? v : '08:00').replace(':', '') + '00';
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const url = location.href.split('#')[0];
+  const ev = (k, time, sum, desc) => ['BEGIN:VEVENT', 'UID:os-' + k + '-' + Date.now() + '@os-app', 'DTSTAMP:' + stamp, 'DTSTART:' + t + 'T' + hm(time), 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:' + sum, 'DESCRIPTION:' + desc, 'URL:' + url,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + sum, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'];
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Os//Path//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Ось',
+    ...ev('am', am, 'Ось · утро: тело', 'Зарядка на сегодня. Открой Ось: ' + url),
+    ...ev('pm', pm, 'Ось · вечер: разум', 'Несколько минут тишины перед сном. Открой Ось: ' + url),
+    'END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
+}
+function addToCalendar(am, pm) {
+  const txt = icsText(am, pm);
+  try {
+    if (isIOS()) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt); }
+    else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'os-napominaniya.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    toast('Открой файл — Календарь предложит добавить два события');
+  } catch (e) { toast('Не получилось создать файл календаря'); }
+}
+const calBtnH = act => `<button class="btn wide ghost calbtn" data-act="${act}">${ic('calendar')}Добавить напоминания в Календарь</button>`;
 function onbSaveTimes() { const a = document.getElementById('o2am'), p = document.getElementById('o2pm'); if (a && a.value) UI.onb.am = a.value; if (p && p.value) UI.onb.pm = p.value; }
 function finishOnb(skip, then) {
   const o = UI.onb || {};
@@ -9312,6 +9364,7 @@ function o2Act(act, v, b) {
   if (act === 'o2back') { onbSaveTimes(); o.step = o.step === 'pro' ? 1 : o.step === 2 && o.pro ? 'pro' : Math.max(0, o.step - 1); renderOv(); return true; }
   if (act === 'o2pro-start') { o.pro = { food: 0, body: 0, mind: 0 }; o.step = 1; renderOv(); return true; }
   if (act === 'o2pro') { o.pro[v] = o.pro[v] ? 0 : 1; b.setAttribute('aria-pressed', o.pro[v] ? 'true' : 'false'); return true; }
+  if (act === 'o2cal') { onbSaveTimes(); addToCalendar(o.am, o.pm); return true; }
   if (act === 'o2go') { finishOnb(!v && o.step < 2, v); return true; }
   return false;
 }
@@ -9646,6 +9699,9 @@ function vProgress() {
   <div class="ach">${achShow.map(a => `<button class="badge" data-act="ach" data-v="${a[0]}" data-on="${S.ach[a[0]] ? 1 : 0}"><span class="bi">${ic(S.ach[a[0]] ? a[3] : 'lock')}</span>${esc(a[1])}</button>`).join('')}</div>
   ${ACH.length > achShow.length || UI.allAch ? `<button class="linkbtn more" data-act="more" data-v="allAch">${UI.allAch ? 'Свернуть' : `Все награды (${ACH.length})`}</button>` : ''}
   </div></div>
+  <section class="card remind"><div class="sec-h tight"><h2 class="h3">Напоминания</h2></div>
+    <div class="onb-tm"><label><span>Утро · тело</span><input type="time" id="rm-am" value="${esc((S.path && S.path.am) || '08:00')}"></label><label><span>Вечер · разум</span><input type="time" id="rm-pm" value="${esc((S.path && S.path.pm) || '21:00')}"></label></div>
+    ${calBtnH('rm-cal')}<p class="small muted">Поменяли время — добавьте файл ещё раз, а старые события удалите в Календаре.</p>${homeHintH()}</section>
   <section class="card lightcard">${lightRowH()}</section>
   <section class="card rows">
     <button class="lrow" data-act="lessons"><span>Уроки<small>Прочитано ${Object.keys(S.read).length} из ${lessonsAll}</small></span>${ic('chev')}</button>
@@ -10684,6 +10740,7 @@ document.addEventListener('click', ev => {
   switch (act) {
     case 'pmark': { const on = pathMark(v); b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (v === 'food' || v === 'walk') render(); break; }
     case 'pfood': openFoodStep(v); break;
+    case 'rm-cal': { const P = ensurePath(); addToCalendar(P.am || '08:00', P.pm || '21:00'); break; }
     case 'plesson': openPathLesson(v); break;
     case 'plesson-ok': pathMark('lesson', true); closeSheet(); if (UI.tab === 'today') render(); toast('Урок прочитан'); break;
     case 'pnext': PATH_LINES.forEach(([k]) => { const p = S.path[k]; if (p.lvl === 1 && lineMarks(k) >= PATH_NEED) stepLine(k, 1); }); commit(); render(); toast('Новая неделя открыта'); break;
@@ -10802,6 +10859,10 @@ document.addEventListener('click', ev => {
     case 'pl-close': plExit(); break;
     case 'pl-zone': plExit(); openOv('zone', v); break;
   }
+});
+document.addEventListener('change', ev => {
+  const id = ev.target.id;
+  if ((id === 'rm-am' || id === 'rm-pm') && ev.target.value) { ensurePath()[id === 'rm-am' ? 'am' : 'pm'] = ev.target.value; commit(); }
 });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'q') { UI.q = ev.target.value; renderLibList(); }
