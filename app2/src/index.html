@@ -1902,6 +1902,40 @@ ul.pl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .mer-b { display: grid; gap: 14px; padding: 4px 0 20px; }
 .gut .gnav { display: flex; } .gut .gnav > button { flex: 1; }
 .fweek + .gut { margin-top: 0; }
+/* живой двойник */
+.me3 { position: relative; margin: -4px -16px 0; height: clamp(500px, 74svh, 700px); overflow: hidden; background: radial-gradient(75% 50% at 50% 38%, #10204A 0%, #0A1027 46%, #0B0D15 100%); color: #F2EDE3; }
+.me3::after, .mih::after { content: ""; position: absolute; inset: auto 0 0; height: 58%; background: linear-gradient(180deg, transparent, color-mix(in srgb, #0B0D15 74%, transparent) 46%, #0B0D15 100%); pointer-events: none; }
+.me3 .mes { position: absolute; inset: 72px 0 146px; } .mes canvas { -webkit-mask-image: linear-gradient(#000 76%, transparent 98%); mask-image: linear-gradient(#000 76%, transparent 98%); position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s; }
+.me3 header { position: absolute; z-index: 2; left: 16px; top: 8px; display: grid; gap: 2px; justify-items: start; max-width: 62%; }
+.me3 h1 { font-family: var(--f-mind); font-weight: 600; font-size: 34px; line-height: 1; } .me3 header p { font-size: 15px; color: #C9C3B7; }
+.me3 .axlv { color: #E2B65C; }
+.meb { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 18px; display: grid; gap: 5px; justify-items: start; }
+.meb small { font-size: 14px; font-weight: 600; color: var(--pc); } .meb h2 { font-size: 30px; font-weight: 700; line-height: 1.08; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.meb p { font-size: 15.5px; line-height: 1.42; color: #C9C3B7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.me3, .mih { --pc: #E2B65C; } .me3[data-k="body"] { --pc: #EE8A5E; } .me3[data-k="food"] { --pc: #8CC197; } .me3[data-k="mind"], .mih { --pc: #B3B0F7; }
+.mea { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; } .btn.mego { flex: 1; height: 58px; border-radius: 20px; font-size: 18px; font-weight: 600; --tier: var(--pc); --on-tier: #14121A; background: var(--pc); color: #14121A; }
+.btn.mego svg { width: 20px; height: 20px; }
+.mek { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 58px; padding: 0 18px; border-radius: 20px; background: rgba(255,255,255,.1); color: #F2EDE3; font: 600 15.5px var(--f-body); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } .mek svg { width: 18px; height: 18px; stroke-width: 2.6; }
+.mek[aria-pressed="true"] { flex: 1; background: #E2B65C; color: #14121A; }
+.mex { position: absolute; z-index: 3; right: 8px; top: 14%; display: grid; gap: 22px; }
+.mex::before { content: ""; position: absolute; right: 30px; top: 24px; bottom: 24px; width: 2px; background: rgba(255,255,255,.16); }
+.men { position: relative; display: grid; justify-items: center; gap: 5px; width: 62px; min-height: 48px; color: #C9C3B7; font: 600 12.5px var(--f-body); }
+.men i { width: 34px; height: 22px; border-radius: 12px / 11px; background: #0E1428; box-shadow: inset 0 0 0 2px rgba(255,255,255,.32); display: grid; place-items: center; } .men svg { width: 14px; height: 14px; stroke-width: 3.2; }
+.men[data-k="body"] { --nc: #EE8A5E; } .men[data-k="food"] { --nc: #8CC197; } .men[data-k="mind"] { --nc: #B3B0F7; }
+.men[aria-pressed="true"] { color: #fff; } .men[aria-pressed="true"] i { box-shadow: inset 0 0 0 2px var(--nc), 0 0 0 5px color-mix(in srgb, var(--nc) 24%, transparent); }
+.men[data-done="1"] i { background: #E2B65C; color: #14121A; box-shadow: 0 0 18px rgba(226,182,92,.55); } .men[data-done="1"][aria-pressed="true"] i { box-shadow: 0 0 18px rgba(226,182,92,.55), 0 0 0 4px rgba(226,182,92,.3); }
+.men span { padding: 1px 4px; border-radius: 6px; background: rgba(11,13,21,.55); }
+.menote { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.ptoday > .axweek { margin-top: 0; } .meopen { padding: 0; --pc: var(--c-move); } .meopen[data-k="food"] { --pc: var(--c-food); } .meopen[data-k="mind"] { --pc: var(--c-mind); } .meh2 { font-size: 16px; font-weight: 600; }
+.ptoday[data-win="1"] .men i { animation: axwin .7s cubic-bezier(.2,.7,.2,1) both; }
+.mih { position: relative; margin: 0 -16px; height: 430px; overflow: hidden; color: #F2EDE3; background: radial-gradient(75% 55% at 50% 36%, #221F4B 0%, #13132B 52%, #0B0D15 100%); } .mih .mes { position: absolute; inset: 0 0 150px; }
+.miq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .miq button { display: grid; justify-items: center; gap: 3px; color: var(--ink); } .miq .orb { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 5px; background: radial-gradient(circle at 50% 44%, hsl(var(--h) 60% 82%) 0 10%, hsl(var(--h) 45% 48%) 42%, hsl(var(--h) 45% 16%) 74%); } .miq b { font-size: 16px; font-weight: 600; } .miq small { font-size: 13.5px; color: var(--muted); }
+.mir { margin-top: 8px; } .mir em { display: grid; place-items: center; } .mir button svg { color: var(--c-mind); } .mir em svg { width: 17px; height: 17px; color: var(--c-mind) !important; }
+.mig { border-top: 1px solid var(--line); } .mig > summary { min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 16.5px; cursor: pointer; } .mig .axx { border-top: 0; margin: 0; }
+.mir button { grid-template-columns: 44px minmax(0, 1fr); } .mir em { width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--c-mind) 17%, transparent); }
+.me3, .mih { border-radius: 0 0 28px 28px; }
+.onb3 { position: relative; margin: 0 -16px; min-height: 66svh; display: flex; align-items: flex-end; } .onb3 .mes { position: absolute; inset: -20px 0 96px; background: radial-gradient(60% 50% at 50% 42%, #10204A 0%, transparent 100%); }
+.onb3-b { position: relative; padding: 0 20px; display: grid; gap: 8px; } .onb3 .onb-t { margin: 0; } .onb3 .lead { font-size: 23px; line-height: 1.2; font-weight: 600; color: var(--ink); text-wrap: balance; } .onb3 p { color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { .axl::after, .axday .axn, .br-hint.in { animation: none !important; transition: none; } }
 .app[data-tab="today"], .app[data-tab="path"] { --bg: var(--bg0); }
 .axtop p, .axb > p, .lvl-line p { text-wrap: pretty; }
@@ -3624,10 +3658,11 @@ const MV = (function () {
     const kf = [];
     for (let i = 0; i < N; i++) {
       const ph = i / N, c = Math.cos(2 * Math.PI * ph), c2 = Math.cos(4 * Math.PI * (ph - 0.3));
-      const a1 = -sw * Math.cos(2 * Math.PI * (ph - 0.02)), a2 = -a1;
+      const a0 = Math.cos(2 * Math.PI * (ph - 0.03)), fwd = x => x > 0 ? x * sw * 0.78 : x * sw * 1.08, a1 = fwd(-a0), a2 = fwd(a0);
+      const bend = x => el + (x > 0 ? 16 + el * 0.18 : 0) * Math.abs(x) - (x < 0 ? el * 0.22 : 0) * Math.abs(x);
       const p = P(S0, Object.assign({
-        r: [1.4 * Math.cos(2 * Math.PI * (ph - 0.3)), yMid - A * (1 - c2) / 2, 0], o: [5 * c, 0, 0], ch: [lean, 0, -6 * c * Math.min(1.5, sw / 24)], nk: [-lean, 0, 1.5 * c],
-        FL: foot(ph, X), FR: foot(ph + 0.5, -X), aL: [a1, 9, 0, 0], aR: [a2, 9, 0, 0], eL: el + Math.max(0, a1) * 0.45, eR: el + Math.max(0, a2) * 0.45
+        r: [2.1 * Math.cos(2 * Math.PI * (ph - 0.3)), yMid - A * (1 - c2) / 2, 0], o: [6 * c, 0, 2.2 * Math.cos(2 * Math.PI * (ph - 0.3))], sp: [0, 0, -3 * c], ch: [lean, -1.4 * Math.cos(2 * Math.PI * (ph - 0.3)), -7 * c * Math.min(1.5, sw / 24)], nk: [-lean, 0, 4 * c],
+        FL: foot(ph, X), FR: foot(ph + 0.5, -X), aL: [a1, 7, a1 > 0 ? a1 * 0.3 : 0, 0], aR: [a2, 7, a2 > 0 ? a2 * 0.3 : 0, 0], eL: bend(-a0), eR: bend(a0)
       }, extra));
       kf.push({ p, d, a: 0.7 + 0.1 * Math.cos(4 * Math.PI * ph) });
     }
@@ -3897,7 +3932,7 @@ const MV = (function () {
     },
     walking: { cam: { yaw: -60, pitch: 8 }, ease: 'cr', footlock: false, m: ['glutes', 'calves'], kf: walk() },
     barefoot: { cam: { yaw: -60, pitch: 10 }, ease: 'cr', footlock: false, m: ['feet', 'calves'], kf: walk({ d: 420, stride: 26, swing: 18 }) },
-    japan_walk: { cam: { yaw: -60, pitch: 8 }, ease: 'cr', footlock: false, m: ['glutes', 'quads'], kf: walk({ d: 300, stride: 38, swing: 36, elbow: 50 }) },
+    japan_walk: { cam: { yaw: -60, pitch: 8 }, ease: 'cr', footlock: false, m: ['glutes', 'quads'], grip: 0.62, kf: walk({ d: 300, stride: 38, swing: 32, elbow: 66 }) },
     rucking: { cam: { yaw: -60, pitch: 8 }, ease: 'cr', footlock: false, m: ['glutes', 'erectors'], props: [{ t: 'pack' }], kf: walk({ d: 380, stride: 30, swing: 16, lean: 6 }) },
     carry: {
       cam: { yaw: -50, pitch: 8 }, ease: 'cr', footlock: false, m: ['forearms', 'traps', 'abs'], props: [{ t: 'kb', hand: 'both' }],
@@ -4226,6 +4261,19 @@ const MV = (function () {
   const { P, ft, hd, mirror, hold, rep, alt, seq } = PZ;
   const LS = PZ.LSIT, SD = PZ.SIDE, HG = PZ.HANG;
   const sit = o => Object.assign({ ground: 'torso', mat: true }, o);
+  {
+    const { P, STAND, CROSS } = PZ, AR = { aL: [3, 9, 0, 0], aR: [3, 9, 0, 0], eL: 14, eR: 14 };
+    const st = (x, o) => P(STAND, Object.assign({}, AR, { r: [x, 97.1, 0], o: [0, 0, -x * 0.55], sp: [0, x * 0.5, 0], ch: [0, x * 0.35, 0] }, o));
+    MOVES.me_stand = { cam: { yaw: 18, pitch: 3 }, ease: 'cr', m: [], kf: [
+      { p: st(0, {}), d: 1700, a: 0 }, { p: st(1.9, { hd: [0, 5, 0], aL: [5, 10, 0, 0] }), d: 2100, h: 500, a: 0 }, { p: st(0.4, { hd: [2, 0, 0] }), d: 1700, a: 0 },
+      { p: st(-1.9, { hd: [0, -5, 0], aR: [5, 10, 0, 0] }), d: 2100, h: 500, a: 0 }] };
+    const sq = o => P(CROSS, Object.assign({ sp: [2, 0, 0], ch: [-1, 0, 0], nk: [2, 0, 0], HL: PZ.hd(25, 34, 31, { d: [0.08, -0.3, 1], p: [0.75, -0.5, -0.6] }), HR: PZ.hd(-25, 34, 31, { d: [-0.08, -0.3, 1], p: [-0.75, -0.5, -0.6] }) }, o));
+    MOVES.me_sit = { cam: { yaw: 16, pitch: 8 }, ease: 'cr', ground: 'torso', m: [], grip: 0.3, kf: [
+      { p: sq({}), d: 4000, a: 0 }, { p: sq({ ch: [-4.5, 0, 0], sL: [1.6, 0], sR: [1.6, 0], nk: [4.5, 0, 0] }), d: 4000, h: 200, a: 0 }] };
+    const up = (a, e, o) => P(STAND, Object.assign({ aL: [4, a, 0, 0], aR: [4, a, 0, 0], eL: e, eR: e }, o));
+    MOVES.me_win = { cam: { yaw: 14, pitch: 3 }, ease: 'cr', m: [], grip: 0.12, kf: [
+      { p: up(9, 14, {}), d: 1500, a: 0 }, { p: up(88, 12, { ch: [-4, 0, 0] }), d: 1700, a: 0 }, { p: up(124, 14, { ch: [-7, 0, 0], nk: [-6, 0, 0] }), d: 1700, h: 1500, a: 0 }, { p: up(88, 10, { ch: [-3, 0, 0] }), d: 1900, a: 0 }] };
+  }
   const sideMat = { x0: -98, x1: 92, z0: -32, z1: 32 };
   const BEHIND = { HL: hd(17, 4, -27, { p: [0.4, 0, 1], d: [0, -0.1, -1] }), HR: hd(-17, 4, -27, { p: [-0.4, 0, 1], d: [0, -0.1, -1] }) };
   const WIDE = { lL: [92, 24, 6, 0], lR: [92, 24, 6, 0] };
@@ -5061,7 +5109,7 @@ uniform vec3 uCol; uniform vec3 uCol2; uniform float uSplit; uniform int uMode;
 uniform vec3 uEye; uniform vec3 uL1; uniform vec3 uL2; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uGlow;
 uniform float uAlpha; uniform float uShine; uniform float uWrap; uniform float uGlowAmt;
 uniform vec4 uMus[12]; uniform vec4 uMusD[12]; uniform int uNM2;
-uniform int uLook; uniform vec3 uRim; uniform float uDarkBg; uniform int uRefl;
+uniform vec4 uDay; uniform float uDayT; uniform int uLook; uniform vec3 uRim; uniform float uDarkBg; uniform int uRefl;
 uniform vec4 uCapA[18]; uniform vec4 uCapB[18]; uniform int uNCap;
 uniform vec4 uMbC[32]; uniform vec4 uMbA[32]; uniform float uMbH[32]; uniform int uNMb; uniform float uMbAmt; uniform int uMbDbg;
 out vec4 frag;
@@ -5214,6 +5262,19 @@ void main() {
     c *= clamp(1.0 + 1.7 * dot(N - Ng, normalize(vec3(0.2, 1.0, 0.1) + V * 0.45)), 0.5, 1.7);
     c *= 1.0 + 1.1 * vR;
     c = mix(c, c * vec3(0.5, 0.62, 0.9), clothB * 0.6);
+    if (uMode >= 4 && uDayT >= 0.0) {
+      // light of the day, in the coordinates of the resting body: chest for the workout, belly for food, head for
+      // practice; when all three are done a golden line runs up the whole axis
+      vec3 q = vU; float wv = 0.5 + 0.5 * sin(uDayT * 1.6);
+      float gb = exp(-(q.x * q.x / 190.0 + pow(q.y - 131.0, 2.0) / 95.0)), gf = exp(-(q.x * q.x / 70.0 + pow(q.y - 107.0, 2.0) / 60.0)), gm = exp(-(q.x * q.x / 120.0 + pow(q.y - 181.0, 2.0) / 70.0)) * 0.95;
+      vec3 ds = vec3(uDay.w == 1.0, uDay.w == 2.0, uDay.w == 3.0) * (0.16 + 0.22 * wv);
+      vec3 on = max(uDay.xyz, ds * (1.0 - uDay.xyz));
+      float all = uDay.x * uDay.y * uDay.z, lineY = exp(-q.x * q.x / 5.0) * smoothstep(92.0, 100.0, q.y) * (1.0 - smoothstep(172.0, 180.0, q.y));
+      float run = exp(-pow(q.y - mix(85.0, 185.0, fract(uDayT * 0.22)), 2.0) / 60.0);
+      vec3 gold = vec3(1.0, 0.46, 0.10);
+      float amt = (gb * on.x + gf * on.y + gm * on.z) * (0.45 + 0.55 * ndv) + all * lineY * (0.8 + 1.5 * run);
+      c = c * (1.0 - 0.55 * clamp(amt, 0.0, 1.0)) + gold * amt * 0.95 + vec3(1.0, 0.8, 0.5) * amt * amt * 0.35;
+    }
   }
   c *= mix(0.74, 1.0, smoothstep(0.0, 14.0, vW.y));
   // muscle tops a little lighter, grooves between muscles a little darker
@@ -5534,7 +5595,7 @@ void main() {
   // bench lies open; otherwise the fingers hang relaxed, slightly bent.
   const GRIPS = { bar: 0.95, rings: 0.9, stick: 0.92, wheel: 0.9, rope: 0.9, db: 0.9, kb: 0.92, band: 0.85 };
   function handCurl(def, sk, r) {
-    const out = [0.24, 0.24], held = [false, false];
+    const out = [0.4, 0.4], held = [false, false];
     const set = (i, v) => { out[i] = Math.max(held[i] ? out[i] : 0, v); held[i] = true; };
     (def.props || []).forEach(pp => {
       const g = GRIPS[pp.t];
@@ -5554,18 +5615,24 @@ void main() {
   }
 
   /* ---------- motion: follow-through and breathing ---------- */
-  const LAG = ['hd', 'nk', 'eL', 'eR', 'wL', 'wR'];
+  // A movement starts at the pelvis and runs outwards: the chest follows a touch later, then the neck and the elbows,
+  // the head and the wrists last. Every part keeps a share of the authored pose, so targets are still reached.
+  const LAGS = [[38, 0.5, ['ch', 'sL', 'sR']], [78, 0.6, ['nk', 'eL', 'eR']], [118, 0.6, ['hd', 'wL', 'wR']]];
   function softMod(pr) {
     return (s, ms) => {
-      const lag = OS3D.sample(pr, ms - 70);
-      LAG.forEach(k => { const a = s.p[k], b = lag.p[k]; if (Array.isArray(a)) s.p[k] = a.map((v, i) => v * 0.45 + b[i] * 0.55); else if (typeof a === 'number') s.p[k] = a * 0.45 + b * 0.55; });
-      // breathing: the chest opens, the shoulders rise a touch and the head stays level; a slower second wave keeps it
-      // from repeating like a metronome
-      const tt = ms / 1000, br = Math.sin(tt * 2 * Math.PI / 4.2) * (0.85 + 0.15 * Math.sin(tt * 2 * Math.PI / 17));
-      if (s.p.ch) s.p.ch = [s.p.ch[0] - br * 0.8, s.p.ch[1], s.p.ch[2]];
-      if (s.p.nk) s.p.nk = [s.p.nk[0] + br * 0.45, s.p.nk[1], s.p.nk[2]];
-      if (s.p.sL) s.p.sL = [s.p.sL[0] + br * 0.3, s.p.sL[1]];
-      if (s.p.sR) s.p.sR = [s.p.sR[0] + br * 0.3, s.p.sR[1]];
+      LAGS.forEach(([dt, w, keys]) => {
+        const lag = OS3D.sample(pr, ms - dt).p;
+        keys.forEach(k => { const a = s.p[k], b = lag[k]; if (Array.isArray(a)) s.p[k] = a.map((v, i) => v * (1 - w) + b[i] * w); else if (typeof a === 'number') s.p[k] = a * (1 - w) + b * w; });
+      });
+      // breathing: a shorter breath in, a longer breath out; ribs open, shoulders rise, the head stays level.
+      // slow waves of unrelated length keep it from repeating like a metronome
+      const tt = ms / 1000, u = (tt / 4.4) % 1, br = (u < 0.42 ? -Math.cos(Math.PI * u / 0.42) : Math.cos(Math.PI * (u - 0.42) / 0.58)) * (0.86 + 0.14 * Math.sin(tt * 0.37));
+      const w1 = Math.sin(tt * 0.61) * 0.6 + Math.sin(tt * 0.23 + 1) * 0.4, w2 = Math.sin(tt * 0.47 + 2) * 0.6 + Math.sin(tt * 0.31) * 0.4;
+      if (s.p.ch) s.p.ch = [s.p.ch[0] - br * 1.15, s.p.ch[1] + w1 * 0.7, s.p.ch[2] + w2 * 0.35];
+      if (s.p.nk) s.p.nk = [s.p.nk[0] + br * 0.7, s.p.nk[1] - w1 * 0.5, s.p.nk[2] - w2 * 0.3];
+      if (s.p.hd) s.p.hd = [s.p.hd[0] + w2 * 0.8, s.p.hd[1] + w1 * 1.3, s.p.hd[2]];
+      if (s.p.sL) s.p.sL = [s.p.sL[0] + br * 0.5, s.p.sL[1]];
+      if (s.p.sR) s.p.sR = [s.p.sR[0] + br * 0.5, s.p.sR[1]];
     };
   }
 
@@ -5824,6 +5891,13 @@ void main() {
     let pr = OS3D.prep(def);
     let mod = opts.raw ? null : softMod(pr);
     const st = { yaw: opts.yaw, pitch: opts.pitch, mirror: !!opts.mirror, speed: opts.speed || 1, playing: !opts.paused && !reduceMotion, t: opts.t0 || 0, last: 0, raf: 0, dead: false, glow: !opts.noMuscles, ghost: !!opts.ghost, anat: !!opts.anatomy };
+    // light of the day: opts.day() -> [body, food, mind, current step 1..3]; changes fade in
+    const DAYV = [0, 0, 0, 0, -1]; let dayAt = 0, day0 = true;
+    function dayNow() {
+      if (!opts.day) return DAYV;
+      const w = opts.day(), n = performance.now(), k = day0 ? 1 : Math.min(1, (n - dayAt) / 700); if (n - dayAt > 4) { for (let i = 0; i < 3; i++) DAYV[i] += (w[i] - DAYV[i]) * k; dayAt = n; }
+      day0 = false; DAYV[3] = w[3] || 0; DAYV[4] = n / 1000; return DAYV;
+    }
     let P = null;
     const readP = () => { const raw = opts.palette || OS3D.readPalette(canvas); const o = {}; Object.keys(raw).forEach(k => { o[k] = k === 'dark' ? Number(raw[k]) : lin(OS3D.palRGB({ x: raw[k] }).x); }); P = o; };
     readP();
@@ -5987,6 +6061,7 @@ void main() {
           gl.uniform1f(gsk.u.uRefY, pass === 1 ? -1 : 1); gl.uniform1f(gsk.u.uInfl, pass === 2 ? 2.2 : 0); gl.uniform1i(gsk.u.uRefl, pass || 0);
           gl.uniform3fv(gsk.u.uCol, anat ? AN.mus : P.top); gl.uniform3fv(gsk.u.uCol2, P.bottom); gl.uniform3fv(gsk.u.uSkin, P.skin); gl.uniform3fv(gsk.u.uHair, P.hair);
           gl.uniform1i(gsk.u.uMode, 4); gl.uniform1f(gsk.u.uShine, anat ? 0.14 : 0.1);
+          { const D = dayNow(); gl.uniform4f(gsk.u.uDay, D[0], D[1], D[2], D[3]); gl.uniform1f(gsk.u.uDayT, D[4]); }
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, skin.tex); gl.uniform1i(gsk.u.uTex, 0);
           gl.uniform1i(gsk.u.uTexOn, skin.tex && !anat ? 1 : 0);
           gl.bindVertexArray(skin.vao.o); gl.drawElements(gl.TRIANGLES, skin.n, skin.type, 0);
@@ -9220,14 +9295,14 @@ function mountFig(cv, def, opts) {
   return m;
 }
 // plays several exercises in turn, two cycles each
-function cycler(cv, ids, onSwitch, cycles) {
+function cycler(cv, ids, onSwitch, cycles, opts) {
   ids = ids.filter(id => MOVES[id]);
   let i = 0, m = null, dead = false, tm = 0;
   const mountOne = () => {
     if (dead || !ids.length) return;
     if (m) m.destroy();
     const id = ids[i % ids.length];
-    m = mountFig(cv, MOVES[id], { onCycle: n => { if (n >= (cycles || 2) && ids.length > 1) { i++; clearTimeout(tm); tm = setTimeout(swap, 0); } } });
+    m = mountFig(cv, MOVES[id], Object.assign({}, opts, { onCycle: n => { if (n >= (cycles || 2) && ids.length > 1) { i++; clearTimeout(tm); tm = setTimeout(swap, 0); } } }));
     cv = m.canvas;
     requestAnimationFrame(() => { if (!dead) cv.style.opacity = '1'; });
     if (onSwitch) onSwitch(i % ids.length, id);
@@ -9313,37 +9388,28 @@ function vToday() {
   const lead = Math.min(P.body.lvl, P.food.lvl, P.mind.lvl), fk = PATH_LINES.map(x => x[0]).find(k => P[k].lvl === lead);
   const L = PATH_LV[lead - 1], wd = weekDay(fk);
   const order = ['body', 'food', 'mind'], doneN = order.filter(k => m[k]).length, all = doneN === 3;
-  // раскрытый шаг: выбранный человеком, иначе ближайший несделанный, начиная с текущего времени дня
+  // на сцене один шаг: выбранный человеком, иначе ближайший несделанный, начиная с текущего времени дня
   const now = pathNow(), from = order.indexOf(now), seq = order.slice(from).concat(order.slice(0, from));
-  const first = P.goal === 'calm' && !m.mind && !doneN && !UI.pexp ? 'mind' : seq.find(k => !m[k]);
-  const open = UI.pexp === 'none' ? '' : UI.pexp || (all ? '' : first);
+  const first = P.goal === 'calm' && !m.mind && !doneN ? 'mind' : seq.find(k => !m[k]);
+  const sel = order.includes(UI.pexp) ? UI.pexp : all ? 'win' : first;
   const b = bodyStep(), fw = lineWeek('food').food, md = mindStep();
   const lv = k => P[k].lvl !== lead ? ` · уровень ${P[k].lvl}` : '';
-  const mark = (k, label, done) => `<button class="axm" data-act="pmark" data-v="${k}" aria-pressed="${m[k] ? 'true' : 'false'}">${ic('check')}<span>${m[k] ? done : label}</span></button>`;
   const prog = (n, k) => `<div class="axw"><span class="axd" aria-hidden="true">${Array.from({ length: PATH_NEED }, (_, i) => `<i data-on="${i < n ? 1 : 0}"></i>`).join('')}</span><span>${n >= PATH_NEED ? 'Неделя засчитана' : `${n} из ${PATH_NEED} дней недели`}</span></div>`;
-  const item = (k, when, meta, title, inner) => `<li class="axs" data-k="${k}" data-open="${open === k ? 1 : 0}" data-done="${m[k] ? 1 : 0}">
-    <span class="axn" aria-hidden="true">${m[k] ? ic('check') : ''}</span>
-    <button class="axh" data-act="pexp" data-v="${k}" aria-expanded="${open === k ? 'true' : 'false'}"><small>${when}${lv(k)}</small><b>${esc(title)}</b><span class="axmeta">${meta}</span></button>
-    ${open === k ? `<div class="axb">${inner}</div>` : ''}</li>`;
   // тело
   const trs = !light && b.tr ? b.tr : [], trN = weekSum('tr'), nextTr = trs.length ? trs[Math.min(trN, trs.length - 1)] : null;
-  const ex = (SESS[b.sid].items.find(x => MOVES[x[0]] && x[0] !== 'chin_tuck' && x[0] !== 'neck_stretch') || SESS[b.sid].items[0])[0];
-  const bodyIn = `<div class="axfig">${thumb(ex, 'big')}</div><p>${esc(b.d)}</p>
-    <div class="axa"><button class="btn" data-act="go-s" data-v="~${b.sid}">${ic('play')}Начать</button><button class="linkbtn" data-act="open-s" data-v="~${b.sid}">Что внутри</button></div>
-    ${mark('body', 'Уже сделал', 'Сделано')}
+  const bodyIn = `<button class="linkbtn" data-act="open-s" data-v="~${b.sid}">Что внутри: ${SESS[b.sid].items.length} ${plural(SESS[b.sid].items.length, ['упражнение', 'упражнения', 'упражнений'])}</button>
     ${trs.length ? `<div class="axt"><div><small>Тренировки недели · ${Math.min(trN, trs.length)} из ${trs.length}</small><b>${esc(SESS[nextTr].n)}</b><span>${esc(SESS[nextTr].min)}, в любой день</span></div>${trN >= trs.length ? `<span class="axok">${ic('check')}</span>` : `<button class="iconbtn" data-act="open-s" data-v="~${nextTr}" aria-label="Открыть: ${esc(SESS[nextTr].n)}">${ic('play')}</button>`}</div>` : ''}
     ${b.walk && !light ? `<div class="axt"><div><small>Прогулки недели · ${Math.min(2, weekWalks())} из 2</small><b>Прогулка ${b.walk} минут</b></div><button class="iconbtn" data-act="pmark" data-v="walk" aria-pressed="${m.walk ? 'true' : 'false'}" aria-label="Прогулка сделана">${ic('check')}</button></div>` : ''}
     ${prog(lineMarks('body'))}`;
   // питание
   const fn = lineMarks('food');
-  const foodIn = `<p>${esc(fw.tip || fw.why)}</p>
+  const foodIn = `<b class="meh2">Чем заменить</b>
     <ul class="axsw">${fw.swap.slice(0, 3).map(x => `<li>${esc(x.split(' — ')[0])}</li>`).join('')}</ul>
-    ${mark('food', 'Держу правило сегодня', 'Держу сегодня')}
-    <button class="linkbtn" data-act="pfood" data-v="${P.food.lvl}.${P.food.wk}">Почему это работает и чем заменить</button>${prog(fn)}`;
+    <button class="linkbtn" data-act="pfood" data-v="${P.food.lvl}.${P.food.wk}">Почему это работает</button>${prog(fn)}`;
   // разум
-  const go = md.k === 'med' ? `<button class="btn" data-act="pmed" data-v="${md.id}">${ic('play')}Слушать</button>` : md.k === 'guide' ? `<button class="btn" data-act="pguide" data-v="${P.mind.lvl}.${P.mind.wk}">${ic('play')}Начать</button>` : `<button class="btn" data-act="breath" data-v="${md.k}|${md.min}|mind">${ic('play')}Начать</button>`;
+  const go = md.k === 'med' ? `<button class="btn mego" data-act="pmed" data-v="${md.id}">${ic('play')}Слушать</button>` : md.k === 'guide' ? `<button class="btn mego" data-act="pguide" data-v="${P.mind.lvl}.${P.mind.wk}">${ic('play')}Начать</button>` : `<button class="btn mego" data-act="breath" data-v="${md.k}|${md.min}|mind">${ic('play')}Начать</button>`;
   const bn = !light && md.bonus;
-  const mindIn = `<p>${esc(md.d)}</p><div class="axa">${go}</div>${mark('mind', 'Уже сделал', 'Сделано')}
+  const mindIn = `<button class="linkbtn" data-act="lib" data-v="mind">Выбрать другую медитацию</button>
     ${md.deep ? `<button class="linkbtn" data-act="mind" data-v="${md.deep[0]}">Хочешь глубже: ${esc(md.deep[1])}</button>` : ''}
     ${bn ? `<button class="linkbtn" data-act="pmed" data-v="${bn.id}">Утром, по желанию: ${esc(bn.n)}</button>` : ''}${prog(lineMarks('mind'))}`;
   // неделя пройдена: можно идти дальше
@@ -9352,18 +9418,41 @@ function vToday() {
   const les = lineWeek('food').lesson, gx = P.mins && P.mins !== '10' && !light && P.goal && GOAL_X[P.goal];
   const verts = Array.from({ length: PATH_DAYS }, (_, i) => { const d = addDays(P[fk].start, i), n = order.filter(k => (P.marks[d] || {})[k]).length; return `<i data-n="${n}"${d === today() ? ' data-t="1"' : ''}></i>`; }).join('');
   const win = UI.pwin; UI.pwin = false;
-  const line = all ? ['День собран', 'Тело, еда и голова получили своё. Остальное может подождать до завтра.'] : doneN ? [doneN === 1 ? 'Первый шаг есть' : 'Остался один шаг', st.streak > 1 ? `Серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])}. Один пропуск её не прервёт.` : 'Хорошее начало. Дальше легче.'] : [greet(), light ? 'Сегодня лёгкий день: коротко и бережно.' : 'Три шага на сегодня. Начни с любого.'];
-  return `<div class="ptoday axday" data-all="${all ? 1 : 0}"${win ? ' data-win="1"' : ''}>
-  <header class="axtop"><button class="axlv" data-act="tab" data-v="path">Уровень ${lead} · ${esc(L.n)}${ic('chev')}</button><h1>${esc(line[0])}</h1><p>${esc(line[1])}</p>
-    <div class="axweek" role="img" aria-label="Неделя ${P[fk].wk} из ${weeksOf(lead)}, день ${wd} из 7">${verts}<span>Неделя ${P[fk].wk} из ${weeksOf(lead)}</span></div></header>
-  <ol class="axl" data-n="${doneN}">${item('body', 'Утро · тело', `${b.min} мин`, b.n.replace(/ \d+ минут$/, ''), bodyIn)}${item('food', 'День · питание', 'правило недели', fw.n, foodIn)}${item('mind', 'Вечер · разум', `${md.min} мин`, md.n.replace(/ \d+ минут[ы]?$/, ''), mindIn)}</ol>
+  const T = {
+    body: ['Тело', `${b.min} мин`, b.n.replace(/ \d+ минут$/, ''), b.d, `<button class="btn mego" data-act="go-s" data-v="~${b.sid}">${ic('play')}Начать</button>`, 'Уже сделал'],
+    food: ['Питание', 'весь день', fw.n, fw.tip || fw.why, '', 'Держу сегодня'],
+    mind: ['Разум', `${md.min} мин`, md.n.replace(/ \d+ минут[ы]?$/, ''), md.d, go, 'Уже сделал']
+  };
+  const nx = !all && order.filter(k => !m[k]), left = nx && nx.reduce((a, k) => a + (k === 'body' ? b.min : k === 'mind' ? md.min : 0), 0);
+  const sub = light ? 'Сегодня лёгкий день' : all ? 'Все три шага сделаны' : left ? `Осталось ${left} ${plural(left, ['минута', 'минуты', 'минут'])}` : 'Остался шаг в еде';
+  const node = k => `<button class="men" data-act="pexp" data-v="${k}" data-k="${k}" aria-pressed="${sel === k ? 'true' : 'false'}" data-done="${m[k] ? 1 : 0}" aria-label="${T[k][0]}${m[k] ? ', сделано' : ''}"><i>${m[k] ? ic('check') : ''}</i><span>${T[k][0]}</span></button>`;
+  const t = T[sel];
+  const bot = sel === 'win' ? `<small>${st.streak > 1 ? `Серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])}` : 'Первый день есть'}</small><h2>День собран</h2><p>Тело, еда и голова получили своё. Остальное подождёт до завтра.</p>`
+    : `<small>${t[0]} · ${t[1]}${lv(sel)}</small><h2>${esc(t[2])}</h2><p>${esc(t[3])}</p><div class="mea">${m[sel] ? '' : t[4]}<button class="${sel === 'food' && !m[sel] ? 'btn mego' : 'mek'}" data-act="pmark" data-v="${sel}" aria-pressed="${m[sel] ? 'true' : 'false'}">${ic('check')}<span>${m[sel] ? 'Сделано' : t[5]}</span></button></div>`;
+  const everDone = Object.keys(P.marks).length > 0;
+  return `<div class="ptoday axday"${win ? ' data-win="1"' : ''}>
+  <section class="me3" data-k="${sel}"><div class="mes" id="me-stage" aria-hidden="true"><canvas id="me-cv"></canvas></div>
+    <header><button class="axlv" data-act="tab" data-v="path">Уровень ${lead} · ${esc(L.n)}${ic('chev')}</button><h1>${esc(greet())}</h1><p>${sub}</p></header>
+    <div class="mex" role="group" aria-label="Шаги дня" data-n="${doneN}">${order.map(node).join('')}</div>
+    <div class="meb">${bot}</div></section>
+  ${everDone ? '' : '<p class="menote">Фигура на экране — это ты. Сделай шаг, и он загорится у неё внутри.</p>'}
+  <div class="axweek" role="img" aria-label="Неделя ${P[fk].wk} из ${weeksOf(lead)}, день ${wd} из 7">${verts}<span>Неделя ${P[fk].wk} из ${weeksOf(lead)}</span></div>
+  ${sel === 'win' ? '' : `<section class="axb meopen" data-k="${sel}">${{ body: bodyIn, food: foodIn, mind: mindIn }[sel]}</section>`}
   ${next}
   <div class="axx"><button data-act="plesson" data-v="${P.food.lvl}.${P.food.wk}">${ic(m.lesson ? 'check' : 'book')}<span><small>Урок на 2 минуты</small><b>${esc(les.n)}</b></span>${ic('chev')}</button>
   ${gx ? `<button data-act="open-s" data-v="~${gx[0]}">${ic('play')}<span><small>${gx[1]}</small><b>${gx[2]}</b></span>${ic('chev')}</button>` : ''}
   <button data-act="plight" aria-pressed="${light ? 'true' : 'false'}">${ic('leaf')}<span><small>${light ? 'Сегодня лёгкий день' : 'Мало сил?'}</small><b>${light ? 'Вернуть обычный день' : 'Сделать день легче'}</b></span>${ic('chev')}</button></div>
   </div>`;
 }
-function mountToday() { }
+/* двойник повторяет шаг, который сейчас на сцене: показывает зарядку, спокойно стоит или сидит в медитации;
+   сделанные шаги светятся у него внутри */
+function mountToday() {
+  const cv = document.getElementById('me-cv'), sec = document.querySelector('.me3'); if (!cv || !sec) return;
+  const k = sec.dataset.k, num = { body: 1, food: 2, mind: 3, win: 0 }[k];
+  const day = () => { const m = pmarks(); return [m.body ? 1 : 0, m.food ? 1 : 0, m.mind ? 1 : 0, num]; };
+  const ids0 = SESS[bodyStep().sid].items.map(x => x[0]); const full = ids0.filter(id => MOVES[id] && !MOVES[id].focus), ids = k === 'body' ? (full.length ? full : ids0.filter(id => MOVES[id])) : [k === 'mind' ? 'me_sit' : k === 'win' ? 'me_win' : 'me_stand'];
+  live('main', cycler(cv, ids, null, 2, { day, interactive: false, pad: 0.05 }));
+}
 
 const lvWk = v => { const [l, w] = String(v).split('.').map(Number); return w ? [l, w] : [1, l || 1]; };
 function openFoodStep(wk) {
@@ -9406,6 +9495,8 @@ function openBreath(kind, min, src, gd) {
   const orb = el.querySelector('#br-orb'), ph = el.querySelector('#br-ph'), tm = el.querySelector('#br-time'), bar = el.querySelector('#br-bar');
   const hint = el.querySelector('#br-hint');
   if (gd && PATH_AUDIO.includes(gd.aud)) { BR.au = new Audio('a/' + gd.aud + '.mp4'); BR.au.play().catch(() => { BR.au = null; }); }
+  if (BR.bed) BR.bed.pause(); BR.bed = null;
+  if (gd && !BR.au) { BR.bed = new Audio('a/bed.mp4'); BR.bed.loop = true; BR.bed.play().catch(() => { }); }
   let lastPh = '';
   const loop = () => {
     if (!BR.on) return;
@@ -9429,11 +9520,11 @@ function openBreath(kind, min, src, gd) {
   loop();
 }
 function sayCalm(text) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ru-RU'; u.voice = VO.voice; u.rate = 0.82; u.volume = 0.85; speechSynthesis.speak(u); } catch (e) { } }
-function brQuiet() { if (BR.au) { BR.au.pause(); } if (BR.gd && VO.ok) { try { speechSynthesis.cancel(); } catch (e) { } } }
-function breathPause() { if (!BR.on) return; if (!BR.paused) brQuiet(); else if (BR.au) BR.au.play().catch(() => { }); if (BR.paused) { BR.t0 = performance.now(); BR.paused = false; } else { BR.acc += (performance.now() - BR.t0) / 1000; BR.paused = true; } const b = document.getElementById('br-pause'); if (b) b.textContent = BR.paused ? 'Дальше' : 'Пауза'; }
+function brQuiet(end) { if (BR.bed && end) { BR.bed.pause(); BR.bed = null; } if (BR.au) { BR.au.pause(); } if (BR.gd && VO.ok) { try { speechSynthesis.cancel(); } catch (e) { } } }
+function breathPause() { if (!BR.on) return; if (BR.bed) { if (BR.paused) BR.bed.play().catch(() => { }); else BR.bed.pause(); } if (!BR.paused) brQuiet(); else if (BR.au) BR.au.play().catch(() => { }); if (BR.paused) { BR.t0 = performance.now(); BR.paused = false; } else { BR.acc += (performance.now() - BR.t0) / 1000; BR.paused = true; } const b = document.getElementById('br-pause'); if (b) b.textContent = BR.paused ? 'Дальше' : 'Пауза'; }
 function breathDone(full) {
   const t = BR.paused ? BR.acc : BR.acc + (performance.now() - BR.t0) / 1000;
-  brQuiet(); BR.done = true; BR.on = false; cancelAnimationFrame(BR.raf); wakeOff();
+  brQuiet(true); BR.done = true; BR.on = false; cancelAnimationFrame(BR.raf); wakeOff();
   const el = document.getElementById('breath'); if (el) { el.hidden = true; el.innerHTML = ''; }
   document.body.style.overflow = '';
   if (t >= 20) mindAdd(Math.min(t, BR.dur), true);
@@ -9478,9 +9569,9 @@ function ovOnb() {
   const w = PATH_W1[0];
   let body = '', next = 'Дальше';
   if (st === 0) {
-    body = `<div class="onb-hero"><div class="onb-orb" aria-hidden="true"></div><h1 class="onb-t">Ось<i>.</i></h1>
-      <p class="lead">Шаг за шагом к здоровому телу и спокойной голове</p>
-      <p class="muted">Каждый день три коротких шага: утром тело, днём питание, вечером тишина. Одно новое в неделю — и через месяц это уже привычки.</p></div>`;
+    body = `<div class="onb-hero onb3"><div class="mes" aria-hidden="true"><canvas id="on-cv"></canvas></div><div class="onb3-b"><h1 class="onb-t">Ось<i>.</i></h1>
+      <p class="lead">Сильное тело и спокойная голова. От 10 минут в день.</p>
+      <p>Три коротких шага: утром тело, днём еда, вечером тишина. Начинаем с самого простого.</p></div></div>`;
     next = 'Начать';
   } else if (st === 1) {
     body = `<h1 class="h1">Три вопроса</h1><p class="muted">Это займёт минуту.</p>
@@ -10011,7 +10102,23 @@ function figLook() {
 
 /* ---------- Разум: медитации, Путь света, Путь творца, знания ---------- */
 const MIND = { fr: null, view: '' };
-function vMind() { return '<div class="mindpad" aria-hidden="true"></div>'; }
+const MIND_TR = [['03', 'SOS · Антистресс', 6.6, 'Быстро снять волнение'], ['01', 'Утро · Энергия', 10.2, 'Бодрость и ясность'], ['04', 'Фокус · Внимание', 12.5, 'Перед работой и учёбой'], ['02', 'Покой · Восстановление', 15.5, 'Снять усталость после работы'], ['06', 'Цигун · Стояние столбом', 15.5, 'Для практики стоя'], ['05', 'Глубина · Визуализация', 20, 'Образы и намерение'], ['С1', 'Осознанный сон · Тренировка', 20, 'Перед сном'], ['08', 'Чакры', 23.5, 'От земли до макушки'], ['07', 'Сон · Засыпание', 26.7, 'В кровати, звук уходит в тишину'], ['09', 'Чакры и мантры', 29, 'Петь на выдохе']];
+const mindHub = () => !MIND.view || MIND.view === 'hub';
+function vMind() {
+  if (!mindHub()) return '<div class="mindpad" aria-hidden="true"></div>';
+  const P = ensurePath(); pathTick();
+  const md = lineWeek('mind').mind, act = md.k === 'med' ? ['pmed', md.id] : md.k === 'guide' ? ['pguide', P.mind.lvl + '.' + P.mind.wk] : ['breath', `${md.k}|${md.min}|mind`];
+  const orb = h => `<span class="orb" style="--h:${h}" aria-hidden="true"></span>`, mins = d => Math.round(d) + ' мин';
+  const seen = {}, guides = [];
+  PATH_PLAN.forEach((L, i) => L.forEach((w, j) => { const g = w.mind; if (g.k === 'guide' && !seen[g.aud]) { seen[g.aud] = 1; guides.push([i + 1, j + 1, g]); } }));
+  const row = (a, v, icn, t, d) => `<button data-act="${a}" data-v="${v}"><em>${ic('play')}</em><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
+  return `<div class="axday pract"><section class="mih"><div class="mes" id="mi-stage" aria-hidden="true"><canvas id="mi-cv"></canvas></div><div class="meb"><small>Для твоего уровня · ${md.min} мин</small><h2>${esc(md.n.replace(/ \d+ минут[ы]?$/, ''))}</h2><p>${esc(md.d)}</p><div class="mea"><button class="btn mego" data-act="${act[0]}" data-v="${act[1]}">${ic('play')}Начать</button></div></div></section>
+  <section><h2 class="h2">Коротко</h2><div class="miq">${[['sos', '', 'SOS', '3 мин'], ['breath', 'breath|5|mind', 'Дыхание', '5 мин'], ['breath', 'quiet|10|mind', 'Тишина', '10 мин']].map(([a, v, t, d], i) => `<button data-act="${a}" data-v="${v}">${orb([200, 170, 255][i])}<b>${t}</b><small>${d}</small></button>`).join('')}</div></section>
+  <section><h2 class="h2">Медитации со звуком</h2><p class="small muted">Музыка сама ведёт дыхание. Лучше в наушниках.</p><div class="axx mir">${MIND_TR.map(([id, t, d, w]) => row('pmed', id, 'mind', t, `${mins(d)} · ${w}`)).join('')}</div></section>
+  <section><h2 class="h2">Практики с подсказками</h2><p class="small muted">Короткие фразы ведут шаг за шагом, между ними тишина.</p>${[2, 3, 4, 5].map(l => `<details class="mig"${l === clamp(P.mind.lvl, 2, 5) ? ' open' : ''}><summary>Уровень ${l} · ${esc(PATH_NAMES.mind[l - 1])}</summary><div class="axx mir">${guides.filter(g => g[0] === l).map(([a, b, g]) => row('pguide', a + '.' + b, 'mind', g.n, `${g.min} мин · ${g.d}`)).join('')}</div></details>`).join('')}</section>
+  <section><h2 class="h2">Курсы</h2><div class="axx">${[['put-sveta', 'Путь света', 'Шесть недель от дыхания к тишине'], ['put-tvorca', 'Путь творца', 'Внимание, намерение, внутренний наблюдатель']].map(([v, t, d]) => `<button data-act="mind" data-v="${v}">${ic('path')}<span><b>${t}</b><small>${d}</small></span>${ic('chev')}</button>`).join('')}</div></section></div>`;
+}
+function mountMind() { const cv = document.getElementById('mi-cv'); if (cv) live('main', cycler(cv, ['me_sit'], null, 2, { day: () => [0, 0, pmarks().mind ? 1 : 0, 3], interactive: false, pad: 0.05 })); }
 function mindFit() {
   const box = document.getElementById('mindbox'); if (!box) return;
   const top = document.getElementById('libbar') || document.querySelector('.app > header.top'), bar = document.querySelector('.app > nav.tabbar');
@@ -10085,6 +10192,7 @@ function mindCard() {
 }
 /* «Практики»: one library, the themes are filters */
 function libBar() {
+  if (UI.tab === 'mind' && /^med-/.test(MIND.view || '')) return `<nav class="libbar crumb" id="libbar" aria-label="Медитация"><button class="lb back" data-act="lib" data-v="mind">← Все медитации</button></nav>`;
   if (UI.tab === 'mind' && mindCourse()) return `<nav class="libbar crumb" id="libbar" aria-label="Курс"><button class="lb back" data-act="tab" data-v="path">← Путь</button><span class="cr-t">${MIND.view === 'put-tvorca' ? 'Путь творца' : 'Путь света'}</span></nav>`;
   const know = UI.tab === 'mind' && MIND.view === 'znaniya';
   const items = [['move', 'Тело', UI.tab === 'move'], ['mind', 'Разум', UI.tab === 'mind' && !know], ['food', 'Питание', UI.tab === 'food'], ['know', 'Знания', know]];
@@ -10103,7 +10211,8 @@ function render() {
   const main = document.getElementById('main');
   const v = { today: vToday, move: vMove, food: vFood, mind: vMind, path: vPath, progress: vProgress }[UI.tab] || vToday;
   main.innerHTML = (LIB_TABS.includes(UI.tab) ? libBar() : '') + `<div class="screen" data-s="${UI.tab}">${v()}</div>`;
-  mindShow(UI.tab === 'mind');
+  mindShow(UI.tab === 'mind' && !mindHub());
+  if (UI.tab === 'mind' && mindHub()) mountMind();
   if (UI.tab === 'move' && UI.mv === 'ex') renderLibList();
   if (UI.tab === 'today') mountToday();
   if (UI.tab === 'move' && UI.mv === 'body') { BM.yaw = UI.view === 'back' ? 180 : 0; requestAnimationFrame(() => drawBody(true)); }
@@ -10294,6 +10403,7 @@ function renderOv(keepScroll) {
   document.body.style.overflow = 'hidden';
   el.scrollTop = keepScroll ? y : 0;
   if (r.mount) r.mount(el);
+  const oc = el.querySelector('#on-cv'); if (oc) live('ov', cycler(oc, ['me_win'], null, 2, { day: () => [1, 1, 1, 0], interactive: false, pad: 0.04 }));
   hydrate(el);
 }
 function backOv() { OV.stack.pop(); renderOv(); if (!OV.stack.length) render(); }
@@ -10949,7 +11059,7 @@ function goTab(v) {
   if (OV.stack.length) { OV.stack = []; renderOv(); }
   if (v === 'move') UI.mv = 'plan';
   if (MV_KEYS.includes(v)) { UI.mv = v; v = 'move'; }
-  if (v === 'lib') { v = UI.lib || 'move'; UI.mv = 'plan'; if (v === 'mind' && mindCourse()) mindView('meditacii'); }
+  if (v === 'lib') { v = UI.lib || 'move'; UI.mv = 'plan'; if (v === 'mind' && mindCourse()) MIND.view = 'hub'; }
   if (LIB_TABS.includes(v)) UI.lib = v;
   UI.tab = v;
   render();
@@ -10987,7 +11097,7 @@ document.addEventListener('click', ev => {
   if (act.startsWith('o2') && UI.onb && o2Act(act, v, b)) return;
   switch (act) {
     case 'pmark': { const on = pathMark(v); b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (['body', 'food', 'mind', 'walk'].includes(v)) { if (on && v !== 'walk') UI.pexp = ''; if (UI.tab === 'today') render(); } break; }
-    case 'pexp': UI.pexp = b.getAttribute('aria-expanded') === 'true' ? 'none' : v; render(); break;
+    case 'pexp': UI.pexp = v; render(); break;
     case 'plight': S.path.light = pathLight() ? '' : today(); UI.pexp = ''; commit(); render(); window.scrollTo(0, 0); break;
     case 'pguide': { const [l, w] = lvWk(v), gd = planWeek(l, w).mind; openBreath('guide', gd.min, 'mind', gd); break; }
     case 'br-vo': BR.vo = !BR.vo; b.setAttribute('aria-pressed', BR.vo ? 'true' : 'false'); if (!BR.vo) brQuiet(); break;
@@ -11005,10 +11115,10 @@ document.addEventListener('click', ev => {
     case 'br-end': case 'br-x': breathDone(false); break;
     case 'tab': goTab(v); break;
     case 'lib': if (v === 'know') { MIND.view = 'znaniya'; goTab('mind'); mindView('znaniya'); }
-      else if (v === 'mind') { if (MIND.view !== 'meditacii') MIND.view = 'meditacii'; goTab('mind'); mindView('meditacii'); }
+      else if (v === 'mind') { MIND.view = 'hub'; goTab('mind'); }
       else goTab(v);
       break;
-    case 'mind': goTab('mind'); mindView(v); render(); break;
+    case 'mind': MIND.view = v; goTab('mind'); mindView(v); break;
     case 'mv': UI.mv = v; render(); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) { } break;
     case 'sex': if ((S.sex || 'm') !== v) { setSex(v); render(); toast(v === 'f' ? 'Программа для женщин' : 'Программа для мужчин'); } break;
     case 'extra': { S.extra[v] = S.extra[v] ? 0 : 1; commit(); const on = !!S.extra[v]; document.querySelectorAll(`[data-act="extra"][data-v="${v}"]`).forEach(x => x.setAttribute('aria-checked', on ? 'true' : 'false')); toast((v === 'qg' ? 'Цигун' : 'Тайцзи') + (on ? ': добавлен в неделю' : ': убран из недели')); if (!ovOpen()) setTimeout(render, 220); break; }
