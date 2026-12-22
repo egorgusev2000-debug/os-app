@@ -1877,6 +1877,31 @@ ul.pl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .breath .br-hint { min-height: 5.4em; font-size: 18px; line-height: 1.5; max-width: 22em; } .br-hint.in { animation: brin 1.2s ease both; } @keyframes brin { from { opacity: 0; } }
 .br-top { gap: 10px; } .br-top h2 { flex: 1; } #br-vo[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--c-mind); }
 .pill.sos { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-ctl); }
+/* практики и «Я»: списки вместо карточек */
+.axday .h2 { font-size: 21px; margin: 0; }
+.axday > section > .h2 { margin-bottom: 12px; }
+.plist2 { display: grid; gap: 14px; }
+.prow2 { display: grid; grid-template-columns: 84px minmax(0, 1fr) 16px; gap: 16px; align-items: center; text-align: left; color: var(--ink); min-height: 84px; }
+.prow2 .thumb, .prow2 .orb { display: block; width: 84px; height: 84px; border-radius: 20px; overflow: hidden; }
+.prow2 .orb { background: radial-gradient(circle at 50% 46%, #A9CFE0 0 14%, #4B7D97 34%, #16202E 62%); }
+.prow2 > span:not(.thumb):not(.orb) { display: grid; gap: 1px; } .prow2 small, .prow2 em { font-size: 13.5px; font-style: normal; color: var(--muted); } .prow2 b { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.prow2 > svg { width: 16px; height: 16px; color: var(--muted); }
+.axx b + small { margin-top: 1px; }
+.backl { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 6px; color: var(--c-gold); font: 600 15.5px var(--f-body); } .backl svg { width: 16px; height: 16px; }
+.mvh { font-family: var(--f-mind); font-weight: 600; font-size: 40px; line-height: 1; margin-bottom: 16px; }
+.cset { display: grid; gap: 16px; } .cset .card { box-shadow: none; padding: 0; background: none; }
+.fweek { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; align-items: center; width: 100%; text-align: left; color: var(--ink); padding: 14px 18px; border-radius: 20px; background: color-mix(in srgb, var(--c-food) 15%, var(--surface)); margin-bottom: 14px; }
+.fweek span { display: grid; gap: 2px; } .fweek small { font-size: 13.5px; font-weight: 600; color: var(--c-food); } .fweek b { font-size: 17px; font-weight: 600; line-height: 1.3; } .fweek svg { width: 16px; height: 16px; color: var(--muted); }
+.meh { grid-template-columns: 78px minmax(0, 1fr); gap: 22px; align-items: center; } .meh > div { display: grid; gap: 8px; justify-items: start; } .meh .bar { width: 100%; } .meh .spine { width: 78px; height: auto; color: var(--surface-3); } .meh p b { color: var(--c-gold); font-weight: 600; }
+.mew { display: grid; gap: 12px; }
+.wl { --pc: var(--c-move); display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 16px; } .wl[data-k="food"] { --pc: var(--c-food); } .wl[data-k="mind"] { --pc: var(--c-mind); }
+.wl .axd { gap: 6px; } .wl .axd i { flex: 1; height: 10px; border-radius: 6px; } .wl small { font-size: 13.5px; color: var(--muted); min-width: 66px; text-align: right; }
+.mel { border-top: 1px solid var(--line); } .mer { border-bottom: 1px solid var(--line); }
+.mer-h { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 14px; align-items: center; width: 100%; min-height: 66px; padding: 10px 0; text-align: left; color: var(--ink); } .mer-h span { display: grid; gap: 2px; } .mer-h b { font-size: 17px; font-weight: 600; } .mer-h small { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.mer-h svg { width: 16px; height: 16px; color: var(--muted); transition: transform .2s; } .mer[data-open="1"] .mer-h svg { transform: rotate(90deg); }
+.mer-b { display: grid; gap: 14px; padding: 4px 0 20px; }
+.gut .gnav { display: flex; } .gut .gnav > button { flex: 1; }
+.fweek + .gut { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .axl::after, .axday .axn, .br-hint.in { animation: none !important; transition: none; } }
 .app[data-tab="today"], .app[data-tab="path"] { --bg: var(--bg0); }
 .axtop p, .axb > p, .lvl-line p { text-wrap: pretty; }
@@ -6297,11 +6322,11 @@ const CHALLENGES = [
 /* Единый путь: 5 уровней, на каждом — шаг в питании, теле и разуме (app2/LEVELS.md). Уровень 1 «Основа» наполнен по неделям. */
 const PATH_LINES = [['body', 'Тело'], ['food', 'Питание'], ['mind', 'Разум']];
 const PATH_LV = [
-  { n: 'Основа', term: '3–4 недели', food: 'Настоящая еда: убираем заводскую еду, домашняя выпечка остаётся. ЖКТ: еда 3 раза в день, вода между едой, жевать, не есть за 3 часа до сна.', body: 'Утренняя зарядка от 7 до 15 минут. С третьей недели — две прогулки.', mind: 'Дыхание и тишина: от 3 до 10 минут вечером.', courses: [] },
-  { n: 'Ритм', term: '4 недели', food: 'Домашняя кухня: меньше сахара и белой муки, овощи в каждом приёме. ЖКТ: заживление слизистой.', body: 'Зарядка 10 минут и две тренировки по 20: осанка и первая сила.', mind: 'Практики по 10–12 минут: тело, счёт дыханий, доброта, звуки.', courses: [['body', 'Курс тела · Базовый', 'tab', 'plan'], ['mind', 'Путь света, недели 1–3', 'mind', 'put-sveta']] },
-  { n: 'Баланс', term: '4–6 недель', food: 'Больше растений: правило тарелки, бобовые, орехи, квашеное; красное мясо 3–4 раза в неделю. ЖКТ: функции и микрофлора.', body: 'Три занятия в неделю: сила, крепкий пресс, йога или ходьба.', mind: 'Практики по 12–15 минут: принять чувство, простая тишина, внутренний свет.', courses: [['body', 'Курс тела · Любительский', 'tab', 'plan'], ['mind', 'Путь света, недели 4–6', 'mind', 'put-sveta'], ['food', 'Питание по этапам', 'tab', 'food']] },
-  { n: 'Глубина', term: '6+ недель', food: 'Живая тарелка: от трети до половины сырого; мясо 1–2 раза в неделю. ЖКТ: ремиссия.', body: 'Силовые с гантелями или резинками, японская ходьба и одна лёгкая неделя.', mind: 'Практики по 15–20 минут: детский взгляд, тихий критик, санкальпа.', courses: [['body', 'Курс тела · Продвинутый', 'tab', 'plan'], ['mind', 'Путь творца, ступени 1–2', 'mind', 'put-tvorca']] },
-  { n: 'Свой путь', term: 'без срока', food: 'Свой стиль: сыроедение, вегетарианство или средиземноморский. ЖКТ: поддержание.', body: 'Четыре темы по кругу: сила, цигун и тайцзи, гибкость, природа.', mind: 'Будущий я, благодарность, отпускание дня, безмолвие.', courses: [['mind', 'Путь творца, ступени 3–4', 'mind', 'put-tvorca']] }
+  { n: 'Основа', term: '3–4 недели', food: 'Настоящая еда: убираем заводскую еду, домашняя выпечка остаётся. Едим 3 раза в день, воду пьём между едой, жуём не спеша, ужин — за 3 часа до сна.', body: 'Утренняя зарядка от 7 до 15 минут. С третьей недели — две прогулки.', mind: 'Дыхание и тишина: от 3 до 10 минут вечером.', courses: [] },
+  { n: 'Ритм', term: '4 недели', food: 'Домашняя кухня: меньше сахара и белой муки, овощи в каждом приёме.', body: 'Зарядка 10 минут и две тренировки по 20: осанка и первая сила.', mind: 'Практики по 10–12 минут: тело, счёт дыханий, доброта, звуки.', courses: [['body', 'Курс тела · Базовый', 'tab', 'course'], ['mind', 'Путь света, недели 1–3', 'mind', 'put-sveta']] },
+  { n: 'Баланс', term: '4–6 недель', food: 'Больше растений: правило тарелки, бобовые, орехи, квашеное; красное мясо 3–4 раза в неделю.', body: 'Три занятия в неделю: сила, крепкий пресс, йога или ходьба.', mind: 'Практики по 12–15 минут: принять чувство, простая тишина, внутренний свет.', courses: [['body', 'Курс тела · Любительский', 'tab', 'course'], ['mind', 'Путь света, недели 4–6', 'mind', 'put-sveta'], ['food', 'Меню и нормы', 'tab', 'food']] },
+  { n: 'Глубина', term: '6+ недель', food: 'Живая тарелка: от трети до половины сырого; мясо 1–2 раза в неделю.', body: 'Силовые с гантелями или резинками, японская ходьба и одна лёгкая неделя.', mind: 'Практики по 15–20 минут: детский взгляд, тихий критик, санкальпа.', courses: [['body', 'Курс тела · Продвинутый', 'tab', 'course'], ['mind', 'Путь творца, ступени 1–2', 'mind', 'put-tvorca']] },
+  { n: 'Свой путь', term: 'без срока', food: 'Свой стиль: сыроедение, вегетарианство или средиземноморский.', body: 'Четыре темы по кругу: сила, цигун и тайцзи, гибкость, природа.', mind: 'Будущий я, благодарность, отпускание дня, безмолвие.', courses: [['mind', 'Путь творца, ступени 3–4', 'mind', 'put-tvorca']] }
 ];
 /* фон всего уровня 1 для пищеварения: не правило недели, а то, к чему мягко идём */
 const PATH_GUT1 = [
@@ -7802,19 +7827,23 @@ function buildKit() {
 }
 
 
+  /* Программы по болезням, аптечка и маршрут по симптомам скрыты, пока их не проверил врач. Данные и отметки людей сохраняются. Посмотреть: добавить к адресу ?med=1 */
+  const MED = /[?&]med=1/.test(location.search);
   const PM = Object.fromEntries(PROTOS.map(p => [p.id, p]));
   const SM = Object.fromEntries(STAGES.map(s => [s.id, s]));
   const THM = Object.fromEntries(THEORY.map(t => [t.id, t]));
   const LS_KEY = 'os-gut-k1';
   const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-  const TABS = [
+  const ALL_TABS = [
     ['path', 'Путь', '<path d="M6 20c0-4 4-4 4-8s-4-4-4-8"/><circle cx="17" cy="5" r="2"/><circle cx="17" cy="19" r="2"/><path d="M10 12h5"/>'],
     ['today', 'Чек-лист', '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
     ['food', 'Меню', '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/>'],
     ['protos', 'Протоколы', '<path d="M5 5h14M5 12h14M5 19h9"/><circle cx="19" cy="19" r="1.6"/>'],
     ['learn', 'Знания', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>']
   ];
-  const FOOD_SEGS = [['cmenu', 'Меню по совместимости'], ['regime', 'Режим'], ['combo', 'Сочетания'], ['plate', 'Тарелка'], ['mist', 'Ошибки'], ['menu', 'Меню'], ['prod', 'Продукты'], ['diag', 'По диагнозу']];
+  const TABS = MED ? ALL_TABS : ['food', 'today', 'learn'].map(k => ALL_TABS.find(t => t[0] === k));
+  const SAFE_TH = ['t_water', 't_stress', 't_triggers', 't_redflags'];
+  const FOOD_SEGS = [['cmenu', 'Меню по совместимости'], ['regime', 'Режим'], ['combo', 'Сочетания'], ['plate', 'Тарелка'], ['mist', 'Ошибки'], ['menu', 'Меню по дням'], ['prod', 'Продукты'], ['diag', 'По диагнозу']].filter(x => MED || x[0] !== 'diag');
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.1"/></svg>';
   const STAGE_ORDER = STAGES.map(s => s.id);
@@ -7866,11 +7895,11 @@ function buildKit() {
     return set;
   }
   function todayItems(date) {
-    const st = SM[state.stage];
+    const st = SM[MED || state.stage === 's6' ? state.stage : 's1'];
     const items = [];
     st.h.forEach(h => items.push({ k: h, t: HABITS[h].t, why: 'h:' + h }));
     PARALLEL.h.forEach(h => items.push({ k: h, t: HABITS[h].t, why: 'h:' + h }));
-    ['main', 'sup'].forEach(role => {
+    if (MED) ['main', 'sup'].forEach(role => {
       const pid = state.act[role];
       if (!pid) return;
       PM[pid].daily.forEach((t, i) => items.push({ k: 'p:' + pid + ':' + i, t, why: 'p:' + pid, tag: PM[pid].t }));
@@ -8053,7 +8082,7 @@ function buildKit() {
       <ul class="hnames"><li>после пробуждения 100–150 мл тёплой воды, через 15–20 минут ещё</li><li>остальное — равномерно, примерно ${Math.ceil(norm / 500)} бутылки по 0,5 л</li><li>не пить за 15 минут до еды и 40 минут после</li><li>больше — в жару, при нагрузке, беременности и кормлении</li></ul></div></section>`;
 
     const red0 = `<button class="redstrip" data-act="g:theory" data-v="t_redflags">${ALERT}<span><b>Красные флаги.</b> Кровь в стуле или рвоте, чёрный стул, резкая боль, высокая температура — сначала врач.</span></button>`;
-    return `<div class="screen">${stageCard}${list}${mine}${sched}${water}${normsCard()}${red0}</div>`;
+    return MED ? `<div class="screen">${stageCard}${list}${mine}${sched}${water}${normsCard()}${red0}</div>` : `<div class="screen">${list}${sched}${water}${normsCard()}${red0}</div>`;
   }
 
   /* ---------- daily norms: men and women ----------
@@ -8091,7 +8120,7 @@ function buildKit() {
       <button class="btn2" data-act="g:tab" data-v="today" style="justify-self:start">Рассчитать свой режим</button></section>`;
     else if (seg === 'combo') {
       const day = PM.diet.sch[0];
-      body = `<section class="card" style="display:grid;gap:12px"><div><span class="eyebrow">Протокол раздельного питания</span><h2 class="h2">Таблица сочетаний</h2></div>
+      body = `<section class="card" style="display:grid;gap:12px"><div><span class="eyebrow">Раздельное питание</span><h2 class="h2">Таблица сочетаний</h2></div>
         <div class="cgroups">${COMBO.groups.map(g => `<div class="cg"><i style="background:${g.c}"></i><span><b>${esc(g.t)}</b><small>${esc(g.items)}</small></span></div>`).join('')}</div>
         <ul class="crules">${COMBO.rules.map(([v, t]) => `<li data-v="${v}"><span class="cmark" aria-label="${v === 'ok' ? 'можно' : 'нельзя'}">${v === 'ok' ? '✓' : '×'}</span>${esc(t)}</li>`).join('')}</ul>
         <p class="note">Почему: при нарушениях ЖКТ «всеядность» перегружает ферментную систему. Крахмалистый гарнир снижает концентрацию кислоты и замедляет переваривание мяса; жиры замедляют моторику желудка; фрукты с белком начинают бродить. Чтобы помочь жирам, добавляйте к белково-жировому приёму горькую зелень.</p></section>
@@ -8109,10 +8138,10 @@ function buildKit() {
       if (state.mday >= list.length) state.mday = 0;
       const d = list[state.mday];
       body = `<div class="seg seg2" role="group" aria-label="Меню"><button data-act="g:menu" data-v="m14" aria-pressed="${state.menu === 'm14'}">2 недели</button><button data-act="g:menu" data-v="ai" aria-pressed="${state.menu === 'ai'}">Противовоспалительное</button></div>
-        <section class="card" style="display:grid;gap:12px"><div><span class="eyebrow">${state.menu === 'm14' ? 'Подготовительный период, до перехода на специальный протокол' : 'Подходит при антикандидном протоколе и программе 4R/5R'}</span><h2 class="h2">День ${state.mday + 1}</h2></div>
+        <section class="card" style="display:grid;gap:12px"><div><span class="eyebrow">${state.menu === 'm14' ? (MED ? 'Подготовительный период, до перехода на специальный протокол' : 'Простые домашние блюда') : (MED ? 'Подходит при антикандидном протоколе и программе 4R/5R' : 'Меньше сахара и муки')}</span><h2 class="h2">День ${state.mday + 1}</h2></div>
         <div class="mdays">${list.map((_, i) => `<button data-act="g:mday" data-v="${i}" aria-pressed="${i === state.mday}">${i + 1}</button>`).join('')}</div>
         ${['Завтрак', 'Второй завтрак', 'Обед', 'Ужин'].map((n, i) => `<div class="mrow">${tile(MEAL_ART[i][0], MEAL_ART[i][1], 'sm')}<span style="min-width:0"><b>${n}</b><p>${esc(d[i])}</p></span></div>`).join('')}
-        ${state.menu === 'ai' ? `<p class="note">При FODMAP: можно творог и греческий йогурт, яблоки заменить зеленоватыми бананами, цветную капусту — брокколи. Если сильное брожение — капусту только приготовленной или заменить кабачками и патиссонами.</p>` : `<p class="note">В рис, хлеб, картофель и муку фарш не добавляем — для сочности кладём рубленую капусту или лук.</p>`}</section>`;
+        ${state.menu === 'ai' ? (!MED ? '' : `<p class="note">При FODMAP: можно творог и греческий йогурт, яблоки заменить зеленоватыми бананами, цветную капусту — брокколи. Если сильное брожение — капусту только приготовленной или заменить кабачками и патиссонами.</p>`) : `<p class="note">В рис, хлеб, картофель и муку фарш не добавляем — для сочности кладём рубленую капусту или лук.</p>`}</section>`;
     } else if (seg === 'prod') body = `<section class="card" style="display:grid;gap:10px"><div><span class="eyebrow">Берите в магазин</span><h2 class="h2">Продукты, которые восстанавливают ЖКТ</h2></div>
         ${HELPERS.map(([t, d], i) => { const a = HELPER_ART[i] || ['leaf', 'var(--g-n)']; return `<div class="hrow2">${tile(a[0], a[1], 'sm')}<span style="min-width:0"><b>${esc(t)}</b><p>${esc(d)}</p></span></div>`; }).join('')}</section>
         <section class="card" style="display:grid;gap:10px"><div><span class="eyebrow">Что убрать и чем заменить</span><h2 class="h2">Исключения и альтернативы</h2></div>
@@ -8255,8 +8284,8 @@ function buildKit() {
     return html;
   }
   function renderLearn() {
-    const items = THEORY.map(t => { const a = THEORY_ART[t.id] || ['leaf', 'var(--tier)']; return `<details class="th" id="th-${t.id}" style="--c:${a[1]}"><summary>${tile(a[0], a[1], 'sm')}<span class="tt"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span></summary><div class="body">${thBody(t)}</div></details>`; }).join('');
-    const src = `<div class="litgroup"><h3>Источники</h3>${SOURCES.map(([a, k, u]) => `<div class="lit"><b>${esc(a)}</b><span class="k">${esc(k)}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 60))}</a>` : ''}</div>`).join('')}</div>`;
+    const items = THEORY.filter(t => MED || SAFE_TH.includes(t.id)).map(t => { const a = THEORY_ART[t.id] || ['leaf', 'var(--tier)']; return `<details class="th" id="th-${t.id}" style="--c:${a[1]}"><summary>${tile(a[0], a[1], 'sm')}<span class="tt"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span></summary><div class="body">${thBody(t)}</div></details>`; }).join('');
+    const src = `<div class="litgroup"><h3>Источники</h3>${SOURCES.map(([a, k, u]) => [a, MED ? k : '', u]).map(([a, k, u]) => `<div class="lit"><b>${esc(a)}</b><span class="k">${esc(k)}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 60))}</a>` : ''}</div>`).join('')}</div>`;
     return `<div class="screen"><div style="display:grid;gap:8px">${items}</div>${src}</div>`;
   }
 
@@ -8275,9 +8304,11 @@ function buildKit() {
   /* ---------- render ---------- */
   function render() {
     if (!ROOT || !ROOT.isConnected) return;
-    ROOT.dataset.stage = state.stage;
+    ROOT.dataset.stage = MED ? state.stage : 's1';
+    if (!TABS.some(t => t[0] === state.tab)) state.tab = 'food';
+    if (!FOOD_SEGS.some(x => x[0] === state.fseg)) state.fseg = 'cmenu';
     const body = state.tab === 'path' ? renderPath() : state.tab === 'today' ? renderToday() : state.tab === 'food' ? renderFood() : state.tab === 'protos' ? renderProtos() : renderLearn();
-    ROOT.innerHTML = headHtml() + navHtml() + body;
+    ROOT.innerHTML = (MED ? headHtml() : '') + navHtml() + body;
   }
   function goTab(t) { state.tab = t; if (HOST) HOST.onTab(t); render(); window.scrollTo(0, 0); }
 
@@ -8287,7 +8318,7 @@ function buildKit() {
     const act = b.dataset.act.slice(2), v = b.dataset.v;
     switch (act) {
       case 'tab': closeSheet(); if (HOST && !(ROOT && ROOT.isConnected)) HOST.goFood(v); else goTab(v); break;
-      case 'stage': openSheet(stageSheet(v)); break;
+      case 'stage': if (!MED) break; openSheet(stageSheet(v)); break;
       case 'setstage': state.stage = v; state.stageStart = TODAY; commit(); closeSheet(); render(); break;
       case 'pass': {
         state.passed[v] = 1;
@@ -8297,7 +8328,7 @@ function buildKit() {
       }
       case 'sym': if (state.sym[v]) delete state.sym[v]; else state.sym[v] = 1; symOpen = true; commit(); render(); break;
       case 'symopen': symOpen = !symOpen; render(); break;
-      case 'proto': openSheet(protoSheet(v)); break;
+      case 'proto': if (!MED) break; openSheet(protoSheet(v)); break;
       case 'setp': {
         const r = b.dataset.r;
         if (state.act.main === v) { state.act.main = null; }
@@ -8349,7 +8380,7 @@ function buildKit() {
     get tab() { return state.tab; },
     get stage() { return state.stage; },
     summary() {
-      const st = SM[state.stage];
+      const st = SM[MED ? state.stage : 's1'];
       const d = state.done[TODAY] || {};
       return { n: st.n, title: st.t, col: STAGE_COL[st.id], dayN: Math.max(1, daysBetween(state.stageStart, TODAY) + 1), items: todayItems(TODAY).map(i => ({ k: i.k, t: i.t, done: !!d[i.k] })) };
     },
@@ -8734,7 +8765,7 @@ const ACH = [
   ['lessons10', 'Знаток', 'Прочитано 10 уроков', 'book', s => s.lessons >= 10],
   ['fullweek', 'Полная неделя', 'Все занятия недели плана', 'calendar', s => s.fullWeek],
   ['habits30', 'Мелочи решают', '30 отмеченных привычек', 'check', s => s.habits >= 30],
-  ['gut7', 'Режим питания', '7 дней с отметками в чек-листе ЖКТ', 'heart', s => s.gutDays >= 7],
+  ['gut7', 'Режим питания', '7 дней с отметками в чек-листе питания', 'heart', s => s.gutDays >= 7],
   ['gutstage', 'Этап пройден', 'Пройден первый этап восстановления ЖКТ', 'shield', s => s.gutPassed >= 1],
   ['top', 'Атлант', 'Достигнут уровень C1', 'crown', s => s.lvl >= 25]
 ].concat(CHALLENGES.map(c => ['ch_' + c.id, c.award[0], c.award[1], c.award[2], () => chalState(c).finished]));
@@ -9431,7 +9462,7 @@ function vPath() {
         <div class="pcs">${L.courses.map(([k, n, act, v]) => `<button class="pc-c" data-act="${act}" data-v="${v}"><span>${esc(n)}</span></button>`).join('')}</div></div>` : ''}</li>`;
   }).join('');
   const lines = PATH_LINES.map(([k, n]) => { const p = P[k]; return `<div class="pline"><div><b>${n}</b><small>уровень ${p.lvl}, неделя ${p.wk} из ${weeksOf(p.lvl)}</small></div><div class="acts"><button class="btn sm ghost" data-act="pstep" data-v="${k}|-1"${p.lvl === 1 && p.wk === 1 ? ' disabled' : ''}>Назад</button><button class="btn sm ghost" data-act="pstep" data-v="${k}|1">Дальше</button></div></div>`; }).join('');
-  const progs = [['Курс тела по неделям', 'tab', 'plan'], ['Путь света', 'mind', 'put-sveta'], ['Путь творца', 'mind', 'put-tvorca'], ['Питание и ЖКТ по этапам', 'tab', 'food']];
+  const progs = [['Курс тела по неделям', 'tab', 'course'], ['Путь света', 'mind', 'put-sveta'], ['Путь творца', 'mind', 'put-tvorca'], ['Меню, чек-лист и нормы', 'tab', 'food']];
   return `<div class="pathcol axday"><header class="axtop"><h1>Твой путь</h1><p>Пять уровней. На каждом — шаг для тела, еды и головы. Следующая неделя открывается, когда шаг держится 5 дней из 7.</p></header>
   <ol class="lvl-l">${levels}</ol>
   <details class="card more pmine"><summary>Изменить свой темп</summary><div class="plines">${lines}<p class="small muted">Каждая линия идёт сама по себе: тело может быть на третьем уровне, а питание — на первом. Очки и серия сохраняются.</p></div></details>
@@ -9574,7 +9605,7 @@ const TABS = [['today', 'Сегодня', 'sun'], ['lib', 'Практики', 'l
 const LIB_TABS = ['move', 'food', 'mind'];
 const mindCourse = () => /^put-/.test(MIND.view || '');
 const navOf = t => t === 'mind' && mindCourse() ? 'path' : LIB_TABS.includes(t) ? 'lib' : t;
-const MV_TABS = [['plan', 'План'], ['body', 'Карта тела'], ['ex', 'Упражнения']];
+const MV_SUB = { body: 'Карта тела', ex: 'Все упражнения', zones: 'Занятия по зонам', course: 'Курс по дням' };
 function renderTop() {
   const st = stats();
   document.getElementById('app').dataset.tier = S.tier;
@@ -9634,28 +9665,45 @@ function zoneCard(zid) {
   </article>`;
 }
 /* ---------- Plan ---------- */
+/* «Практики → Тело»: сверху занятия текущей недели, остальное — строками */
+const practImg = sid => (SESS[sid].items.find(x => MOVES[x[0]] && x[0] !== 'chin_tuck' && x[0] !== 'neck_stretch') || SESS[sid].items[0])[0];
+function practRow(act, v, img, small, title, meta) { return `<button class="prow2" data-act="${act}" data-v="${v}">${img}<span><small>${small}</small><b>${esc(title)}</b>${meta ? `<em>${esc(meta)}</em>` : ''}</span>${ic('chev')}</button>`; }
+function weekPract() {
+  const P = ensurePath(), b = lineWeek('body').body, md = lineWeek('mind').mind;
+  const trs = [...new Set(b.tr || [])];
+  const mv = md.k === 'med' ? ['pmed', md.id] : md.k === 'guide' ? ['pguide', P.mind.lvl + '.' + P.mind.wk] : ['breath', `${md.k}|${md.min}|mind`];
+  return practRow('open-s', '~' + b.sid, thumb(practImg(b.sid)), 'Утро', b.n, b.min + ' мин') +
+    trs.map(sid => practRow('open-s', '~' + sid, thumb(practImg(sid)), 'Тренировка недели', SESS[sid].n, SESS[sid].min)).join('') +
+    practRow(mv[0], mv[1], `<span class="orb" aria-hidden="true"></span>`, 'Вечер', md.n, md.min + ' мин');
+}
 function vPlan() {
-  const t = TIERS[S.tier], week = curWeek(), wc = weekCounts(S.tier, week), day = UI.day;
-  const d = weekOf(S.tier)[day], sess = sessionsFor(S.tier, week, day);
-  const cats = catsInTier(S.tier);
-  return `<div class="tapes" role="group" aria-label="Уровень">${['b', 'a', 'p'].map(k => `<button class="tsel" data-t="${k}" data-act="tier" data-v="${k}" aria-pressed="${S.tier === k}"><b>${esc(TIERS[k].name)}</b><small>${{ b: 'уровни 1–2', a: 'уровни 3–4', p: 'уровень 5' }[k]}</small></button>`).join('')}</div>
-  <div class="split"><div class="col"><section class="card tinfo">
-    <p>${esc(t.goal)}</p>
-    ${S.tier !== 'b' ? '<p class="small muted">Платный уровень. В тестовой версии открыт.</p>' : ''}
-    <details class="more"><summary>Подробнее об уровне</summary><dl class="kv"><dt>Время</dt><dd>${esc(t.time)}</dd><dt>Для кого</dt><dd>${esc(t.who)}</dd><dt>Где</dt><dd>${esc(t.places)}</dd><dt>Что дальше</dt><dd>${esc(t.next)}</dd></dl></details>
-    <div class="acts"><button class="btn sm ghost" data-act="places">${ic('pin')}Где занимаешься</button><button class="btn sm ghost" data-act="equip">${ic('bag')}Инвентарь</button></div>
-    <p class="small muted">${cats.map(([c, n]) => `${esc(n)}: ${esc(PLACES[S.places[c]].toLowerCase())}`).join('; ')}</p>
-  </section>
-  </div><div class="col">${goalsCard()}${pathGrid(week, day)}
-  </div></div>
-  <div class="sec-h"><h2>${DAYS_FULL[day]}${day === todayIdx() ? ', сегодня' : ''}</h2><span class="small muted">${esc(d.n)}</span></div>
-  <div class="sgrid">${sess.map(sid => sessCard(sid, week, day)).join('')}</div>
-  <div class="sec-h"><h2>Тренировки по зонам</h2><span class="small muted">в любой день</span></div>
+  const P = ensurePath(); pathTick();
+  const list = [['course', 'Курс по дням', 'Готовое расписание на каждый день'], ['zones', 'Занятия по зонам', 'Шея, осанка, поясница, таз и другие'], ['body', 'Карта тела', 'Нажми на место, которое беспокоит'], ['ex', 'Все упражнения', `${EX.filter(exOk).length} с показом движений`]];
+  return `<div class="axday pract"><header class="axtop"><h1>Для твоего уровня</h1><p>Уровень ${P.body.lvl}, неделя ${P.body.wk}. Этого достаточно, остальное по желанию.</p></header>
+  <div class="plist2">${weekPract()}</div>
+  <section><h2 class="h2">Больше для тела</h2><div class="axx">${list.map(([k, n, d]) => `<button data-act="mv" data-v="${k}">${ic({ course: 'path', zones: 'target', body: 'me', ex: 'search' }[k])}<span><b>${n}</b><small>${d}</small></span>${ic('chev')}</button>`).join('')}</div></section></div>`;
+}
+function vZones() {
+  return `<div class="axday"><header class="axtop"><h1>По зонам</h1><p>Короткие занятия на одно место. Подходят в любой день.</p></header>
   <div class="zshow">${goalsShown().map(g => { const sid = g.z ? null : goalSess(g)[0]; const ex = g.z ? ZM[g.z].steps[zst(g.z).step].ex.map(x => x[0]).find(id => MOVES[id]) : sid && (SESS[sid].items.find(x => MOVES[x[0]]) || [])[0]; return `<button class="ztile" data-act="zshow" data-v="${g.id}" style="--gc:${g.col}">${ex ? thumb(ex) : ''}<b>${esc(g.n)}</b><small>${g.z ? 'Шаг ' + (zst(g.z).step + 1) + ' из ' + ZM[g.z].steps.length : esc(g.sub || '')}</small></button>`; }).join('')}</div>
-  <div class="sec-h"><h2>Ещё комплексы</h2></div>
+  <h2 class="h2">Ещё комплексы</h2>
   <section class="card xprac"><div><h2 class="h3">Восточные практики</h2><p class="small muted">По желанию. Основа курса остаётся восстанавливающей, йога уже в плане.</p></div>
     <div class="rows">${[['qg', 'Цигун: Ба Дуань Цзинь', 'вторник и пятница, 12–15 мин'], ['tc', 'Тайцзи: основы', 'среда и суббота, 15 мин']].map(([k, n, d]) => `<button class="lrow" data-act="extra" data-v="${k}" role="switch" aria-checked="${S.extra[k] ? 'true' : 'false'}"><span>${n}<small>${d}</small></span><span class="toggle" aria-hidden="true"></span></button>`).join('')}</div></section>
-  <div class="progs">${extraList().filter(([sid]) => !GOALS.some(g => g.s('b').concat(g.s('a'), g.s('p')).includes(sid))).map(([sid, sub]) => `<button class="prog" data-act="open-s" data-v="~${sid}">${thumb(SESS[sid].items.find(x => MOVES[x[0]])[0])}<b>${esc(SESS[sid].n)}</b><small>${esc(sub)}, ${esc(SESS[sid].min)}</small></button>`).join('')}</div>`;
+  <div class="progs">${extraList().filter(([sid]) => !GOALS.some(g => g.s('b').concat(g.s('a'), g.s('p')).includes(sid))).map(([sid, sub]) => `<button class="prog" data-act="open-s" data-v="~${sid}">${thumb(SESS[sid].items.find(x => MOVES[x[0]])[0])}<b>${esc(SESS[sid].n)}</b><small>${esc(sub)}, ${esc(SESS[sid].min)}</small></button>`).join('')}</div></div>`;
+}
+/* курс по дням: само расписание сверху, настройки спрятаны в «Настроить» */
+function vCourse() {
+  const t = TIERS[S.tier], week = curWeek(), day = UI.day, d = weekOf(S.tier)[day], sess = sessionsFor(S.tier, week, day), cats = catsInTier(S.tier);
+  return `<div class="axday"><header class="axtop"><h1>Курс по дням</h1><p>${esc(t.name)} уровень. ${esc(t.goal)}</p></header>
+  <section><div class="sec-h"><h2>${DAYS_FULL[day]}${day === todayIdx() ? ', сегодня' : ''}</h2><span class="small muted">${esc(d.n)}</span></div>
+  <div class="sgrid">${sess.map(sid => sessCard(sid, week, day)).join('')}</div></section>
+  <details class="card more pmine" data-keep="cset"${UI.cset ? ' open' : ''}><summary>Настроить</summary><div class="cset">
+    <div class="tapes" role="group" aria-label="Уровень">${['b', 'a', 'p'].map(k => `<button class="tsel" data-t="${k}" data-act="tier" data-v="${k}" aria-pressed="${S.tier === k}"><b>${esc(TIERS[k].name)}</b><small>${{ b: 'уровни 1–2', a: 'уровни 3–4', p: 'уровень 5' }[k]}</small></button>`).join('')}</div>
+    <dl class="kv"><dt>Время</dt><dd>${esc(t.time)}</dd><dt>Для кого</dt><dd>${esc(t.who)}</dd><dt>Что дальше</dt><dd>${esc(t.next)}</dd></dl>
+    <div class="acts"><button class="btn sm ghost" data-act="places">${ic('pin')}Где занимаешься</button><button class="btn sm ghost" data-act="equip">${ic('bag')}Инвентарь</button></div>
+    <p class="small muted">${cats.map(([c, n]) => `${esc(n)}: ${esc(PLACES[S.places[c]].toLowerCase())}`).join('; ')}</p>
+    ${goalsCard()}</div></details>
+  ${pathGrid(week, day)}</div>`;
 }
 // «На что работаем»: up to three goals, each adds short sessions to the week
 function goalsCard() {
@@ -9692,7 +9740,7 @@ function pathGrid(week, day) {
   }
   const nav = t.weeks > 4 ? `<div class="pg-nav"><button class="iconbtn" data-act="week" data-v="-4" aria-label="Предыдущие 4 недели"${w0 <= 1 ? ' disabled' : ''}>${ic('back')}</button><button class="iconbtn" data-act="week" data-v="4" aria-label="Следующие 4 недели"${w1 >= t.weeks ? ' disabled' : ''}>${ic('chev')}</button></div>` : '';
   return `<section class="card wplan pgrid-card">
-    <div class="pg-h"><div><div class="lbl">Ваш путь · ${esc(t.name)}</div><h2 class="h2">${w0 === 1 && w1 === t.weeks ? t.weeks * 7 + ' дней' : 'Недели ' + w0 + '–' + w1 + ' из ' + t.weeks}</h2></div>${nav}</div>
+    <div class="pg-h"><div><div class="lbl">Дни курса · ${esc(t.name)}</div><h2 class="h2">${w0 === 1 && w1 === t.weeks ? t.weeks * 7 + ' дней' : 'Недели ' + w0 + '–' + w1 + ' из ' + t.weeks}</h2></div>${nav}</div>
     <div class="pg-p"><div class="bar" aria-hidden="true"><i style="width:${Math.round(done / all * 100)}%"></i></div><span class="small muted num">${done} из ${all} дней</span></div>
     <div class="pgrid" role="group" aria-label="Дни курса">${DAYS.map(n => `<span class="wdh" aria-hidden="true">${n}</span>`).join('')}${tiles}</div>
     <p class="small muted">Неделя ${week}. ${esc(progNote(S.tier, week))}</p>
@@ -9720,7 +9768,7 @@ const HOTS = {
 const BM = { yaw: 0, anim: 0 };
 function vBody() {
   return `<div class="split bm-split"><div class="col"><section class="card bm-card">
-    <div class="bm-head"><div><h1 class="h2">Карта тела</h1><p class="small muted">Нажмите на зону — откроется лестница упражнений для неё.</p></div>
+    <div class="bm-head"><div><h1 class="h2">Карта тела</h1><p class="small muted">Нажми на зону — откроются упражнения для неё, от мягких к сильным.</p></div>
     <div class="seg3" role="group" aria-label="Вид"><button data-act="bview" data-v="front" aria-pressed="${UI.view === 'front'}">Спереди</button><button data-act="bview" data-v="back" aria-pressed="${UI.view === 'back'}">Сзади</button></div></div>
     <div class="bodymap" id="bodymap"><div class="stage"><canvas id="bm-cv" aria-hidden="true"></canvas></div><svg class="bm-lines" id="bm-lines" aria-hidden="true"></svg><div id="bm-hots"></div></div>
   </section></div><div class="col">
@@ -9811,7 +9859,7 @@ function renderLibList() {
   });
   list = list.slice().sort((a, b) => ZM[UI.fz] ? (a.lv - b.lv) || (TORD[a.t] - TORD[b.t]) : (TORD[a.t] - TORD[b.t]) || (a.lv - b.lv));
   box.innerHTML = `<p class="count">${list.length} ${plural(list.length, ['упражнение', 'упражнения', 'упражнений'])}${ZM[UI.fz] ? ', от мягких к сильным' : ''}</p>
-  <div class="grid2">${list.map(e => `<button class="excard" data-act="ex" data-v="${e.id}"><span class="thumb">${fig(e.id)}${tape(e.t)}</span><span class="eb"><b>${esc(e.n)}</b><small>${esc(KIND[e.k] || '')}${e.lv ? ', шаг ' + e.lv : ''}</small></span></button>`).join('') || '<p class="card muted">Ничего не нашлось. Попробуйте другое слово или сбросьте фильтр.</p>'}</div>`;
+  <div class="grid2">${list.map(e => `<button class="excard" data-act="ex" data-v="${e.id}"><span class="thumb">${fig(e.id)}${tape(e.t)}</span><span class="eb"><b>${esc(e.n)}</b><small>${esc(KIND[e.k] || '')}${e.lv ? ', шаг ' + e.lv : ''}</small></span></button>`).join('') || '<p class="card muted">Ничего не нашлось. Попробуй другое слово или сбрось фильтр.</p>'}</div>`;
   hydrate(box);
 }
 
@@ -9874,41 +9922,35 @@ function vProgress() {
     if (a.length > 1) { const dv = +(last.v - a[0].v).toFixed(1); const good = T.better === 'down' ? dv < 0 : dv > 0; delta = dv ? `<span class="delta" data-g="${good ? 1 : 0}">${dv > 0 ? '+' : ''}${dv} с начала</span>` : '<span class="delta">без изменений</span>'; }
     return `<button class="test" data-act="test" data-v="${T.id}"><span><b>${esc(T.n)}</b><span class="small muted">${last ? 'Последний: ' + dateLong(last.d) : 'Ещё не проходили'}</span></span><span class="tv">${last ? `${last.v}<small> ${esc(T.unit)}</small>` : `<span class="linkbtn">Пройти</span>`}${delta ? '<br>' + delta : ''}</span>${spark(a, T.better)}</button>`;
   }).join('');
-  const achN = ACH.filter(a => S.ach[a[0]]).length;
-  const achShow = UI.allAch ? ACH : ACH.filter(a => S.ach[a[0]]).concat(ACH.filter(a => !S.ach[a[0]]).slice(0, 3));
+  const ACHV = ACH.filter(a => a[0] !== 'gutstage' || S.ach.gutstage); // награду за этапы нельзя получить, пока программы скрыты
+  const achN = ACHV.filter(a => S.ach[a[0]]).length;
+  const achShow = UI.allAch ? ACHV : ACHV.filter(a => S.ach[a[0]]).concat(ACHV.filter(a => !S.ach[a[0]]).slice(0, 3));
   const lessonsAll = Object.keys(THEORY).length;
-  return `<div class="split"><div class="col"><section class="card lvl"><button class="iconbtn gearb" data-act="prefs" aria-label="Настройки и профиль">${ic('gear')}</button>${spineSvg(st.lvl)}
-    <div><div class="lbl">Твоя ось собрана до</div><div class="ln">${esc(lvlTitle(st.lvl))}</div><p class="ls">${esc(lvlRegion(st.lvl))}</p>
+  // неделя по трём линиям
+  const P = ensurePath(); pathTick();
+  const wl = PATH_LINES.map(([k, n]) => { const c = Math.min(PATH_DAYS, lineMarks(k)); return `<div class="wl" data-k="${k}"><span>${k === 'food' ? 'Питание' : n}</span><span class="axd" aria-hidden="true">${Array.from({ length: PATH_NEED }, (_, i) => `<i data-on="${i < c ? 1 : 0}"></i>`).join('')}</span><small>${c >= PATH_NEED ? 'засчитано' : c + ' из ' + PATH_NEED}</small></div>`; }).join('');
+  const sec = (k, n, d, body) => `<div class="mer" data-open="${UI.me === k ? 1 : 0}"><button class="mer-h" id="me-${k}" data-act="me" data-v="${k}" aria-expanded="${UI.me === k ? 'true' : 'false'}"><span><b>${n}</b><small>${d}</small></span>${ic('chev')}</button>${UI.me === k ? `<div class="mer-b">${body()}</div>` : ''}</div>`;
+  const link = (act, n, d) => `<div class="mer"><button class="mer-h" data-act="${act}"><span><b>${n}</b><small>${d}</small></span>${ic('chev')}</button></div>`;
+  return `<div class="axday me"><header class="axtop meh">${spineSvg(st.lvl)}<div><h1>Твоя ось</h1><p>Собрана до позвонка <b>${esc(lvlTitle(st.lvl))}</b></p>
       <div class="bar xpbar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <p class="small muted num">${st.lvl < 25 ? `${st.xp - lo} из ${hi - lo} очков до следующего позвонка` : `${st.xp} очков`}</p>
-      <button class="linkbtn" data-act="xpinfo">Как набирать очки</button></div></section>
-  <div class="statg"><div class="stat"><b>${st.workouts}</b><small>${plural(st.workouts, ['тренировка', 'тренировки', 'тренировок'])}</small></div><div class="stat"><b>${st.minutes}</b><small>${plural(st.minutes, ['минута', 'минуты', 'минут'])}</small></div><div class="stat"><b>${st.streak}</b><small>${plural(st.streak, ['день', 'дня', 'дней'])} подряд</small></div><div class="stat"><b>${st.best}</b><small>рекорд серии</small></div></div>
-  <section class="card"><div class="sec-h tight"><h2 class="h3">Активность</h2><span class="small muted">12 недель</span></div>
+      <p class="small muted num">${st.lvl < 25 ? `${st.xp - lo} из ${hi - lo} очков до следующего` : `${st.xp} очков`}</p>
+      <button class="linkbtn" data-act="xpinfo">Как набирать очки</button></div></header>
+  <section class="mew"><div class="sec-h tight"><h2 class="h2">Эта неделя</h2><span class="small muted">${st.streak > 0 ? `серия ${st.streak} ${plural(st.streak, ['день', 'дня', 'дней'])}` : 'серия начнётся с первой отметки'}</span></div>${wl}</section>
+  <div class="mel">
+  ${sec('act', 'Активность', `${st.workouts} ${plural(st.workouts, ['тренировка', 'тренировки', 'тренировок'])}, ${st.minutes} ${plural(st.minutes, ['минута', 'минуты', 'минут'])}, рекорд серии ${st.best}`, () => `<section class="card">
     <div class="heatwrap"><div class="hdays">${DAYS.map((d, i) => `<span>${i % 2 ? '' : d}</span>`).join('')}</div><div class="heat">${heat}</div></div>
-    <div class="legend small muted"><i data-v="0"></i>нет<i data-v="1"></i>занятие<i data-v="2"></i>20+ минут</div></section>
-  </div><div class="col">
-  <div class="sec-h"><h2>Челленджи</h2></div>
-  ${CHALLENGES.map(chalCard).join('')}
-  <div class="sec-h"><h2>Зоны</h2><button class="lnk" data-act="tab" data-v="body">Карта тела</button></div>
-  <section class="card zprog">${ZL.map(z => { const s = zst(z.id); return `<button class="zp" data-act="zone" data-v="${z.id}"><span>${esc(z.n)}</span>${steps5(z.id)}<span class="small muted num">${s.step + 1}/${z.steps.length}</span></button>`; }).join('')}</section>
-  <div class="sec-h"><h2>Тесты</h2><span class="small muted">раз в 2–4 недели</span></div>
-  <section class="card tests">${tested ? '' : '<p class="small muted tintro">Тесты показывают, как меняется тело. Первый займёт пару минут.</p>'}${tests}${TESTS.length > 3 ? `<button class="linkbtn more" data-act="more" data-v="allTests">${UI.allTests ? 'Свернуть' : `Все тесты (${TESTS.length})`}</button>` : ''}</section>
-  ${feel.length >= 2 ? `<section class="card"><div class="sec-h tight"><h2 class="h3">Самочувствие после тренировок</h2><span class="small muted">последние ${feel.length}</span></div>${feelChart(feel)}</section>` : ''}
-  <div class="sec-h"><h2>Награды</h2><span class="small muted num">${achN} из ${ACH.length}</span></div>
-  <div class="ach">${achShow.map(a => `<button class="badge" data-act="ach" data-v="${a[0]}" data-on="${S.ach[a[0]] ? 1 : 0}"><span class="bi">${ic(S.ach[a[0]] ? a[3] : 'lock')}</span>${esc(a[1])}</button>`).join('')}</div>
-  ${ACH.length > achShow.length || UI.allAch ? `<button class="linkbtn more" data-act="more" data-v="allAch">${UI.allAch ? 'Свернуть' : `Все награды (${ACH.length})`}</button>` : ''}
-  </div></div>
-  <section class="card remind"><div class="sec-h tight"><h2 class="h3">Напоминания</h2></div>
-    <div class="onb-tm"><label><span>Утро · тело</span><input type="time" id="rm-am" value="${esc((S.path && S.path.am) || '08:00')}"></label><label><span>Вечер · разум</span><input type="time" id="rm-pm" value="${esc((S.path && S.path.pm) || '21:00')}"></label></div>
-    ${calBtnH('rm-cal')}<p class="small muted">Поменяли время — добавьте файл ещё раз, а старые события удалите в Календаре.</p>${homeHintH()}</section>
-  <section class="card lightcard">${lightRowH()}</section>
-  <section class="card rows">
-    <button class="lrow" data-act="lessons"><span>Уроки<small>Прочитано ${Object.keys(S.read).length} из ${lessonsAll}</small></span>${ic('chev')}</button>
-    <button class="lrow" data-act="lit"><span>Литература и исследования<small>${LIT.length} источников, на которых построен курс</small></span>${ic('chev')}</button>
-    <button class="lrow" data-act="equip"><span>Инвентарь<small>Что нужно для вашего плана</small></span>${ic('chev')}</button>
-  </section>
-  <section class="card rows"><button class="lrow" data-act="prefs" aria-expanded="${UI.prefs ? 'true' : 'false'}"><span class="gl">${ic('gear')}Настройки и профиль<small>Пол, возраст, голос, звук, графика, сохранение</small></span>${ic('chev')}</button></section>
-  ${UI.prefs ? `<div id="prefs"></div>
+    <div class="legend small muted"><i data-v="0"></i>нет<i data-v="1"></i>занятие<i data-v="2"></i>20+ минут</div></section>${feel.length >= 2 ? `<section class="card"><div class="sec-h tight"><h2 class="h3">Самочувствие после тренировок</h2><span class="small muted">последние ${feel.length}</span></div>${feelChart(feel)}</section>` : ''}`)}
+  ${sec('ach', 'Награды', `${achN} из ${ACHV.length}`, () => `<div class="ach">${achShow.map(a => `<button class="badge" data-act="ach" data-v="${a[0]}" data-on="${S.ach[a[0]] ? 1 : 0}"><span class="bi">${ic(S.ach[a[0]] ? a[3] : 'lock')}</span>${esc(a[1])}</button>`).join('')}</div>
+  ${ACHV.length > achShow.length || UI.allAch ? `<button class="linkbtn more" data-act="more" data-v="allAch">${UI.allAch ? 'Свернуть' : `Все награды (${ACHV.length})`}</button>` : ''}`)}
+  ${sec('chal', 'Челленджи', CHALLENGES.map(c => esc(c.n)).slice(0, 2).join(', '), () => CHALLENGES.map(chalCard).join(''))}
+  ${sec('tests', 'Тесты', tested ? `Пройдено ${tested} из ${TESTS.length}` : 'Покажут, как меняется тело', () => `<section class="card tests">${tested ? '' : '<p class="small muted tintro">Тесты показывают, как меняется тело. Первый займёт пару минут.</p>'}${tests}${TESTS.length > 3 ? `<button class="linkbtn more" data-act="more" data-v="allTests">${UI.allTests ? 'Свернуть' : `Все тесты (${TESTS.length})`}</button>` : ''}</section>`)}
+  ${sec('zones', 'Зоны тела', 'Насколько продвинулась каждая', () => `<section class="card zprog">${ZL.map(z => { const s = zst(z.id); return `<button class="zp" data-act="zone" data-v="${z.id}"><span>${esc(z.n)}</span>${steps5(z.id)}<span class="small muted num">${s.step + 1}/${z.steps.length}</span></button>`; }).join('')}</section>`)}
+  ${sec('rem', 'Напоминания', `Утро в ${esc(P.am || '08:00')}, вечер в ${esc(P.pm || '21:00')}`, () => `<div class="onb-tm"><label><span>Утро · тело</span><input type="time" id="rm-am" value="${esc((S.path && S.path.am) || '08:00')}"></label><label><span>Вечер · разум</span><input type="time" id="rm-pm" value="${esc((S.path && S.path.pm) || '21:00')}"></label></div>
+    ${calBtnH('rm-cal')}<p class="small muted">Если поменяешь время, добавь файл ещё раз, а старые события удали в Календаре.</p>${homeHintH()}`)}
+  ${link('lessons', 'Уроки', `Прочитано ${Object.keys(S.read).length} из ${lessonsAll}`)}
+  ${link('lit', 'Литература', `${LIT.length} источников, на которых построен курс`)}
+  ${link('equip', 'Инвентарь', 'Что пригодится для занятий')}
+  ${sec('set', 'Настройки', 'Профиль, оформление, голос, сохранение', () => `<section class="card rows">${lightRowH()}</section><div id="prefs"></div>
   <div class="sec-h"><h2>Профиль</h2></div>
   <section class="card rows">
     <div class="prow"><span>Оформление</span><div class="seg3" role="group" aria-label="Оформление">${[['dark', 'Тёмное'], ['light', 'Светлое'], ['auto', 'Как в системе']].map(([k, n]) => `<button data-act="ui" data-v="${k}" aria-pressed="${(S.set.ui || 'dark') === k}">${n}</button>`).join('')}</div></div>
@@ -9926,8 +9968,10 @@ function vProgress() {
   <section class="card rows">
     <p class="small muted" id="syncline">${syncText()}</p>
     ${UI.resetAsk ? `<div class="confirm"><p>Удалить весь прогресс: отметки, серии, тесты и награды? Это нельзя отменить.</p><div class="acts"><button class="btn sm danger" data-act="reset-yes">Удалить</button><button class="btn sm ghost" data-act="reset-no">Отмена</button></div></div>` : `<button class="linkbtn danger-t" data-act="reset">Сбросить прогресс</button>`}
-  </section>` : ''}`;
+  </section>`)}
+  </div></div>`;
 }
+
 // swaps and «Легче» chosen in the player; one tap returns the plan as it was
 function adaptRow() {
   const nS = Object.keys(S.swap).filter(k => EXM[k] && EXM[S.swap[k]]).length, nE = Object.keys(S.easier).filter(k => EXM[k]).length;
@@ -9944,10 +9988,14 @@ function feelChart(list) {
 
 /* ---------- Movement and Nutrition tabs ---------- */
 function vMove() {
-  const seg = `<div class="seg3 big subnav" role="group" aria-label="Раздел">${MV_TABS.map(([k, n]) => `<button data-act="mv" data-v="${k}" aria-pressed="${UI.mv === k}">${n}</button>`).join('')}</div>`;
-  return seg + (UI.mv === 'body' ? vBody() : UI.mv === 'ex' ? vLib() : vPlan());
+  if (!MV_SUB[UI.mv]) return vPlan();
+  const v = { body: vBody, ex: vLib, zones: vZones, course: vCourse }[UI.mv]();
+  return `<button class="backl" data-act="mv" data-v="plan">${ic('back')}Тело</button>${UI.mv === 'ex' ? '<h1 class="mvh">Все упражнения</h1>' : ''}${v}`;
 }
-function vFood() { return `<div class="gut" id="gut-root"></div>`; }
+function vFood() {
+  const P = ensurePath(); pathTick(); const fw = lineWeek('food').food;
+  return `<button class="fweek" data-act="pfood" data-v="${P.food.lvl}.${P.food.wk}"><span><small>Правило недели · уровень ${P.food.lvl}</small><b>${esc(fw.n)}</b></span>${ic('chev')}</button><div class="gut" id="gut-root"></div>`;
+}
 
 /* ---------- render ---------- */
 const reduceMotion = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
@@ -10895,12 +10943,13 @@ function onRemoteApplied() {
   if (UI.tab === 'move' && UI.mv === 'ex' && document.activeElement && document.activeElement.id === 'q') { renderTop(); return; }
   render();
 }
-const MV_KEYS = ['plan', 'body', 'ex'];
+const MV_KEYS = ['plan', 'body', 'ex', 'zones', 'course'];
 function goTab(v) {
   closeSheet();
   if (OV.stack.length) { OV.stack = []; renderOv(); }
+  if (v === 'move') UI.mv = 'plan';
   if (MV_KEYS.includes(v)) { UI.mv = v; v = 'move'; }
-  if (v === 'lib') { v = UI.lib || 'move'; if (v === 'mind' && mindCourse()) mindView('meditacii'); }
+  if (v === 'lib') { v = UI.lib || 'move'; UI.mv = 'plan'; if (v === 'mind' && mindCourse()) mindView('meditacii'); }
   if (LIB_TABS.includes(v)) UI.lib = v;
   UI.tab = v;
   render();
@@ -10960,7 +11009,7 @@ document.addEventListener('click', ev => {
       else goTab(v);
       break;
     case 'mind': goTab('mind'); mindView(v); render(); break;
-    case 'mv': UI.mv = v; render(); try { history.replaceState(null, '', '#' + v); } catch (e) { } break;
+    case 'mv': UI.mv = v; render(); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) { } break;
     case 'sex': if ((S.sex || 'm') !== v) { setSex(v); render(); toast(v === 'f' ? 'Программа для женщин' : 'Программа для мужчин'); } break;
     case 'extra': { S.extra[v] = S.extra[v] ? 0 : 1; commit(); const on = !!S.extra[v]; document.querySelectorAll(`[data-act="extra"][data-v="${v}"]`).forEach(x => x.setAttribute('aria-checked', on ? 'true' : 'false')); toast((v === 'qg' ? 'Цигун' : 'Тайцзи') + (on ? ': добавлен в неделю' : ': убран из недели')); if (!ovOpen()) setTimeout(render, 220); break; }
     case 'onb-sex': UI.onb.sex = v; if (v !== 'f') UI.onb.stage = ''; pressOne(b, '[data-act="onb-sex"]'); break;
@@ -11005,7 +11054,8 @@ document.addEventListener('click', ev => {
     case 'chal-done': { const c = CHALLENGES.find(x => x.id === v); if (c && CH.id === v && CH.phase === 'reps') chalFinish(c); break; }
     case 'chal-how': openChalHow(v); break;
     case 'xpinfo': openXpInfo(); break;
-    case 'prefs': UI.prefs = !UI.prefs || b.classList.contains('gearb'); render(); if (UI.prefs) { const el = document.getElementById('prefs'); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); } break;
+    case 'me': { UI.me = UI.me === v ? '' : v; render(); const el = document.getElementById('me-' + v); if (el && UI.me) { const y = el.getBoundingClientRect().top; if (y > innerHeight * .55 || y < 60) window.scrollBy({ top: y - 76, behavior: reduceMotion ? 'auto' : 'smooth' }); } break; }
+    case 'prefs': UI.me = 'set'; if (UI.tab !== 'progress') goTab('progress'); else render(); { const el = document.getElementById('prefs'); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); } break;
     case 'more': UI[v] = !UI[v]; render(); break;
     case 'lessons': openOv('lessons'); break;
     case 'lit': openOv('lit'); break;
