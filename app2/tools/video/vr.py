@@ -99,3 +99,8 @@ def hang(F,out=9,fwd=4,el=14):
 def done(name,F,k=8,n2=None,slow=1.,C=None):
     G=loop(F,k); ms=len(G['r'])/F['sr']*1000*slow; n2=n2 or max(16,int(ms/1000*11)); G=rs(G,n2); check(name,G); C[name]=pack(G,ms); return G
 def mirror(L): return L[:,SW]*np.array([-1,1,1])
+
+def knees(F,a):
+    """колени в стороны, по направлению носков"""
+    for s,g in(('L',1),('R',-1)):
+        for b in('th','sh'): F[b+s]=yawR(a*g)@F[b+s]

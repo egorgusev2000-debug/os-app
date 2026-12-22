@@ -6,9 +6,9 @@ L,f=lm('517533',27.45,30.75,sym=True); F=hinge(bones(L,f,pel=.8)); height(F); tg
 # румынская тяга
 L,f=lm('517541',28.3,33.1,sym=True); F=hinge(bones(L,f,pel=1)); lean(F,1.3); height(F); tg=feet(F,{'L':[(0,1,(11,9.5,0),FL(6))],'R':[(0,1,(-11,9.5,0),FL(-6))]},{'L':1,'R':1}); stretch(F,tg,'LR'); hands2(F,x=6); G.append(done('rdl',F,C=C))
 # становая с гирей от пола
-L,f=lm('517541',8.35,13.3,sym=True); F=hinge(bones(L,f,pel=.95)); height(F); tg=feet(F,{'L':[(0,1,(15,9.5,0),FL(12))],'R':[(0,1,(-15,9.5,0),FL(-12))]},{'L':1,'R':1}); stretch(F,tg,'LR'); hands2(F,x=6); G.append(done('dead',F,C=C))
+L,f=lm('517541',8.35,13.3,sym=True); F=hinge(bones(L,f,pel=.95)); height(F); tg=feet(F,{'L':[(0,1,(20,9.5,0),FL(22))],'R':[(0,1,(-20,9.5,0),FL(-22))]},{'L':1,'R':1}); knees(F,24); stretch(F,tg,'LR'); hands2(F,x=5); G.append(done('dead',F,C=C))
 # махи гирей
-L,f=lm('548744',18.95,20.95,sym=True,sm=1.8); F=hinge(bones(L,f,pel=.95)); height(F); tg=feet(F,{'L':[(0,1,(17,9.5,0),FL(14))],'R':[(0,1,(-17,9.5,0),FL(-14))]},{'L':1,'R':1}); stretch(F,tg,'LR'); hands2(F,x=6); G.append(done('swing',F,k=7,C=C))
+L,f=lm('548744',18.95,20.95,sym=True,sm=1.8); F=hinge(bones(L,f,pel=.95)); height(F); tg=feet(F,{'L':[(0,1,(22,9.5,0),FL(24))],'R':[(0,1,(-22,9.5,0),FL(-24))]},{'L':1,'R':1}); knees(F,28); stretch(F,tg,'LR'); hands2(F,x=5); G.append(done('swing',F,k=7,C=C))
 # болгарский присед
 L,f=lm('517530',27.9,31.5); F=hinge(bones(L,f,pel=.7)); height(F); tg=feet(F,{'L':[(0,1,(9,9.5,22),FL(3))],'R':[(0,1,(-10,54,-60),FL(0,150))]},{'L':1}); stretch(F,tg,'L',.975); hang(F,out=13); G.append(done('bss',F,C=C))
 # выпад назад

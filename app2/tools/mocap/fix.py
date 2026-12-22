@@ -18,4 +18,12 @@ for k,f,a,b,lo,hi in(('walk','35_01',0,3,50,90),('brisk','07_12',.15,2.15,45,85)
         X=crop(F,q,len(F['r'])); e,m=best(X,lo,hi,8)
         if b_ is None or e<b_[0]: b_=(e,m,q)
     e,m,q=b_; X=rs(loop(crop(F,q,q+m+8),8),32); check(k,X); M[k]=pack(X,m/60*1000); G.append(X)
+F=ground(retarget('144_32',.75,3.3,30,headpitch=-14)); z=F['h'][:,1,2]; pit=np.degrees(np.arcsin(np.clip(z,-1,1))); ex=gaussian_filter1d(np.maximum(0,-8-pit),3); F['h']=F['h']@Ro.from_rotvec(np.stack([-np.radians(ex),ex*0,ex*0],1)).as_matrix(); X=loop(F,16); ms=len(X['r'])/30*1000*1.7; X=rs(X,len(X['r'])//2); check('win',X); M['win']=pack(X,ms)
+F=retarget('09_01',0,1.05,60,sm=1.2,headpitch=0); print('бег кадров',len(F['r'])); hp=np.degrees(np.arcsin(F['h'][:,1,2].mean())); F['h']=F['h']@Ro.from_euler('x',hp+4,degrees=True).as_matrix(); ground(F,treadmill=True,air=True); b_=None
+for q in range(0,16,2):
+    X=crop(F,q,len(F['r']))
+    try: e,m=best(X,32,54,5)
+    except ValueError: continue
+    if b_ is None or e<b_[0]: b_=(e,m,q)
+print('бег',b_); e,m,q=b_; X=rs(loop(crop(F,q,q+m+5),5),24); check('run',X); M['run']=pack(X,m/60*1000); G.append(X)
 json.dump(M,open('clips.json','w')); stick('v4',G,yaw=-1.2)

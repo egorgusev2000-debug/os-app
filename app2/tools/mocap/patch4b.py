@@ -151,7 +151,7 @@ s=s[:k]+s[k:]
 i=s.index("<script>/* src/engine/body-builder.js") if "<script>/* src/engine/body-builder.js" in s else None
 assert i
 s=s[:i]+"""<script>/* упражнения с записью живого движения */
-[['walking', 'walk', 1, 0.42], ['barefoot', 'walk', 0.86, 0.4], ['rucking', 'walk', 0.94, 0.55], ['japan_walk', 'brisk', 1, 0.62], ['sun_salutation', 'sun', 1, 0.1], ['squat', 'squat', 1], ['hinge', 'rdl', 1], ['deadlift', 'dead', 1], ['kb_swing', 'swing', 1], ['bss', 'bss', 1], ['lunge', 'lunge', 1], ['trunk_swings', 'twist', 1]].forEach(([id, mc, sp, grip]) => {
+[['walking', 'walk', 1, 0.42], ['barefoot', 'walk', 0.86, 0.4], ['rucking', 'walk', 0.94, 0.55], ['japan_walk', 'brisk', 1, 0.62], ['sun_salutation', 'sun', 1, 0.1], ['squat', 'squat', 1], ['hinge', 'rdl', 1], ['deadlift', 'dead', 1], ['kb_swing', 'swing', 1], ['bss', 'bss', 1], ['lunge', 'lunge', 1], ['trunk_swings', 'twist', 1], ['zone2', 'run', 0.86, 0.6], ['intervals_4x4', 'run', 1.05, 0.65]].forEach(([id, mc, sp, grip]) => {
   const d = MOVES[id]; if (!d || !(window.OS3_CLIPS || {})[mc]) return;
   MOVES[id] = { cam: d.cam, side: d.side, focus: d.focus, m: d.m, props: id === 'bss' ? d.props.map(q => Object.assign({}, q, { z0: -104, z1: -64 })) : d.props, mat: d.mat, kf: [{ p: PZ.STAND, d: 1000, a: 0.75 }], floor: false, footlock: false, soles: d.soles, mc, mcs: sp, grip };
 });
