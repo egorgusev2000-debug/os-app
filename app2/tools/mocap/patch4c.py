@@ -21,5 +21,5 @@ rep("  function mount(canvas, def, opts) {\n    opts = opts || {};\n    if (!sup
 rep("    if (opts.cine) { try { CI =","    if (opts.cine && !PERF.off) { try { CI =")
 rl("        st.last = now;\n      }\n      draw();","        st.last = now;\n        if (CI && dt > 0 && dt < 100 && !window.OS3_KEEP) { st.fn = (st.fn || 0) + 1; if (st.fn > 20) st.ft = (st.ft || 0) + dt; if (st.fn >= 80) { const a = st.ft / 60; st.fn = 0; st.ft = 0; if (a > 38) { if (PERF.q > 0.6) PERF.q -= 0.25; else { PERF.off = true; CI = null; } } } }\n      }\n      draw();")
 rep('<p class="small muted" id="syncline">${syncText()}</p>','<p class="small muted" id="syncline">${syncText()}</p>\n    <p class="small muted">Часть движений снята с живых людей: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu; учебные ролики корпуса морской пехоты США (DVIDS, общественное достояние; это не означает одобрения приложения). Модель тела: MakeHuman.</p>')
-assert 'body.png' in s; s=s.replace("body.png'","body.png?v=2'").replace('body.png"','body.png?v=2"')
+assert 'body.png' in s; s=s.replace("body.png'","body.png?v=3'").replace('body.png"','body.png?v=3"')
 open('/home/claude/app/index8.html','w',encoding='utf8').write(s); print('ok8')
