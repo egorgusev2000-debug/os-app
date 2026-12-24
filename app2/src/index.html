@@ -3,6 +3,8 @@
 <title>Ось: тело и разум</title>
 <meta name="claude:search" content="Приложение «Ось: тело и разум» для телефона: тренировки и карта тела, питание, медитации со звуком и дыханием, курсы «Путь света» и «Путь творца», знания о здоровье и прогресс. Пять разделов внизу экрана, как в фитнес- и медитационных приложениях.">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="an.jpg?v=5">
+<link rel="preload" as="image" href="ad.jpg?v=5">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2031,12 +2033,14 @@ const OS3D = (function () {
     lL: [0, 3, 4, 0], lR: [0, 3, 4, 0], kL: 2, kR: 2, fL: 0, fR: 0
   };
   // body build: the male proportions above are the default; setBody('f') narrows shoulders and waist, widens hips, slims limbs
-  const BODY = { sex: 'm' };
+  const BODY = { sex: 'm', fig: 'm' };
   const MALE = { sh0: B.sh[0], hipW: B.hipW, lv: LEVELS.map(l => [l[0], l[1], l[2].slice(), l[3], l[4]]), rad: JSON.parse(JSON.stringify(RAD)) };
   const FEMALE_LV = [[0, -5, -1.2], 17.8, 11.8, [0, 7, -1.5], 15.4, 10, [0, 7.5, 1], 12, 9, [0, 2, 1.5], 13.2, 9.8, [0, 13.5, 3.4], 14.8, 12.4, [0, 21.5, 1.5], 14.6, 10.2, [0, -0.5, 0], 11.2, 6.8];
   const RADF = { ua: 0.88, fa: 0.88, hand: 0.9, th: 0.98, sn: 0.93, foot: 0.92, neck: 0.9, delt: 0.86, elbow: 0.88, knee: 0.95, ankle: 0.92, wrist: 0.9 };
   function setBody(sex) {
     sex = sex === 'f' ? 'f' : 'm';
+    // with the real body there are two figures on one skeleton; only the drawn one needs other proportions
+    if (typeof window !== 'undefined' && window.OS3H_M && window.OS3H_M.P) { if (BODY.fig === sex) return false; BODY.fig = sex; return true; }
     if (BODY.sex === sex) return false;
     BODY.sex = sex;
     const f = sex === 'f';
@@ -2217,7 +2221,7 @@ const OS3D = (function () {
       const sc = p['s' + side];
       let S = at(C7, Ft, [B.sh[0] * s, B.sh[1] + sc[0], B.sh[2] + sc[1]]);
       const ikH = relT(p['H' + side]);
-      S = girdle(Ft, S, ikH ? ikH.t : add(S, mv(mm(Ft, JL(p['a' + side], s)), [0, -1, 0])), s);
+      { const g0 = girdle(Ft, S, ikH ? ikH.t : add(S, mv(mm(Ft, JL(p['a' + side], s)), [0, -1, 0])), s), ld = ikH && ikH.t[1] < 9 ? clamp((S[1] - ikH.t[1] - 26) / 12, 0, 1) * 0.8 : 0; S = ld ? add(S, mul(sub(g0, S), 1 - ld)) : g0; }
       let E, W, T, Fu, Ff, Fw;
       if (ikH) {
         const pole = ikH.p || add(mv(Ft, [0.6 * s, -0.2, -1]), [0, 0, 0]);
@@ -2305,7 +2309,7 @@ const OS3D = (function () {
     const lim = [];
     [['HL', 'SL', B.ua + B.fa, 0.991], ['HR', 'SR', B.ua + B.fa, 0.991], ['FL', 'HL', B.th + B.sn, 0.9985], ['FR', 'HR', B.th + B.sn, 0.9985]].forEach(([k, root, L, max]) => {
       const sp = p[k];
-      if (sp && !sp.rel && sp.t[1] <= (k[0] === 'H' ? 12 : 24)) lim.push({ t: sp.t, root, L, max, w: k[0] === 'H' ? 1 : 0.8 });
+      if (sp && !sp.rel && sp.t[1] <= (k[0] === 'H' ? 12 : 24)) lim.push({ t0: sp.t, t: k[0] === 'H' && sp.t[1] < 6 ? [sp.t[0], 9.2, sp.t[2]] : sp.t, root, L, max, w: k[0] === 'H' ? 1 : 0.8 });
     });
     if (!lim.length) return;
     const y0 = p.r[1], z0 = p.r[2], a0 = p.o[1];
@@ -2335,7 +2339,7 @@ const OS3D = (function () {
     }
     p.r[1] = y; p.r[2] = z; p.o[1] = a;
     // a limb held in the air was drawn relative to the body: it travels with the pelvis
-    IKK.forEach(k => { const sp = p[k]; if (sp && !sp.rel && !lim.some(l => l.t === sp.t)) { sp.t[1] += y - y0; sp.t[2] += z - z0; } });
+    IKK.forEach(k => { const sp = p[k]; if (sp && !sp.rel && !lim.some(l => l.t0 === sp.t)) { sp.t[1] += y - y0; sp.t[2] += z - z0; } });
   }
   function prep(def) {
     if (def._pr) return def._pr;
@@ -3521,7 +3525,7 @@ const OS3D = (function () {
       if (st.playing) {
         const dt = st.last ? Math.min(100, now - st.last) : 0;
         const before = Math.floor(st.t / pr.total);
-        st.t += dt * st.speed;
+        st.t += dt * st.speed * (1 + 0.05 * Math.sin(now * 0.00041) + 0.035 * Math.sin(now * 0.00103 + 1));
         const after = Math.floor(st.t / pr.total);
         if (after > before && opts.onCycle) opts.onCycle(after);
         st.last = now;
@@ -4251,7 +4255,7 @@ const MV = (function () {
       kf: rep(P(SU, Object.assign({ r: [0, 28.5, 19], o: [0, -52, 0], nk: [6, 0, 0], FL: ft(13, 58, { p: [0.1, 1, 0.2] }), FR: ft(-13, 58, { p: [-0.1, 1, 0.2] }) }, BENCH_ARMS)),
         P(SU, Object.assign({ r: [0, 53, 20], o: [0, -92, 0], nk: [14, 0, 0], FL: ft(13, 58, { p: [0.1, 1, 0.2] }), FR: ft(-13, 58, { p: [-0.1, 1, 0.2] }) }, BENCH_ARMS)), { up: 1000, down: 1500, hb: 900 })
     },
-    pelvic_floor: lie({ cam: { yaw: 70, pitch: 26 }, m: ['pelvicFloor'], kf: rep(P(HK, BACK_ARMS), P(HK, Object.assign({ o: [0, -92, 0] }, BACK_ARMS)), { up: 700, down: 1200, hb: 2500, ha: 1500, aA: 0.1 }) })
+    pelvic_floor: lie({ cam: { yaw: 24, pitch: 24 }, m: ['pelvicFloor'], kf: rep(P(HK, BACK_ARMS), P(HK, Object.assign({ o: [0, -92, 0] }, BACK_ARMS)), { up: 700, down: 1200, hb: 2500, ha: 1500, aA: 0.1 }) })
   });
 })();
 
@@ -4268,8 +4272,8 @@ const MV = (function () {
   const KFEET = { FL: { t: [10, 5, -42], ft: 160, p: [0, -0.4, 1] }, FR: { t: [-10, 5, -42], ft: 160, p: [0, -0.4, 1] } };
 
   Object.assign(MOVES, {
-    cat_cow: fl({ cam: camQs, m: ['erectors', 'abs'], kf: rep(P(Q, { o: [0, 100, 0], sp: [-14, 0, 0], ch: [-10, 0, 0], nk: [-30, 0, 0] }),   // cow: the pelvis tips forward, the shoulders stay over the hands
-        P(Q, { r: [0, 51, 0], o: [0, 46, 0], sp: [24, 0, 0], ch: [22, 0, 0], nk: [30, 0, 0], sL: [0, 3], sR: [0, 3] }), { up: 1500, down: 1500, ha: 300, hb: 300 }) }),
+    cat_cow: fl({ cam: camQs, m: ['erectors', 'abs'], kf: rep(P(Q, { o: [0, 104, 0], sp: [-22, 0, 0], ch: [-17, 0, 0], nk: [-24, 0, 0], hd: [-10, 0, 0], sL: [0, -2], sR: [0, -2] }),   // cow: the pelvis tips forward, the shoulders stay over the hands
+        P(Q, { r: [0, 51, 0], o: [0, 40, 0], sp: [30, 0, 0], ch: [31, 0, 0], nk: [30, 0, 0], hd: [12, 0, 0], sL: [0, 4], sR: [0, 4] }), { up: 2100, down: 2100, ha: 350, hb: 350 }) }),
     bird_dog: fl({
       cam: { yaw: 55, pitch: 16 }, m: ['glutes', 'erectors', 'delts'],
       kf: alt(Q, P(Q, { nk: [-8, 0, 0], HR: hd(-17, 58, 99, { p: [-0.3, -1, 0], d: [0, 0, 1] }), FL: { t: [10, 50, -86], ft: 92, p: [0, -1, 0] } }), { d: 1200, hb: 1500 })
@@ -4997,6 +5001,12 @@ const OS3B = function buildBody(inp) {
 };
 
 </script>
+<script>/* supporting arms: found by tools/check/strut.py — [pelvis height, trunk pitch, pelvis depth] for every key pose, and the place of the hands */
+(function (K, H) {
+  const up = (p, x) => Object.assign({}, p, { r: [p.r[0], p.r[1] + x[0], p.r[2] + x[2]], o: [p.o[0], p.o[1] + x[1], p.o[2]] });
+  for (const id in K) { const d = MOVES[id]; if (d) d.kf = d.kf.map((k, i) => K[id][i] ? Object.assign({}, k, { p: up(k.p, K[id][i]) }) : k); }
+  for (const id in H) { const d = MOVES[id]; if (d) d.kf = d.kf.map(k => { const p = Object.assign({}, k.p); ['HL', 'HR'].forEach(h => { if (p[h] && p[h].t && p[h].t[1] < 9) p[h] = Object.assign({}, p[h], { t: [p[h].t[0] + (h === 'HL' ? 1 : -1) * H[id][0], p[h].t[1], p[h].t[2] + H[id][1]] }); }); return Object.assign({}, k, { p }); }); }
+})({"cat_cow":{"1":[0.54,-19.17,-0.04]},"bird_dog":{"0":[0.02,-3.09,0.11],"1":[0.04,-3.08,0.02],"2":[0.02,-3.09,0.11],"3":[0.19,-3.42,0.72]},"thread_needle":{"0":[0.02,-3.09,0.11],"2":[0.02,-3.09,0.11],"3":[0.32,-13.32,0.56]},"quad_neck":{"0":[0.02,-3.09,0.11],"1":[0.02,-3.09,0.11],"2":[0.02,-3.09,0.11],"3":[0.02,-3.09,0.11]},"kick_through":{"1":[0.34,-3.23,-0.24]},"scap_pushup":{"1":[1.62,-6.91,-0.65]},"plank_tap":{"1":[0.51,-0.93,1.04],"3":[0.35,-1.14,1.02]},"yoga_flow_a":{"0":[0.02,-14.68,0.02],"3":[13.99,-26.4,5.22],"7":[13.99,-26.4,5.22]},"yoga_flow_p":{"2":[1.96,-21.17,-1.91],"3":[2.58,-28.17,6.99],"4":[-0.47,-10.74,2.04],"8":[2.58,-28.17,6.99]},"reverse_table":{"0":[3.54,13.31,0.69],"1":[2.03,7.58,-0.79]},"crab_reach":{"0":[0.3,5.18,0.53],"1":[0.08,0.23,0]}}, {"glute_bridge":[-0.1,4.3],"kegel_bridge":[-0.1,4.3],"pil_shoulder_bridge":[0.2,4.4],"rev_crunch":[0.3,6.7],"wall_bridge":[0.7,13.6],"ninety_ninety":[-0.1,-13.2],"diamond_raise":[0.9,-31.6],"down_dog":[1.8,24]});</script>
 <script>/* src/engine/rig.js */
 /* rest skeleton and bone list for the skinned body (main thread) */
 const OS3R = (function () {
@@ -5072,8 +5082,8 @@ const OS3G = (function () {
   }
 
   /* ---------- shaders ---------- */
-  const HEAD_VARY = `out vec3 vW; out vec3 vN; out float vT; out vec3 vU; out float vC; out float vR; out vec2 vQ; out vec4 vCl; out vec4 vLm; out vec2 vUV; out vec3 vMu;`;
-  const NO_SKIN = `vCl = vec4(0.0); vLm = vec4(0.0, -1.0, 0.0, 0.0); vMu = vec3(0.0, 0.0, -9.0);`;
+  const HEAD_VARY = `out vec3 vW; out vec3 vN; out float vT; out vec3 vU; out float vC; out float vR; out vec2 vQ; out vec4 vCl; out vec4 vLm; out vec2 vUV; out vec3 vMu; out vec3 vRx; out vec3 vRy; out vec3 vRz;`;
+  const NO_SKIN = `vCl = vec4(0.0); vLm = vec4(0.0, -1.0, 0.0, 0.0); vMu = vec3(0.0, 0.0, -9.0); vRx = vRy = vRz = vec3(0.0);`;
   // capsule with a muscle profile: radius goes ra -> rm (at tm) -> rb along the bone, hemispherical ends
   const VS_CAP = `#version 300 es
 precision highp float;
@@ -5149,7 +5159,7 @@ void main() {
 precision highp float;
 in vec3 aPos; in vec3 aNor; in vec4 aBI; in vec4 aBW; in vec4 aCl; in vec4 aLm; in float aRel; in vec2 aUV; in vec3 aMu;
 uniform mat4 uVP; uniform vec4 uDQ[34]; uniform float uMir; uniform float uRefY; uniform float uInfl;
-uniform vec3 uHO[2]; uniform mat3 uHF[2]; uniform vec2 uCurl; const float uShl = 0.85;
+uniform vec3 uHO[2]; uniform mat3 uHF[2]; uniform vec2 uCurl; uniform float uBulge; const float uShl = 0.85;
 ${HEAD_VARY}
 vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 // Fingers. The body has one bone for the whole hand, so the fingers are bent here: in the hand's own coordinates
@@ -5184,7 +5194,7 @@ void fingers(inout vec3 p, inout vec3 n, float curl) {
 }
 void main() {
   ivec4 bi = ivec4(aBI + 0.5);
-  vec3 aP = aPos, aN = aNor;
+  vec3 aP = aPos + aNor * (uBulge * aMu.x * aMu.y), aN = aNor;
   // (bones 7 and 13 are the left and the right hand)
   float hL = dot(aBW, vec4(equal(bi, ivec4(7)))), hR = dot(aBW, vec4(equal(bi, ivec4(13))));
   if (hL + hR > 0.0 && (uCurl.x != 0.0 || uCurl.y != 0.0)) {
@@ -5209,11 +5219,12 @@ void main() {
   p += normalize(n) * uInfl;
   if (uRefY < 0.0) { p.y = -0.5 - p.y; n.y = -n.y; }
   vW = p; vN = n; vT = 0.0; vU = aPos; vC = 1.0; vR = aRel; vQ = vec2(0.0, -1.0); vCl = aCl; vLm = aLm; vUV = aUV; vMu = aMu;
+  { vec3 k = vec3(uMir, uRefY < 0.0 ? -1.0 : 1.0, 1.0); vRx = qrot(r, vec3(1.0, 0.0, 0.0)) * k; vRy = qrot(r, vec3(0.0, 1.0, 0.0)) * k; vRz = qrot(r, vec3(0.0, 0.0, 1.0)) * k; }
   gl_Position = uVP * vec4(p, 1.0);
 }`;
   const FS_BODY = `#version 300 es
 precision highp float;
-in vec3 vW; in vec3 vN; in float vT; in vec3 vU; in float vC; in float vR; in vec2 vQ; in vec4 vCl; in vec4 vLm; in vec2 vUV; in vec3 vMu; uniform int uMuOn;
+in vec3 vW; in vec3 vN; in float vT; in vec3 vU; in float vC; in float vR; in vec2 vQ; in vec4 vCl; in vec4 vLm; in vec2 vUV; in vec3 vMu; in vec3 vRx; in vec3 vRy; in vec3 vRz; uniform int uMuOn; uniform int uMapOn; uniform sampler2D uNT; uniform sampler2D uDT; uniform sampler2D uAT; uniform float uDeep;
 uniform sampler2D uTex; uniform int uTexOn;
 uniform vec3 uSkin; uniform vec3 uHair;
 uniform int uAnat; uniform float uFib; uniform vec2 uTen; uniform vec3 uTend; uniform vec3 uHot; uniform vec4 uMusX[12];
@@ -5300,6 +5311,45 @@ void main() {
     vec3 grad = sign(det) * (hx * r1 + hy * r2);
     mg = grad / max(abs(det), 1e-6);
     N = normalize(abs(det) * N - grad * uMbAmt);
+  }
+  if (uMapOn == 2) {
+    vec3 n = N, H = normalize(uL1 + V); float e1 = 1.0 - clamp(dot(n, V), 0.0, 1.0), k1 = clamp((dot(n, uL1) + 0.12) / 1.12, 0.0, 1.0), k2 = clamp(dot(n, uRim), 0.0, 1.0);
+    vec3 al = mix(uCol, vec3(0.05, 0.10, 0.22), 0.35);
+    vec3 col = al * (k1 * k1 * 1.6 + 0.07 + 0.04 * n.y + k2 * 0.4) + vec3(0.42, 0.62, 1.0) * pow(clamp(dot(n, H), 0.0, 1.0), 60.0) * 0.22 + vec3(0.16, 0.42, 1.0) * pow(e1, 3.4) * (0.12 + 0.5 * k2);
+    col = pow(aces(col * 1.12), vec3(1.0 / 2.2)); frag = vec4(col * uAlpha, uAlpha); return;
+  }
+  if (uMapOn == 1 && uMode == 4 && uRefl != 2) {
+    // a lit sculpture: carved muscles with fibres and tendons; the working ones turn to living red
+    vec3 q = texture(uNT, vUV).rgb * 2.0 - 1.0, dt = texture(uDT, vUV).rgb;
+    vec3 H = normalize(uL1 + V), n = normalize(mix(normalize(vN), normalize(vRx * q.x + vRy * q.y + vRz * q.z), clamp(vMu.z, 0.0, 1.0)));
+    float te = smoothstep(0.08, 0.85, dt.r), cav = mix(1.0, dt.g, clamp(vMu.z, 0.0, 1.0)), fb = clamp((dt.b - 0.5) * 1.9 + 0.5, 0.0, 1.0);
+    float ac = texture(uAT, vUV, 1.1).r, wk = smoothstep(0.22, 0.62, ac), pw = mix(0.34, 1.0, smoothstep(0.32, 0.95, uGlowAmt)) * mix(0.6, 1.0, ac);
+    float bo = bodyAO(vW, n), oc = cav * bo, nv = clamp(dot(n, V), 0.0, 1.0), e1 = 1.0 - nv;
+    float k1 = clamp((dot(n, uL1) + 0.12) / 1.12, 0.0, 1.0), k2 = clamp(dot(n, uRim), 0.0, 1.0), k3 = clamp(dot(n, normalize(uRim * vec3(1.0, 0.6, 1.0) - uL2 * 1.6)), 0.0, 1.0);
+    vec3 mu0 = uAnat == 1 ? vec3(0.300, 0.050, 0.038) : vec3(0.030, 0.085, 0.270), te0 = uAnat == 1 ? vec3(0.620, 0.520, 0.420) : vec3(0.110, 0.200, 0.420);
+    vec3 mu1 = uAnat == 1 ? vec3(0.980, 0.170, 0.030) : vec3(0.660, 0.045, 0.014), te1 = vec3(0.720, 0.330, 0.190);
+    mu1 *= pw; te1 *= mix(0.45, 1.0, pw);
+    vec3 al = mix(mix(mu0, te0, te), mix(mu1, te1, te * 0.8), wk) * mix(1.0, 0.62 + 0.76 * fb, 1.0 - te * 0.6);
+    vec3 col = al * (k1 * k1 * 1.75 * mix(1.0, oc, 0.7) + (0.050 + 0.045 * n.y) * oc);
+    col += al * vec3(0.55, 0.75, 1.0) * (k2 * 0.55 + k3 * 0.32) * oc;
+    float s1 = pow(clamp(dot(n, H), 0.0, 1.0), 26.0), s2 = pow(clamp(dot(n, H), 0.0, 1.0), 90.0);
+    col += mix(vec3(0.42, 0.62, 1.0), vec3(1.0, 0.62, 0.45), wk) * (s1 * 0.055 + s2 * 0.09) * mix(0.7, 1.3, fb) * oc;
+    // light from behind draws the outline
+    col += mix(vec3(0.16, 0.42, 1.0), vec3(1.0, 0.36, 0.14), wk * 0.7) * (uAnat == 1 ? 0.55 : 1.0) * pow(e1, 3.4) * (0.14 + 0.62 * k2 + 0.42 * k3) * mix(0.35, 1.0, oc);
+    // a working muscle is warm from inside
+    col += mu1 * wk * (0.05 + 0.13 * fb) * (0.35 + 0.65 * oc) * (1.0 - te * 0.6);
+    // the pelvic floor lies deep inside: it shines through the lower pelvis
+    if (uDeep > 0.0) { vec3 z = vU - vec3(0.0, 86.5, -1.0); float d = exp(-(z.x * z.x / 90.0 + z.y * z.y / 46.0 + z.z * z.z / 170.0)); col = col * (1.0 - 0.5 * d) + mu1 * d * uDeep * (0.30 + 0.7 * uGlowAmt) * (0.55 + 0.45 * nv); }
+    if (uDayT >= 0.0) {
+      vec3 z = vU; float wv = 0.5 + 0.5 * sin(uDayT * 1.6);
+      vec3 w3 = vec3(exp(-(z.x * z.x / 190.0 + pow(z.y - 131.0, 2.0) / 95.0)), exp(-(z.x * z.x / 70.0 + pow(z.y - 107.0, 2.0) / 60.0)), exp(-(z.x * z.x / 120.0 + pow(z.y - 178.0, 2.0) / 90.0)));
+      vec3 ds = vec3(uDay.w == 1.0, uDay.w == 2.0, uDay.w == 3.0) * (0.12 + 0.20 * wv), on = max(uDay.xyz, ds * (1.0 - uDay.xyz));
+      float am = dot(w3, on); am = min(am, 1.0); col = col * (1.0 - 0.90 * am) + vec3(0.95, 0.27, 0.03) * am * (0.05 + 0.50 * k1 * k1 * cav * (0.7 + 0.6 * fb) + 0.22 * pow(e1, 3.0));
+    }
+    col *= mix(0.70, 1.0, smoothstep(0.0, 14.0, vW.y));
+    col = pow(aces(col * 1.12), vec3(1.0 / 2.2)); float al2 = uAlpha;
+    if (uRefl == 1) { al2 *= exp(min(vW.y + 0.25, 0.0) / 18.0) * 0.42; col *= vec3(0.55, 0.75, 1.0); }
+    frag = vec4(col * al2, al2); return;
   }
   // glow shell around the hologram: only its far side shows, as a halo just outside the outline
   if (uRefl == 2) {
@@ -5427,7 +5477,7 @@ void main() {
   }
   float mfib = 0.0;
   if (uMuOn == 1 && uMode == 4) { g = vMu.x; mfib = 0.5 + 0.5 * sin(vMu.y * 7.5 + sin(vMu.y * 2.3) * 0.8); }
-  if (uCine == 1 && uMuOn == 1 && uAnat == 0) {
+  if (uCine == 1 && uMuOn == 1) {
     g = 0.0;
   } else if (uAnat == 1) {
     // the whole working muscle is filled, with a soft edge
@@ -5491,7 +5541,7 @@ precision highp float; in vec2 aP; out vec2 vQ; void main() { vQ = aP * 0.5 + 0.
   const FS_Q = `#version 300 es
 precision highp float; in vec2 vQ; uniform sampler2D uA; uniform sampler2D uB; uniform sampler2D uB2; uniform vec2 uD; uniform int uM; out vec4 frag;
 void main() {
-  if (uM == 0) { vec4 c = vec4(0.0); for (int i = 0; i < 4; i++) c += texture(uA, vQ + uD * (vec2(i & 1, i >> 1) - 0.5)); c *= 0.25; float l = max(c.r, max(c.g, c.b)); frag = vec4(c.rgb * smoothstep(0.20, 0.85, l), 1.0); return; }
+  if (uM == 0) { vec4 c = vec4(0.0); for (int i = 0; i < 4; i++) c += texture(uA, vQ + uD * (vec2(i & 1, i >> 1) - 0.5)); c *= 0.25; float l = max(c.r, max(c.g, c.b)); frag = vec4(c.rgb * smoothstep(0.70, 1.10, l), 1.0); return; }
   if (uM == 1) { vec3 c = texture(uA, vQ).rgb * 0.2270; c += (texture(uA, vQ + uD * 1.3846).rgb + texture(uA, vQ - uD * 1.3846).rgb) * 0.3162; c += (texture(uA, vQ + uD * 3.2308).rgb + texture(uA, vQ - uD * 3.2308).rgb) * 0.0703; frag = vec4(c, 1.0); return; }
   vec4 a = texture(uA, vQ); vec3 g = texture(uB, vQ).rgb * 0.42 + texture(uB2, vQ).rgb * 0.62; float e = smoothstep(0.0, 0.06, min(min(vQ.x, 1.0 - vQ.x), min(vQ.y, 1.0 - vQ.y)));
   frag = vec4(a.rgb + g * e * (1.0 - a.rgb * 0.5), a.a);
@@ -5890,16 +5940,17 @@ void main() {
   })();
   /* realistic body (MakeHuman, CC0) baked onto the engine skeleton: same attributes as the built body */
   /* the body's numbers live beside the page in body.bin (raw bytes), read once on first use */
-  let BODYBIN;
-  function bodyBin() {
-    if (BODYBIN !== undefined) return BODYBIN;
-    BODYBIN = null;
+  const BODYBINS = {};
+  const bodyBin = () => rawPng('body.png?v=5', 1037984);
+  function rawPng(url, LEN) {
+    if (BODYBINS[url] !== undefined) return BODYBINS[url];
+    BODYBINS[url] = null;
     try {
       // body.png: grayscale PNG whose deflate stream uses stored (uncompressed) blocks; rows of 1024 bytes, filter 0
-      const x = new XMLHttpRequest(); x.open('GET', 'body.png?v=3', false); x.overrideMimeType('text/plain; charset=x-user-defined'); x.send();
+      const x = new XMLHttpRequest(); x.open('GET', url, false); x.overrideMimeType('text/plain; charset=x-user-defined'); x.send();
       if (x.status === 200 || x.status === 0) {
         const t = x.responseText, e = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) e[i] = t.charCodeAt(i) & 255;
-        const LEN = 759064, W = 1024, u32 = p => (e[p] << 24 | e[p + 1] << 16 | e[p + 2] << 8 | e[p + 3]) >>> 0, parts = [];
+        const W = 1024, u32 = p => (e[p] << 24 | e[p + 1] << 16 | e[p + 2] << 8 | e[p + 3]) >>> 0, parts = [];
         let p = 8, total = 0;
         while (p < e.length) { const l = u32(p), ty = String.fromCharCode(e[p + 4], e[p + 5], e[p + 6], e[p + 7]); if (ty === 'IDAT') { parts.push(e.subarray(p + 8, p + 8 + l)); total += l; } p += 12 + l; }
         const z = new Uint8Array(total); let q = 0; parts.forEach(a => { z.set(a, q); q += a.length; });
@@ -5907,13 +5958,14 @@ void main() {
         while (k < total - 4) { const fin = z[k] & 1, ln = z[k + 1] | z[k + 2] << 8; raw.set(z.subarray(k + 5, k + 5 + ln), m); m += ln; k += 5 + ln; if (fin) break; }
         const out = new Uint8Array(LEN);
         for (let r = 0, c = 0; c < LEN; r++) { const a = Math.min(W, LEN - c); out.set(raw.subarray(r * (W + 1) + 1, r * (W + 1) + 1 + a), c); c += a; }
-        BODYBIN = out;
+        BODYBINS[url] = out;
       }
     } catch (e) { }
-    return BODYBIN;
+    return BODYBINS[url];
   }
+  const FEATW = {"brow_l":[[1.17,1.32,12.56],[3.48,1.93,12.41],[5.55,1.38,10.54]],"brow_r":[[-1.17,1.32,12.56],[-3.48,1.93,12.41],[-5.55,1.38,10.54]],"eye_l":{"c":[2.86,-0.25,10.27],"r":1.47,"f":[0.02,0.131,0.991]},"eye_r":{"c":[-2.86,-0.25,10.27],"r":1.47,"f":[-0.02,0.131,0.991]},"skull":{"c":[0.0,0.54,2.79],"r":[8.52,11.0,10.14],"top":11.55}};
   function glbData(sex) {
-    const src = sex === 'm' && typeof window !== 'undefined' && window.OS3H_M;
+    const src = (sex === 'm' || sex === 'w') && typeof window !== 'undefined' && window.OS3H_M;
     // the body comes in four files; without any of the first two the drawn figure stands in
     if (!src || !src.P || !src.IDX || !src.CL || !src.LM) return null;
     if (['P','IDX','CL','LM'].some(k => typeof src[k] === 'object') && !bodyBin()) return null;
@@ -5939,8 +5991,8 @@ void main() {
     });
     softWeights(P, BI, BW, IDX, nv);
     const m = denser({ P, N, BI, BW, CL, LM, RL, IDX, UV, nv });
-    sculpt(m);
-    return Object.assign(m, { tex: src.tex || null, parts, nv0: nv, nt: m.IDX.length / 3, glb: src.feat });
+    if (!anatomize(m, sex)) sculpt(m); else parts.length = 0;
+    return Object.assign(m, { tex: src.tex || null, parts, nv0: nv, nt: m.IDX.length / 3, glb: sex === 'w' ? FEATW : src.feat });
   }
   // Joints bend over a wider stretch of skin: the influence of every bone spreads a little over the surface, more along
   // the trunk (the back bends as one curve), not at all on the head, the hands and the feet.
@@ -6069,7 +6121,31 @@ void main() {
     }
     d.P = P; d.ML = m; return d;
   }
+  // ---------- real anatomy ----------
+  // Shape, muscle borders, tendons and fibres come from the open anatomical model BodyParts3D (CC BY 4.0), fitted to our
+  // skeleton (tools/anatomy). body.png carries for every point of the dense mesh: the shift (3 x int8), the muscle number, the belly.
+  const ACT = {"chest":[[1,1]],"delts":[[2,1]],"rearDelts":[[3,1]],"triceps":[[6,1]],"forearms":[[7,1]],"lats":[[10,1]],"rotator":[[11,1]],"erectors":[[12,1]],"abs":[[13,1]],"obliques":[[14,1]],"serratus":[[15,1]],"glutes":[[16,1]],"abductors":[[17,1]],"quads":[[20,1]],"hams":[[21,1]],"adductors":[[22,1]],"calves":[[23,1]],"tibialis":[[24,1]],"neckFlex":[[26,1],[33,1]],"neckSide":[[27,1],[26,0.85]],"feet":[[31,1]],"biceps":[[4,1],[5,0.8]],"traps":[[8,1],[29,1],[32,1]],"rhomboids":[[29,1],[9,1]],"hipflex":[[18,1],[19,0.75]],"pelvicFloor":[[30,1]],"neckExt":[[28,1],[8,0.7]]};
+  function anatomize(d, sex) {
+    const B = bodyBin(), n = d.nv, o = 759064, fem = sex === 'w' ? rawPng('bodyw.png?v=5', n * 3) : null; if (sex === 'w' && !fem) return false; if (!B || B.length < o + n * 5 || n !== 55784) return false;
+    const D = fem ? new Int8Array(fem.buffer, fem.byteOffset, n * 3) : new Int8Array(B.buffer, B.byteOffset + o, n * 3), q = fem ? 0.050071 : 3.8 / 127, P = d.P, I = d.IDX;
+    for (let i = 0; i < n * 3; i++) P[i] += D[i] * q;
+    d.ID = B.subarray(o + n * 3, o + n * 4); d.BL = B.subarray(o + n * 4, o + n * 5);
+    const id = new Int32Array(n), map = new Map(); let m = 0;
+    for (let v = 0; v < n; v++) { const k = Math.round((P[v * 3] + 100) * 50) * 4e8 + Math.round((P[v * 3 + 1] + 20) * 50) * 2e4 + Math.round((P[v * 3 + 2] + 60) * 50); let i = map.get(k); if (i === undefined) { i = m++; map.set(k, i); } id[v] = i; }
+    const A = new Float32Array(m * 3);
+    for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2], x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx; for (let k = 0; k < 3; k++) { const e = id[I[t + k]] * 3; A[e] += x; A[e + 1] += y; A[e + 2] += z; } }
+    for (let v = 0; v < n; v++) { const e = id[v] * 3, l = Math.hypot(A[e], A[e + 1], A[e + 2]) || 1; for (let k = 0; k < 3; k++) d.N[v * 3 + k] = A[e + k] / l; }
+    d.real = true; return true;
+  }
+  const actTable = names => { const T = new Float32Array(256); names.forEach(n => (ACT[n] || []).forEach(q => { T[q[0]] = Math.max(T[q[0]], q[1]); })); return T; };
+  // the muscle numbers of the skin map, one byte for each point, shared by all figures on the page
+  let IDS = null; const IDW = 1024, IDQ = [];
+  function muscleIds(done) {
+    if (IDS && IDS.length) return done(IDS); IDQ.push(done); if (IDS) return; IDS = [];
+    const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = IDW; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, IDW, IDW); const p = x.getImageData(0, 0, IDW, IDW).data, o = new Uint8Array(IDW * IDW); for (let i = 0; i < o.length; i++) o[i] = p[i * 4]; IDS = o; IDQ.splice(0).forEach(f => f(o)); }; im.src = 'am.png?v=5';
+  }
   function muscleMap(d, names, T, sink) {
+    if (d.real && !sink) { const n = d.nv, o = new Float32Array(n * 3), A = actTable(names); for (let v = 0; v < n; v++) { let h = 0; for (let k = 0; k < 4; k++) { const b = d.BI[v * 4 + k]; if (b === 7 || b === 13) h += d.BW[v * 4 + k]; } o[v * 3] = A[d.ID[v]]; o[v * 3 + 1] = d.BL[v] / 255; o[v * 3 + 2] = 1 - h; } return o; }
     const key = names.join('|'); if (!sink && MMAP[key]) return MMAP[key];
     const nv = d.nv, out = new Float32Array(sink ? 0 : nv * 3); if (!sink) for (let v = 0; v < nv; v++) out[v * 3 + 2] = d.ML ? d.ML[v] : -9; if (!names.length) return (MMAP[key] = out);
     const sk = OS3R.restModel().sk, BO = { ua: ['SL', 'EL', 'FuL', 5, 5.0], fa: ['EL', 'WL', 'FfL', 6, 4.2], th: ['HL', 'KL', 'FthL', 8, 8.0], sh: ['KL', 'AL', 'FshL', 9, 5.6] };
@@ -6272,7 +6348,7 @@ void main() {
     }
     function ensureSkin() {
       if (opts.noMesh || !pg.skin) return null;
-      const sex = OS3D.BODY.sex;
+      const sex = OS3D.BODY.fig === 'f' ? 'w' : OS3D.BODY.sex;
       if (SK && SK.sex === sex) return SK.ready ? SK : null;
       if (SK && SK.vao) { try { gl.deleteVertexArray(SK.vao.o); SK.vao.bufs.forEach(b => gl.deleteBuffer(b)); } catch (e) { } }
       const e = requestMesh(sex);
@@ -6284,7 +6360,11 @@ void main() {
       SK = { sex, ready: true, vao: v, n: d.IDX.length, type: d.IDX instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, rest: e.rest, glb: e.glb || null, tex: null, parts: [] };
       const sk = SK;
       if (e.glb && d.nv0) { gl.bindVertexArray(v.o); sk.mu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sk.mu); gl.bufferData(gl.ARRAY_BUFFER, muscleMap(d, []), gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(9); gl.vertexAttribPointer(9, 3, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null); sk.data = d; sk.muKey = null; }
-      if (d.tex) loadTex(d.tex, t => { sk.tex = t; });
+      if (d.real) {
+        let left = 3; const on = () => { if (--left === 0) { sk.tex = sk.nt; sk.map = true; sk.actKey = null; kick(); } };
+        loadTex((sex === 'w' ? 'anw' : 'an') + '.jpg?v=5', t => { sk.nt = t; on(); }); loadTex((sex === 'w' ? 'adw' : 'ad') + '.jpg?v=5', t => { sk.dt = t; on(); });
+        muscleIds(ids => { if (st.dead) return; sk.ids = ids; sk.at = gl.createTexture(); on(); if (SK && SK.ready && SK.tex && opts.onReady) opts.onReady(); });
+      } else if (d.tex) loadTex(d.tex, t => { sk.tex = t; });
       // a body without textures (the procedural female body) is ready as soon as it is built
       else if (!(d.parts || []).length && opts.onReady) setTimeout(() => { if (!st.dead) opts.onReady(); }, 0);
       (d.parts || []).forEach(q => {
@@ -6365,7 +6445,7 @@ void main() {
     function frame(t) {
       size();
       const W = canvas.width, H = canvas.height;
-      const cine = !!CI && LOOK() === 3 && !st.anat && !opts.icon && targets(W, H) && !!CI;
+      const cine = !!CI && LOOK() === 3 && !opts.icon && targets(W, H) && !!CI;
       gl.bindFramebuffer(gl.FRAMEBUFFER, cine ? CI.ms : null);
       gl.viewport(0, 0, W, H);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -6383,7 +6463,7 @@ void main() {
       const Lr = norm(add(add(mul(cam.right, 0.6), mul(cam.up, 0.45)), mul(cam.dir, 1.0)));
       // icon: a white line drawing of the body with the working muscles filled in, on a clear background
       const icon = !!opts.icon;
-      const look = icon ? 4 : st.anat && LOOK() === 3 ? 1 : LOOK(), holo = look === 3;
+      const look = icon ? 4 : LOOK(), holo = look === 3;
       const dark = P.dark || holo ? 1 : 0;
       const sky = dark ? [0.42, 0.46, 0.5] : [0.92, 0.95, 0.97], ground = dark ? [0.16, 0.15, 0.14] : [0.42, 0.38, 0.35];
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE);
@@ -6424,7 +6504,7 @@ void main() {
       const AN = dark ? { mus: lin([146, 104, 96]), ten: lin([186, 166, 150]), hot: lin([255, 66, 48]) } : { mus: lin([200, 152, 140]), ten: lin([226, 208, 192]), hot: lin([214, 40, 32]) };
       const anat = st.anat;
       // muscle definition is drawn on the realistic male body (the lobes are fitted to it)
-      const MB = muscleLobes('m'), MBN = OS3D.BODY.sex !== 'f' && holo && !anat && !(typeof window !== 'undefined' && window.OS3_MB === 0) ? MB.n : 0;
+      const MB = muscleLobes('m'), MBN = !(SK && SK.map) && OS3D.BODY.sex !== 'f' && holo && !anat && !(typeof window !== 'undefined' && window.OS3_MB === 0) ? MB.n : 0;
       const setCommon = (g, alpha) => {
         gl.useProgram(g.p);
         gl.uniformMatrix4fv(g.u.uVP, false, cam.VP);
@@ -6437,7 +6517,7 @@ void main() {
         gl.uniform4fv(g.u.uMbC, MB.C); gl.uniform4fv(g.u.uMbA, MB.A); gl.uniform1fv(g.u.uMbH, MB.H); gl.uniform1i(g.u.uNMb, MBN); gl.uniform1f(g.u.uMbAmt, cine ? 0.7 : holo ? 2.3 : 0.7); gl.uniform1i(g.u.uMbDbg, typeof window !== 'undefined' && window.OS3_MBDBG ? 1 : 0);
         gl.uniform4fv(g.u.uMus, MU); gl.uniform4fv(g.u.uMusD, MD); gl.uniform4fv(g.u.uMusX, MX); gl.uniform1i(g.u.uNM2, mus.length);
         gl.uniform1f(g.u.uGlowAmt, icon ? 1.5 : anat ? 0.6 + 0.4 * (s.a || 0) : 0.35 + 0.65 * (s.a || 0));
-        gl.uniform1i(g.u.uAnat, anat ? 1 : 0); gl.uniform3fv(g.u.uHot, AN.hot); gl.uniform3fv(g.u.uTend, AN.ten);
+        gl.uniform1i(g.u.uMapOn, SK && SK.map && holo && g !== pg.skin ? 2 : 0); gl.uniform1i(g.u.uAnat, anat ? 1 : 0); gl.uniform3fv(g.u.uHot, AN.hot); gl.uniform3fv(g.u.uTend, AN.ten);
         gl.uniform1f(g.u.uFib, 0); gl.uniform2f(g.u.uTen, 0, 0);
       };
       const skin = ensureSkin();
@@ -6463,6 +6543,7 @@ void main() {
       // pass: 0 the figure, 1 its reflection in the floor, 2 the glow shell (hologram)
       const drawAll = (model0, alpha, pass) => {
         const sk0 = model0.sk;
+        if (skin && skin.data && skin.data.real && !skin.map) return;
         capsOf(sk0);
         if (skin) {
           const gsk = pg.skin; setCommon(gsk, alpha);
@@ -6479,13 +6560,26 @@ void main() {
           gl.uniform1i(gsk.u.uMode, 4); gl.uniform1f(gsk.u.uShine, anat ? 0.14 : 0.1);
           { const D = dayNow(); gl.uniform4f(gsk.u.uDay, D[0], D[1], D[2], D[3]); gl.uniform1f(gsk.u.uDayT, D[4]); }
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, skin.tex); gl.uniform1i(gsk.u.uTex, 0);
-          gl.uniform1i(gsk.u.uTexOn, skin.tex && !anat ? 1 : 0);
+          gl.uniform1i(gsk.u.uTexOn, skin.tex && !anat && !skin.data.real ? 1 : 0);
+          gl.uniform1f(gsk.u.uBulge, skin.data && skin.data.real && !icon ? 0.75 * (s.a || 0) : 0);
+          gl.uniform1i(gsk.u.uNT, 0); gl.uniform1i(gsk.u.uDT, 3); gl.uniform1i(gsk.u.uAT, 4); gl.uniform1i(gsk.u.uMapOn, skin.map && holo ? 1 : 0);
+          gl.uniform1f(gsk.u.uDeep, skin.map && (st.glow || st.anat) && (def.m || []).indexOf('pelvicFloor') >= 0 ? 1 : 0);
+          if (skin.map) {
+            const nm = st.glow || st.anat ? (def.m || []) : [], k = nm.join('|');
+            gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, skin.at);
+            if (skin.actKey !== k) {
+              const T = actTable(nm), o = new Uint8Array(skin.ids.length); for (let i = 0; i < o.length; i++) o[i] = T[skin.ids[i]] * 255;
+              gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, IDW, IDW, 0, gl.RED, gl.UNSIGNED_BYTE, o); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.generateMipmap(gl.TEXTURE_2D);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); skin.actKey = k;
+            }
+            gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, skin.dt); gl.activeTexture(gl.TEXTURE0);
+          }
           if (skin.mu) { const nm = st.glow || st.anat ? (def.m || []) : [], k = nm.join('|'); if (skin.muKey !== k) { gl.bindBuffer(gl.ARRAY_BUFFER, skin.mu); gl.bufferSubData(gl.ARRAY_BUFFER, 0, muscleMap(skin.data, nm)); skin.muKey = k; } }
           gl.uniform1i(gsk.u.uMuOn, skin.mu ? 1 : 0);
           gl.bindVertexArray(skin.vao.o); gl.drawElements(gl.TRIANGLES, skin.n, skin.type, 0);
           if (pass) { gl.uniform1f(gsk.u.uRefY, 1); gl.uniform1f(gsk.u.uInfl, 0); gl.uniform1i(gsk.u.uRefl, 0); return; }
           skin.parts.forEach(pt => {
-            if (!pt.tex || (cine && !st.anat)) return; gl.uniform1i(gsk.u.uMuOn, 0);
+            if (!pt.tex || cine) return; gl.uniform1i(gsk.u.uMuOn, 0);
             gl.bindTexture(gl.TEXTURE_2D, pt.tex); gl.uniform1i(gsk.u.uMode, 5); gl.uniform1i(gsk.u.uTexOn, 1);
             gl.uniform3fv(gsk.u.uCol, pt.n === 'hair' ? HAIR_TINT : [1, 1, 1]); gl.uniform1f(gsk.u.uShine, pt.n === 'hair' ? 0.06 : 0.02);
             gl.bindVertexArray(pt.vao.o); gl.drawElements(gl.TRIANGLES, pt.cnt, gl.UNSIGNED_SHORT, 0);
@@ -6556,10 +6650,11 @@ void main() {
           // real face: eyeballs with a dark iris, eyebrows
           ['l', 'r'].forEach(sd => {
             const ey = fe['eye_' + sd], c = at(ey.c);
-            capDraw(c, c, ey.r * 0.97, ey.r * 0.97, EYE_W, null, 0, 0.45);
+            const real = skin.data && skin.data.real;
+            capDraw(c, c, ey.r * 0.97, ey.r * 0.97, real ? [0.10, 0.17, 0.36] : EYE_W, null, 0, 0.45);
             const ic = at(add(ey.c, mul(ey.f, ey.r * 0.8)));
-            capDraw(ic, ic, ey.r * 0.42, ey.r * 0.42, EYE_I, null, 0, 0.6);
-            if (skin.parts.some(q => q.n === 'brows' && q.tex)) return;
+            capDraw(ic, ic, ey.r * 0.42, ey.r * 0.42, real ? [0.015, 0.035, 0.10] : EYE_I, null, 0, 0.6);
+            if (skin.data && skin.data.real || skin.parts.some(q => q.n === 'brows' && q.tex)) return;
             const br = fe['brow_' + sd];
             capDraw(at(br[0]), at(br[1]), 0.3, 0.34, P.hair, null, 0, 0.1);
             capDraw(at(br[1]), at(br[2]), 0.34, 0.2, P.hair, null, 0, 0.1);
@@ -6627,8 +6722,8 @@ void main() {
         gl.colorMask(false, false, false, false); drawAll(model, 1);
         gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); drawAll(model, 1); gl.depthFunc(gl.LESS);
       } else drawAll(model, 1);
-      if (cine && skin && !opts.still) drawSpine(sk, cam, X, mir);
-      if (holo && skin && !cine) {
+      if (cine && skin && !opts.still && (opts.day || !skin.map)) drawSpine(sk, cam, X, mir);
+      if (holo && skin && !cine && !skin.map) {
         // halo: the far side of a slightly larger copy, hidden behind the body, shows only around the outline
         gl.depthMask(false);
         drawAll(model, 1, 2);
@@ -6646,7 +6741,7 @@ void main() {
       if (st.playing) {
         const dt = st.last ? Math.min(100, now - st.last) : 0;
         const before = Math.floor(st.t / pr.total);
-        st.t += dt * st.speed;
+        st.t += dt * st.speed * (1 + 0.05 * Math.sin(now * 0.00041) + 0.035 * Math.sin(now * 0.00103 + 1));
         const after = Math.floor(st.t / pr.total);
         if (after > before && opts.onCycle) opts.onCycle(after);
         st.last = now;
@@ -6726,6 +6821,8 @@ void main() {
       return { n: df[0], o: df[1], f: df[2], pts };
     });
   }
+  // the surface that touches the floor belongs to the figure on the screen
+  const _sb = OS3D.setBody; OS3D.setBody = sex => { const ch = _sb(sex); if (ch) { try { const ss = surfaceSamples(OS3D.BODY.fig === 'f' ? 'w' : OS3D.BODY.sex); if (ss) OS3D.setSurface(OS3D.BODY.sex, ss); } catch (e) { } } return ch; };
   try { const ss = surfaceSamples('m'); if (ss && OS3D.setSurface) OS3D.setSurface('m', ss); } catch (e) { }
 
   // the posed body surface on the CPU (same maths as the shader): used to check how the body meets the floor and props
@@ -10479,7 +10576,7 @@ function vProgress() {
   <section class="card rows">${[['voice', 'Голосовые подсказки', 'Название упражнения, отдых, «осталось 10 секунд»'], ['count', 'Счёт повторов вслух', 'Раз, два, три — в темпе фигуры'], ['sound', 'Звуковые сигналы', 'Короткий сигнал на 3, 2, 1 и в конце'], ['vib', 'Вибрация', 'Если телефон поддерживает']].map(([k, n, d]) => `<button class="lrow" data-act="set" data-v="${k}" role="switch" aria-checked="${S.set[k] ? 'true' : 'false'}"><span>${n}<small>${d}</small></span><span class="toggle" aria-hidden="true"></span></button>`).join('')}${adaptRow()}</section>
   <section class="card rows">
     <p class="small muted" id="syncline">${syncText()}</p>
-    <p class="small muted">Часть движений снята с живых людей: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu; учебные ролики корпуса морской пехоты США (DVIDS, общественное достояние; это не означает одобрения приложения). Модель тела: MakeHuman.</p>
+    <p class="small muted">Часть движений снята с живых людей: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu; учебные ролики корпуса морской пехоты США (DVIDS, общественное достояние; это не означает одобрения приложения). Модель тела: MakeHuman. Анатомия мышц: BodyParts3D, © The Database Center for Life Science, лицензия CC BY 4.0, с изменениями.</p>
     ${UI.resetAsk ? `<div class="confirm"><p>Удалить весь прогресс: отметки, серии, тесты и награды? Это нельзя отменить.</p><div class="acts"><button class="btn sm danger" data-act="reset-yes">Удалить</button><button class="btn sm ghost" data-act="reset-no">Отмена</button></div></div>` : `<button class="linkbtn danger-t" data-act="reset">Сбросить прогресс</button>`}
   </section>`)}
   </div></div>`;
