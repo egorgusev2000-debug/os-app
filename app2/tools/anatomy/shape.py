@@ -28,9 +28,17 @@ def surface(R,gain=1.3,keep=.8,close=2):
     for i,j in((0,1),(1,2),(2,0)): d=p[F[:,i]]!=p[F[:,j]]; e[F[d,i]]=1; e[F[d,j]]=1
     b=e.astype(np.float32)
     for _ in range(5): b=A@b
+    b1=e.astype(np.float32)
+    for _ in range(2): b1=A@b1
+    nk2=ss(137,143,ay)*ss(18,13.5,np.abs(Pf[:,0])); R['nk2']=nk2; R['line']=np.clip(b1/np.percentile(b1[e],60),0,1)*(1-.72*nk2)      # узкая линия ровно по границе мышц
     b=b/np.percentile(b[e],70); b=np.clip(b,0,1.2); R['edge']=b
+    q=e.astype(np.float32)
+    for _ in range(26): q=np.maximum(A@q,e*.9)
+    pf=np.clip(1-q/max(np.percentile(q[e],50),1e-6),0,1)*(p>=0); pf=pf*pf*(3-2*pf)      # брюшко: насколько далеко от краёв
+    for _ in range(6): pf=A@pf
+    R['belly']=pf
     neck=ss(146.5,151.5,ay)*ss(13.5,7,np.abs(Pf[:,0])); kl=keep*(1-.92*neck)
-    H=(np.clip(lo,-2.2,2.2)*kl+fine*(gain+.8*ab)*(1-.6*neck)-.16*b*(1-.5*neck))*mf; P=Pf+R['N']*H[:,None]
+    H=(np.clip(lo,-2.2,2.2)*kl+fine*(gain+.45+.8*ab)*(1-.6*neck)-(.20*b*(1-.6*nk2)+.10*R['line'])*(1-.55*neck)+.17*pf*(1-.8*neck)*(1-.5*nk2))*mf; P=Pf+R['N']*H[:,None]
     glu=np.isin(R['lab'],[1+G.index('glutes')]).astype(np.float32)
     for _ in range(4): glu=A@glu
     for _ in range(14): P=P+(.6*glu*(b<.35))[:,None]*(A@P-P)
@@ -83,5 +91,5 @@ def paint(R,P):
         for _ in range(m): q=A@q
         cav.append(((q-P)*N).sum(1))
     ao=np.clip(1-1.9*np.clip(cav[0],0,.3)-.62*np.clip(cav[1],0,.8)-.22*np.clip(cav[2],0,2),.12,1)
-    ao=np.where(R['mf']<.2,.55+.45*ao,ao)
+    fc=np.clip(1-3.4*np.clip(cav[0],0,.3)-1.15*np.clip(cav[1],0,.8)-.16*np.clip(cav[2],0,2),.10,1); ao=np.where(R['mf']<.2,.10+.90*fc,ao); ao=ao+(1-ao)*.45*R['nk2']*(R['mf']>=.2)
     return ID,EX,t,c,a,ao,N,cav
