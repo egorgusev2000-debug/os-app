@@ -1,0 +1,37 @@
+stand1 773842 14 15 2
+stand2 803741 6 7.5 2
+pushup 774050 17.5 22.5 10
+childs_pose 774070 5.5 12 6
+curl_up 803748 4.8 14.6 7
+bird_dog 803746 17.6 26.6 7
+down_dog 774075 5 13 6
+side_plank 774017 13 22 6
+bridge_up 803743 16.5 19.9 6
+bridge_dn 803743 26.0 29.5 6
+toe_tap 803742 16 21 6
+supine_twist 774061 6 14 5
+swan 774068 5.5 12 6
+sphinx 774068 36 41 6
+hip_flexor 774062 8 14 5
+lizard 774063 5.5 14 5
+wall_sit 803747 5.5 12.5 6
+pendulum 803784 6.8 11.8 8
+row 768141 36 43 7
+pullup 1017403 36.5 43 6 .35 0 .7 1
+ohp 768139 35 44 6
+roll_up 154513 700.8 709 7 0 .05 1 1
+fplank 154518 1236 1243 5 0 .35 .95 .8
+leg_circles 154518 586 592.5 8 .05 .25 .95 .85
+sl_rdl 517518 28 33 7
+press_up 803740 7.5 16.5 5
+one_arm_row 773835 13 20 6
+bicycle 154513 609 616 8 .0 .3 1 .85
+side_kicks 154518 637 646.5 7 0 .4 .95 .8
+leg_pull 154518 1286 1298 5 0 .35 .95 .8
+pallof 774026 15 22.5 6
+rev_crunch 154518 1093 1100.5 6 .1 .4 1 .85
+squat_deep 773838 40 45 7
+leg_swings 551823 16.4 20.6 9
+hip_circles 551844 11 20 5
+cossack 517512 18 29 5
+spine_stretch 774065 6.5 12 5
